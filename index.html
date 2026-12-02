@@ -1106,8 +1106,34 @@ setInterval(()=>{
 },1000);
 addEventListener("pagehide",()=>store.set(dk("times"),st.times));
 
-$("#dafSel").innerHTML = [...new Set(LIB.library.map(d=>d.group))].map(g=>`<optgroup label="${esc(g)}">${LIB.library.map((d,k)=>d.group===g?`<option value="${k}">${esc(d.daf)} · ${esc(d.kind)}</option>`:"").join("")}</optgroup>`).join("");
-$("#dafSel").onchange = e => { store.set(dk("times"),st.times); loadDaf(+e.target.value); try{history.replaceState(null,"","#d"+DATA.id)}catch(_){} render(); window.scrollTo({top:0}); };
+// Marathon weeks in the menu: same rule as marathon.html (every unit whose group/kind has "יומי" sits on its Daf Yomi
+// date; weeks run Saturday to Friday), labelled by page range, newest first. Opens the marathon page on that week.
+const MWEEKS = (()=>{
+  const DAY=864e5, DY_START=Date.UTC(2020,0,5), DY_LEN=2711;
+  DY_T=[["Berakhot",64],["Shabbat",157],["Eruvin",105],["Pesachim",121],["Shekalim",22],["Yoma",88],["Sukkah",56],["Beitzah",40],["Rosh Hashanah",35],["Taanit",31],["Megillah",32],["Moed Katan",29],["Chagigah",27],["Yevamot",122],["Ketubot",112],["Nedarim",91],["Nazir",66],["Sotah",49],["Gittin",90],["Kiddushin",82],["Bava Kamma",119],["Bava Metzia",119],["Bava Batra",176],["Sanhedrin",113],["Makkot",24],["Shevuot",49],["Avodah Zarah",76],["Horayot",14],["Zevachim",120],["Menachot",110],["Chullin",142],["Bekhorot",61],["Arakhin",34],["Temurah",34],["Keritot",28],["Meilah",22]];
+  const hebNum = s => [...s].reduce((a,c)=>a+({א:1,ב:2,ג:3,ד:4,ה:5,ו:6,ז:7,ח:8,ט:9,י:10,כ:20,ל:30,מ:40,נ:50,ס:60,ע:70,פ:80,צ:90,ק:100,ר:200,ש:300,ת:400}[c]||0),0);
+  const dyIndex = (book, daf) => { let off=0; for(const [b,last] of DY_T){ if(b===book) return daf>=2 && daf<=last ? off+daf-2 : null; off+=last-1; } return null; };
+  const d=new Date(), t=Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()), cyc=DY_START+Math.floor((t-DY_START)/DAY/DY_LEN)*DY_LEN*DAY, by={};
+  LIB.library.forEach(u=>{
+    if(!/יומי/.test(u.group+" "+u.kind)) return;
+    const idx=dyIndex(u.book, hebNum(u.daf.split(" ").pop())); if(idx==null) return;
+    let ms=cyc+idx*DAY; if(ms-t>30*DAY) ms-=DY_LEN*DAY;
+    const ws=ms-((new Date(ms).getUTCDay()+1)%7)*DAY, k=new Date(ws).toISOString().slice(0,10);
+    (by[k]=by[k]||{key:k, start:ws, units:[]}).units.push({u, ms});
+  });
+  return Object.values(by).filter(w=>w.units.length>=3 || w.start+7*DAY>t).sort((a,b)=>b.start-a.start).map(w=>{ w.units.sort((a,b)=>a.ms-b.ms);
+    const a=w.units[0].u.daf, b=w.units[w.units.length-1].u.daf, ta=a.split(" "), tb=b.split(" "), na=ta.pop(), nb=tb.pop();
+    const pages = a===b ? a : ta.join(" ")===tb.join(" ") ? `${ta.join(" ")} ${na}–${nb}` : `${a} – ${b}`;
+    return {key:w.key, label:"מרתון · "+pages+(t>=w.start && t<w.start+7*DAY?" · השבוע":"")}; });
+})();
+const MARATHON_ART = "https://claude.ai/artifact/8uzUe6cpDYi2mioLgmxASv";
+function openMarathonWeek(key){
+  const local = /(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+  if(local){ location.href = "marathon.html#marathon-"+key; return; }
+  window.open(MARATHON_ART+"#marathon-"+key, "_blank", "noopener");
+}
+$("#dafSel").innerHTML = (MWEEKS.length?`<optgroup label="מרתון שבועי">${MWEEKS.map(w=>`<option value="M:${w.key}">${esc(w.label)}</option>`).join("")}</optgroup>`:"") + [...new Set(LIB.library.map(d=>d.group))].map(g=>`<optgroup label="${esc(g)}">${LIB.library.map((d,k)=>d.group===g?`<option value="${k}">${esc(d.daf)} · ${esc(d.kind)}</option>`:"").join("")}</optgroup>`).join("");
+$("#dafSel").onchange = e => { if(e.target.value.startsWith("M:")){ const k=e.target.value.slice(2); e.target.value=String(DI); openMarathonWeek(k); return; } store.set(dk("times"),st.times); loadDaf(+e.target.value); try{history.replaceState(null,"","#d"+DATA.id)}catch(_){} render(); window.scrollTo({top:0}); };
 const fromHash = (location.hash.match(/^#d(\w+)$/)||[])[1];
 const startId = fromHash || store.get("daf", LIB.start);
 loadDaf(Math.max(0, LIB.library.findIndex(d=>d.id===startId)));
