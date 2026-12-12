@@ -185,7 +185,7 @@ const SHOP = [["ירקות",["מלפפונים","עגבניות","פלפלים",
  ["שומנים ואגוזים",["טחינה","שמן זית","אגוזים ושקדים","חמאת בוטנים"]],
  ["שונות",["רסק עגבניות או רוטב","תבלינים","בקבוק מים לעבודה","קופסאות קטנות לביניים"]]];
 const WOPT = ["09:00","09:30","10:00","10:30","11:00","17:00","17:30","18:00","18:30"];
-const WSOPT = ["12:00","13:00","14:00","15:00","16:00","17:00"], WEOPT = ["16:00","17:00","18:00","19:00","20:00","21:00"];
+const WSOPT = ["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00"], WEOPT = ["16:00","17:00","18:00","19:00","20:00","21:00"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const key = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -215,7 +215,11 @@ const pick = (v, opts, def) => opts.includes(v) ? v : def;
 const woT = () => pick(S().wo, WOPT, "10:00"), wsT = () => pick(S().ws, WSOPT, "14:00");
 const weT = () => { const e = pick(S().we, WEOPT, "19:00"); return mins(e) > mins(wsT()) ? e : hm(mins(wsT())+180); };
 const startD = () => { const s = S().start; return /^\d{4}-\d\d-\d\d$/.test(s || "") ? pd(s) : pd(START_DEF); };
-const isWork = w => w <= 4 && !!(S().work || {})[w];
+const DEFW = {2:true,3:true}, DEFWH = {2:["09:00","16:00"],3:["11:00","17:00"]};
+const workMap = () => S().work || DEFW;
+const isWork = w => w <= 4 && !!workMap()[w];
+const whT = w => { const o = (S().wh || {})[w] || DEFWH[w] || ["14:00","19:00"];
+  const ws = pick(o[0], WSOPT, "14:00"); let we = pick(o[1], WEOPT, "19:00"); if (mins(we) <= mins(ws)) we = hm(mins(ws)+180); return [ws, we]; };
 function runWeek(d){ const n = Math.floor((sunday(d) - sunday(startD()))/6048e5) + 1 - (Number(S().rshift)||0); return Math.max(1, Math.min(10, n)); }
 function workout(d){
   const w = d.getDay();
@@ -231,9 +235,19 @@ function plan(d){
   if (w <= 4) {
     const [b,l,s,dn] = M[w], wk = isWork(w), wo = workout(d);
     it("wake","08:00","wake","בקימה","כוס מים גדולה ובקבוק ליד. כמה דקות אור יום.");
-    it("b","08:30","meal","ארוחת בוקר",b+".");
-    if (wk) {
-      const ws = wsT(), we = weT();
+    const earlyW = wk && mins(whT(w)[0]) < 720;
+    it("b",earlyW ? hm(Math.min(510, mins(whT(w)[0])-45)) : "08:30","meal","ארוחת בוקר",b+".");
+    if (wk && earlyW) {
+      const [ws, we] = whT(w);
+      const lt = hm(Math.max(mins(ws)+120, Math.min(mins(ws)+180, mins(we)-180))), snt = hm(Math.round((mins(ws)+mins(lt))/2/5)*5), wt = hm(mins(we)+60);
+      it("pack",hm(mins(ws)-30),"prep","לארוז לעבודה","ארוחת צהריים, ביניים ובקבוק מים.");
+      it("work",ws,"work","עבודה",ws+"-"+we,{ro:true});
+      it("s",snt,"meal","ביניים בעבודה",s+". מהקופסה הארוזה.");
+      it("l",lt,"meal","צהריים בעבודה",l+". ארוחה מלאה מהקופסה.");
+      it("wo",wt,"move",wo.tt+" (אחרי העבודה)",wo.tx,{wo});
+      it("dn",hm(Math.max(19*60+30, mins(wt)+90)),"meal","ארוחת ערב",dn+".");
+    } else if (wk) {
+      const [ws, we] = whT(w);
       let wt = woT(); if (mins(wt) + 90 > mins(ws)) wt = "10:00";
       it("wo",wt,"move",wo.tt,wo.tx,{wo});
       const lt = hm(Math.max(mins("11:30"), mins(ws)-60));
@@ -367,11 +381,11 @@ function rShop(){
 let impArm = 0;
 function rMore(){
   $("#ht").textContent = "עוד"; $("#hs").textContent = "כללים, הגדרות וגיבוי";
-  const st = S(), wk = st.work || {}, sel = (k, opts, v) => `<select data-set="${k}">${opts.map(t => `<option${t===v?" selected":""}>${t}</option>`).join("")}</select>`;
-  $("#set").innerHTML = `<div class="small">ימי עבודה (אחר הצהריים)</div><div class="chips">${DN.slice(0,5).map((n,i) => `<button class="chip${wk[i]?" on":""}" data-act="wday" data-dow="${i}" aria-pressed="${!!wk[i]}">${n}</button>`).join("")}</div>
-    <div class="tgrid" style="margin-top:12px"><label>עבודה מ-${sel("ws",WSOPT,wsT())}</label><label>עד${sel("we",WEOPT,weT())}</label>
-    <label>שעת האימון${sel("wo",WOPT,woT())}</label><label>תאריך התחלה<input type="date" data-set="start" value="${key(startD())}"></label></div>
-    <p class="small">בימי עבודה האימון עובר ל-10:00 אם השעה שבחרת נוגעת בעבודה. הצהריים כשעה לפני העבודה, ביניים ארוז באמצע, וערב כחצי שעה אחרי.</p>
+  const st = S(), wk = workMap(), selW = (d, p, opts, v) => `<select data-wh="${d}:${p}">${opts.map(t => `<option${t===v?" selected":""}>${t}</option>`).join("")}</select>`, sel = (k, opts, v) => `<select data-set="${k}">${opts.map(t => `<option${t===v?" selected":""}>${t}</option>`).join("")}</select>`;
+  $("#set").innerHTML = `<div class="small">ימי עבודה</div><div class="chips">${DN.slice(0,5).map((n,i) => `<button class="chip${wk[i]?" on":""}" data-act="wday" data-dow="${i}" aria-pressed="${!!wk[i]}">${n}</button>`).join("")}</div>
+    ${DN.slice(0,5).map((n,i) => isWork(i) ? `<div class="tgrid" style="margin-top:8px"><label>${n}: מ-${selW(i,0,WSOPT,whT(i)[0])}</label><label>עד${selW(i,1,WEOPT,whT(i)[1])}</label></div>` : "").join("")}
+    <div class="tgrid" style="margin-top:12px"><label>שעת האימון${sel("wo",WOPT,woT())}</label><label>תאריך התחלה<input type="date" data-set="start" value="${key(startD())}"></label></div>
+    <p class="small">בעבודה אחר הצהריים: האימון עובר ל-10:00 אם השעה שבחרת נוגעת בעבודה, הצהריים כשעה לפני העבודה, ביניים ארוז באמצע, וערב כחצי שעה אחרי. בעבודה שמתחילה לפני הצהריים: אוכלים ארוז בעבודה, והאימון עובר לשעה אחרי סיום העבודה.</p>
     <div class="small" style="margin-top:8px">תוכנית הריצה: עכשיו שבוע ${runWeek(today())} מתוך 10</div><div class="chips"><button class="chip" data-act="rrep">לחזור על השבוע</button><button class="chip" data-act="rskip">שבוע קדימה</button><button class="chip" data-act="rreset">לפי התאריך</button></div>
     <label style="margin-top:12px">גובה בס"מ (רשות, רק לבדיקת טווח תקין)<input type="number" data-set="h" min="120" max="220" step="1" inputmode="numeric" value="${Number(get("profile").h)||""}" style="width:110px"></label>
     <label style="flex-direction:row;display:flex;align-items:center;gap:10px;margin-top:12px;font-size:16px;color:var(--ink)"><input type="checkbox" data-set="hideW" ${st.hideW?"checked":""} style="width:22px;height:22px;min-height:0"> להסתיר את המשקל לגמרי</label>`;
@@ -408,8 +422,8 @@ document.addEventListener("click", async e => {
   if (a === "act") upd(x => { const m = Number(b.dataset.m); x.act = Number(x.act) === m ? 0 : m; });
   if (a === "cnt") upd(x => { const f = b.dataset.f; x[f] = Math.max(0, Math.min(30, (Number(x[f])||0) + Number(b.dataset.v))); });
   if (a === "set") upd(x => { const f = b.dataset.f, v = Number(b.dataset.v); x[f] = Number(x[f]) === v ? 0 : v; });
-  if (a === "work") setS(st => { st.work = st.work || {}; st.work[cur.getDay()] = b.dataset.v === "1"; });
-  if (a === "wwork" || a === "wday") setS(st => { const w = Number(b.dataset.dow); st.work = st.work || {}; st.work[w] = !st.work[w]; });
+  if (a === "work") setS(st => { st.work = st.work || clone(DEFW); st.work[cur.getDay()] = b.dataset.v === "1"; });
+  if (a === "wwork" || a === "wday") setS(st => { const w = Number(b.dataset.dow); st.work = st.work || clone(DEFW); st.work[w] = !st.work[w]; });
   if (a === "rrep") { setS(st => { st.rshift = (Number(st.rshift)||0) + 1; }); toast("עוד שבוע באותו שלב. זה בסדר גמור."); }
   if (a === "rskip") setS(st => { st.rshift = (Number(st.rshift)||0) - 1; });
   if (a === "rreset") setS(st => { st.rshift = 0; });
@@ -423,6 +437,7 @@ document.addEventListener("click", async e => {
     impArm = 0; if (f) restore(await f.text()); else restore(t); }
 });
 document.addEventListener("change", e => { const b = e.target, k = b.dataset.set;
+  if (b.dataset.wh) { const [d, p] = b.dataset.wh.split(":"); setS(st => { st.wh = st.wh || {}; const c = whT(Number(d)); st.wh[d] = [c[0], c[1]]; st.wh[d][Number(p)] = b.value; }); toast("נשמר"); return; }
   if (k) {
     if (k === "h") { const v = Number(b.value); if (b.value && !(v >= 120 && v <= 220)) { toast("גובה בס\"מ, למשל 165"); return; } put("profile", {h: v || 0}); toast("נשמר"); return; }
     if (k === "start") { if (!/^\d{4}-\d\d-\d\d$/.test(b.value)) return; }
