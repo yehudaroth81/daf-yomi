@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>התוכנית שלי</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#4b3f99">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="התוכנית שלי">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* A personal habit card: the day's checklist, a weekly run-walk program, gentle progress. Indigo + coral, system fonts. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141320);--ink:light-dark(#1d1b2e,#ecebf7);--mut:light-dark(#5f5d72,#a9a7bf);
+--pri:light-dark(#4b3f99,#2e2766);--pri2:light-dark(#eeecfa,#221f3d);--line:light-dark(#dcd9ef,#36325a);
+--ok:light-dark(#23845a,#62cf9a);--acc:light-dark(#d4532c,#ff8a65);--card:light-dark(#f8f7fd,#1b1930)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:28px}h2{font-size:20px;margin:22px 0 10px}h3{font-size:17px}
+header{background:var(--pri);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;position:sticky;top:0;z-index:5}
+.hrow{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.nav{display:flex;gap:6px}
+.nav button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:12px;min-width:44px;height:44px;font:600 20px system-ui,Arial;cursor:pointer}
+.sub{font-size:14px;opacity:.88;margin-top:4px}
+main{max-width:640px;margin:0 auto;padding:12px 14px 20px}
+section{display:none}section.on{display:block}
+.banner{background:var(--pri2);border-radius:16px;padding:14px 16px;margin:6px 0 12px}
+.seg{display:flex;background:var(--pri2);border-radius:14px;padding:4px;gap:4px;margin:4px 0 10px}
+.seg button{flex:1;border:0;background:none;color:var(--ink);border-radius:10px;min-height:42px;font:600 15px system-ui,Arial;cursor:pointer}
+.seg button.on{background:var(--pri);color:#fff}
+.it{display:grid;grid-template-columns:58px 1fr 34px;gap:10px;align-items:start;padding:12px 4px;border:0;border-bottom:1px solid var(--line);width:100%;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.it .tm{font-weight:700;font-size:17px;color:light-dark(#4b3f99,#b3a9ff);white-space:nowrap;padding-top:1px}
+.it .tt{font-weight:700}.it .tx{color:var(--mut);font-size:15px}
+.ck{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:#fff;font-weight:700}
+.it[aria-checked=true] .ck{background:var(--ok);border-color:var(--ok)}
+.it[aria-checked=true] .tt,.it[aria-checked=true] .tx{opacity:.55}
+.it.ro{cursor:default}.it.ro .ck{visibility:hidden}
+.k-move .tt::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-inline-end:6px}
+.k-work .tt::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--mut);margin-inline-end:6px}
+details.ex{margin:0 68px 10px 0;font-size:15px}
+details.ex summary{cursor:pointer;color:light-dark(#4b3f99,#b3a9ff);font-weight:600;min-height:36px;display:flex;align-items:center}
+details.ex ol{margin:4px 0;padding-inline-start:20px}details.ex li{margin:5px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;min-height:38px;padding:0 12px;font:600 14px system-ui,Arial;cursor:pointer}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.meter{height:14px;border-radius:8px;background:var(--pri2);overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;background:var(--acc);border-radius:8px}
+.cnt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}
+.cnt .b{display:flex;align-items:center;gap:8px;flex:none}
+.cnt button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 22px system-ui,Arial;cursor:pointer}
+.cnt output{font-weight:700;font-size:22px;min-width:28px;text-align:center}
+.warn{color:var(--acc);font-weight:700;font-size:14px}
+.small{font-size:14px;color:var(--mut)}
+.wd{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.wd.now{border-color:var(--acc);border-width:2px}
+.wd ul{margin:6px 0 0;padding:0;list-style:none}.wd li{display:flex;gap:8px;padding:3px 0;font-size:15px}
+.wd li b{min-width:46px;white-space:nowrap;color:var(--mut)}
+.wd .mv{color:light-dark(#a8401f,#ffab8f)}
+form.wf{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+input,select,textarea{font:16px system-ui,Arial;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+textarea{width:100%;min-height:90px;direction:ltr}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:12px;min-height:44px;padding:0 18px;font:700 16px system-ui,Arial;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stats b{display:block;font-size:22px}
+.hm{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr));gap:4px;margin-top:8px;font-size:13px;color:var(--mut);text-align:center;align-items:center}
+.hm span.c{aspect-ratio:1;border-radius:8px;background:var(--pri2);display:grid;place-items:center;font-size:11px;color:var(--ink)}
+.hm span.c.sh{background:none;border:1px dashed var(--line);color:var(--mut)}
+.hm span.c.td{outline:2px solid var(--acc);outline-offset:1px}
+.fig{position:relative;height:200px;margin:8px 0}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.wl{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.del{background:none;border:0;color:var(--mut);min-width:44px;min-height:44px;font-size:20px;cursor:pointer}
+.sh label{display:flex;flex-direction:row;align-items:center;gap:10px;font-size:16px;color:var(--ink);padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.sh input{width:22px;height:22px;min-height:0;accent-color:var(--ok)}
+.sh input:checked+span{text-decoration:line-through;opacity:.5}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rules li{margin:6px 0}
+.tabs{position:fixed;bottom:0;inset-inline:0;background:var(--bg);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+.tabs a{flex:1;text-align:center;padding:12px 0 14px;color:var(--mut);text-decoration:none;font:600 15px system-ui,Arial;min-height:52px}
+.tabs a.on{color:var(--ink);box-shadow:inset 0 3px 0 var(--acc)}
+#toast{position:fixed;bottom:84px;inset-inline:16px;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;display:none;z-index:9;text-align:center}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.ck{transition:background .15s}.meter i{transition:width .4s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div><h1 id="ht">היום</h1><div class="sub" id="hs"></div></div>
+    <div class="nav" id="dnav"><button data-act="prev" aria-label="יום קודם">›</button><button data-act="next" aria-label="יום הבא">‹</button></div>
+  </div>
+</header>
+<main>
+<section id="v-today"><div id="today"></div></section>
+<section id="v-week"><div id="week"></div></section>
+<section id="v-prog">
+  <div id="prog"></div>
+  <div class="card" id="wcard">
+    <h3>משקל (רשות)</h3>
+    <p class="small">פעם בשבוע לכל היותר, ואפשר גם בלי בכלל. שקילה נוספת באותו שבוע מחליפה את הקודמת. המשקל זז ב-1-2 ק"ג מיום ליום (מים, מלח, מחזור), וזה לא שומן.</p>
+    <form class="wf" id="wform">
+      <label>תאריך<input type="date" id="wdate" required></label>
+      <label>ק"ג<input type="number" id="wkg" step="0.1" min="30" max="200" inputmode="decimal" required style="width:100px"></label>
+      <button class="btn" type="submit">שמירה</button>
+    </form>
+    <div id="wnote"></div>
+    <div class="fig"><svg id="wchart" role="img" aria-label="גרף משקל שבועי"></svg></div>
+    <div id="wlist"></div>
+  </div>
+</section>
+<section id="v-shop"><div id="shop"></div></section>
+<section id="v-more">
+  <h2>הכללים בקצרה</h2>
+  <ul class="rules">
+    <li><b>המטרה:</b> כושר, כוח, אנרגיה והרגלים טובים. אם יורדים במשקל, לאט ולכל היותר 2-3 ק"ג בכמה חודשים.</li>
+    <li><b>שלוש ארוחות + ביניים:</b> לא לדלג ולא להגיע מורעבת.</li>
+    <li><b>הצלחת:</b> חצי ירקות, רבע חלבון, רבע פחמימה (עדיף מלאה), וקצת טחינה, שמן זית או אבוקדו.</li>
+    <li><b>חלבון בכל ארוחה:</b> ביצים, יוגורט, קוטג', עוף, דג, טונה, קטניות.</li>
+    <li><b>ירקות:</b> לפחות 4 מנות ביום.</li>
+    <li><b>פחמימות:</b> לא אויב, במיוחד בימי ריצה.</li>
+    <li><b>מתוק:</b> משהו קטן פעם ביום, בנחת. בלי מאכלים "אסורים" ובלי "פיצוי".</li>
+    <li><b>מים:</b> בערך 8 כוסות, יותר בימי ריצה. בקבוק לעבודה.</li>
+    <li><b>תנועה:</b> 3 ריצה-הליכה + 2 כוח בשבוע, לפחות 150 דקות. לא לרוץ יומיים ברצף. יום קשה? גם הליכה נחשבת.</li>
+    <li><b>שינה:</b> 7.5-9 שעות, מסכים בצד חצי שעה לפני.</li>
+    <li><b>שבת:</b> אין מה לסמן. ארוחות משפחתיות בהנאה.</li>
+  </ul>
+  <h2>הגדרות</h2>
+  <div class="card" id="set"></div>
+  <h2>אם זה מתחיל להלחיץ</h2>
+  <div class="card"><p style="margin:0">התוכנית אמורה להרגיש טוב. אם את חושבת על אוכל או משקל רוב היום, מרגישה אשמה אחרי אכילה, מדלגת על ארוחות, נשקלת שוב ושוב, מתאמנת כדי "לפצות" או כשכואב, או שהמחזור נהיה לא סדיר: עוצרים. מפסיקים לשקול, מדברים עם מישהו קרוב, ופונים לרופא/ת המשפחה או לדיאטנית. זה קורה להרבה אנשים, ויש עזרה טובה.</p></div>
+  <h2>גיבוי</h2>
+  <div class="card" id="bk"></div>
+  <p class="small">זה לא ייעוץ רפואי. התוכנית מסכמת עקרונות כלליים ואינה מחליפה רופא/ה או דיאטנית. כאב חד, סחרחורת או משהו חריג: לעצור ולהתייעץ.</p>
+</section>
+</main>
+<nav class="tabs" id="tabs">
+  <a href="#today" data-v="today">היום</a><a href="#week" data-v="week">שבוע</a><a href="#prog" data-v="prog">התקדמות</a><a href="#shop" data-v="shop">קניות</a><a href="#more" data-v="more">עוד</a>
+</nav>
+<div id="toast" role="status"></div>
+<script>
+{
+const PUBLIC = true;
+const LSK = PUBLIC ? "habit-plan-v1" : "hc-hadar-v1";
+const START_DEF = "2026-12-13";
+const DN = ["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+const M = [ // breakfast, lunch, snack, dinner (Sun..Thu)
+ ["יוגורט (או יוגורט חלבון) + 3-4 כפות שיבולת שועל + פרי חתוך","חזה עוף בתנור או במחבת + כוס אורז + סלט ירקות גדול עם טחינה","תפוח + חופן שקדים","חביתה משתי ביצים + 2 פרוסות לחם מלא + סלט קצוץ"],
+ ["2 פרוסות לחם מלא + קוטג' או גבינה לבנה + ביצה קשה + ירקות חתוכים","מג'דרה (עדשים עם אורז או בורגול) + יוגורט + סלט ירוק","חומוס + מקלות גזר ומלפפון","מרק ירקות או עדשים + פרוסת לחם מלא + גבינה"],
+ ["שקשוקה משתי ביצים + פרוסת לחם מלא + סלט","סלט טונה גדול (טונה, ביצה, ירקות, תירס) + תפוח אדמה מבושל או לחם מלא","יוגורט + פרי","פיתה מלאה עם ירקות, טחינה וביצה קשה (או שניצל אפוי)"],
+ ["דייסת שיבולת שועל בחלב + בננה + כפית חמאת בוטנים","קציצות (עוף, בקר או דג) ברוטב עגבניות + בורגול או פתיתים + ירקות מבושלים","פרי + 2 פריכיות עם קוטג'","סלט גדול עם טונה או 2 ביצים + פרוסת לחם"],
+ ["טוסט מלא עם גבינה ועגבנייה + ירקות","פסטה (עדיף מלאה) ברוטב עגבניות עם עוף טחון או עדשים + סלט ירוק","חופן אגוזים + 2 תמרים","חביתת ירק (תרד או פטריות) + לחם מלא + סלט; או שאריות מהצהריים"]];
+const RUN = [ // main part, total minutes incl. 10 min warm-up/cool-down
+ ["8 פעמים: דקה ריצה + דקה וחצי הליכה",30],["6 פעמים: דקה וחצי ריצה + 2 דקות הליכה",31],["5 פעמים: 2 דקות ריצה + 2 דקות הליכה",30],
+ ["4 פעמים: 3 דקות ריצה + 2 דקות הליכה",30],["3 פעמים: 5 דקות ריצה + 2.5 דקות הליכה",33],["8 דקות ריצה, 3 הליכה, 8 ריצה",29],
+ ["פעמיים: 10 דקות ריצה + 2 דקות הליכה",34],["15 דקות ריצה, 2 הליכה, 8 ריצה",35],["20 דקות ריצה רצופה",30],["25-30 דקות ריצה רצופה וקלה",40]];
+const STR = {
+ A:[["סקוואט","3×12","רגליים ברוחב הכתפיים, יורדות לאחור כאילו מתיישבות על כיסא, גב ישר, ברכיים בכיוון האצבעות."],
+    ["גשר ישבן","3×15","על הגב, ברכיים כפופות; מרימות את האגן עד קו ישר מהכתפיים לברכיים, מחזיקות שנייה."],
+    ["שכיבות סמיכה","3×8-10","על הברכיים או עם ידיים על ספה. גוף ישר, החזה יורד לכיוון הידיים."],
+    ["לאנג' לאחור","3×8 לכל רגל","צעד גדול לאחור, שתי הברכיים ל-90 מעלות, חוזרות לעמידה."],
+    ["פלאנק","3×20-40 שניות","על האמות, גוף בקו ישר, בטן אסופה, לא לשקוע באגן."],
+    ["סופרמן","3×10","על הבטן, מרימות יד ורגל נגדית, מחזיקות שנייה ומחליפות."]],
+ B:[["עלייה על מדרגה","3×10 לכל רגל","מדרגה יציבה, דוחפות דרך העקב ועולות, יורדות לאט."],
+    ["דדליפט על רגל אחת","3×8 לכל רגל","עומדות על רגל אחת, הגוף נוטה קדימה והרגל השנייה נמתחת לאחור, גב ישר. אפשר להחזיק קיר."],
+    ["דיפס על כיסא","3×8-10","ידיים על קצה כיסא יציב מאחור, מכופפות מרפקים ויורדות מעט, דוחפות למעלה."],
+    ["פלאנק צד","3×20 שניות לכל צד","על האמה, גוף ישר מהראש לרגליים (אפשר על הברכיים)."],
+    ["דד באג","3×8 לכל צד","על הגב, ידיים למעלה וברכיים ב-90 מעלות; מושיטות לאט יד ורגל נגדית, גב תחתון צמוד לרצפה."],
+    ["הרמות עקבים","3×15","עולות על קצות האצבעות לאט ויורדות לאט. אפשר על קצה מדרגה."]]};
+const WARM = "חימום 5 דקות: הליכה במקום, סיבובי ידיים וירכיים, 10 סקוואטים קלים. 3 סבבים, 45-60 שניות מנוחה בין סטים. בסוף 5 דקות מתיחות.";
+const SHOP = [["ירקות",["מלפפונים","עגבניות","פלפלים","חסה ועלים","גזר","כרוב","בצל, שום","תפוחי אדמה או בטטות","ירקות למרק","תרד או פטריות","תירס (קופסה)"]],
+ ["פירות",["תפוחים","בננות","פירות העונה","לימון","תמרים"]],
+ ["חלבון",["ביצים (12-18)","חזה עוף","עוף או בקר טחון","טונה במים (3-4)","עדשים","חומוס מוכן"]],
+ ["חלב וגבינות",["יוגורט טבעי או יוגורט חלבון","קוטג'","גבינה לבנה","גבינה צהובה","חלב"]],
+ ["פחמימות",["לחם מלא","פיתות מלאות","אורז","בורגול או פתיתים","פסטה (עדיף מלאה)","שיבולת שועל","פריכיות"]],
+ ["שומנים ואגוזים",["טחינה","שמן זית","אגוזים ושקדים","חמאת בוטנים"]],
+ ["שונות",["רסק עגבניות או רוטב","תבלינים","בקבוק מים לעבודה","קופסאות קטנות לביניים"]]];
+const WOPT = ["09:00","09:30","10:00","10:30","11:00","17:00","17:30","18:00","18:30"];
+const WSOPT = ["12:00","13:00","14:00","15:00","16:00","17:00"], WEOPT = ["16:00","17:00","18:00","19:00","20:00","21:00"];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const key = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const pd = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+const dm = d => d.getDate()+"."+(d.getMonth()+1);
+const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+const sunday = d => add(d, -d.getDay());
+const clone = o => JSON.parse(JSON.stringify(o || {}));
+const mins = t => { const [h,m] = t.split(":").map(Number); return h*60+m; };
+const hm = n => { n = Math.round(n/15)*15; return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0"); };
+
+/* ---------- storage: this browser only ---------- */
+const docs = new Map();
+function toast(t){ const e = $("#toast"); e.textContent = t; e.style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = "none", 2800); }
+function get(id){ return docs.get(id) || {}; }
+function load(){ try { const o = JSON.parse(localStorage.getItem(LSK) || "{}") || {}; for (const k in o) docs.set(k, o[k]); } catch(e) {} }
+function put(id, data){
+  if (data) docs.set(id, data); else docs.delete(id);
+  try { localStorage.setItem(LSK, JSON.stringify(Object.fromEntries(docs))); } catch(e) { toast("הדפדפן לא מאפשר לשמור כאן"); }
+  return true;
+}
+
+/* ---------- settings and plan ---------- */
+const S = () => get("settings");
+const pick = (v, opts, def) => opts.includes(v) ? v : def;
+const woT = () => pick(S().wo, WOPT, "10:00"), wsT = () => pick(S().ws, WSOPT, "14:00");
+const weT = () => { const e = pick(S().we, WEOPT, "19:00"); return mins(e) > mins(wsT()) ? e : hm(mins(wsT())+180); };
+const startD = () => { const s = S().start; return /^\d{4}-\d\d-\d\d$/.test(s || "") ? pd(s) : pd(START_DEF); };
+const isWork = w => w <= 4 && !!(S().work || {})[w];
+function runWeek(d){ const n = Math.floor((sunday(d) - sunday(startD()))/6048e5) + 1 - (Number(S().rshift)||0); return Math.max(1, Math.min(10, n)); }
+function workout(d){
+  const w = d.getDay();
+  if (w === 0 || w === 2 || w === 4) { const n = runWeek(d), [main, tot] = RUN[n-1];
+    return {type:"run", tt:`ריצה-הליכה, שבוע ${n} מתוך 10`, tx:`5 דק' הליכה מהירה, ${main}, 5 דק' הליכה לשחרור. ריצה איטית, בקצב שאפשר לדבר בו.`, min:tot}; }
+  if (w === 1 || w === 3) { const s = w === 1 ? "A" : "B";
+    return {type:"str", set:s, tt:`כוח ${s} בבית, כ-30 דקות`, tx:STR[s].map(e => e[0]).join(", ")+". ואם בא: הליכה של 20 דקות.", min:30}; }
+  if (w === 5) return {type:"walk", tt:"הליכה נינוחה או מתיחות", tx:"30-45 דקות, אפשר עם המשפחה.", min:40};
+  return null;
+}
+function plan(d){
+  const w = d.getDay(), L = [], it = (id,t,k,tt,tx,o) => L.push(Object.assign({id,t,k,tt,tx},o||{}));
+  if (w <= 4) {
+    const [b,l,s,dn] = M[w], wk = isWork(w), wo = workout(d);
+    it("wake","08:00","wake","בקימה","כוס מים גדולה ובקבוק ליד. כמה דקות אור יום.");
+    it("b","08:30","meal","ארוחת בוקר",b+".");
+    if (wk) {
+      const ws = wsT(), we = weT();
+      let wt = woT(); if (mins(wt) + 90 > mins(ws)) wt = "10:00";
+      it("wo",wt,"move",wo.tt,wo.tx,{wo});
+      const lt = hm(Math.max(mins("11:30"), mins(ws)-60));
+      it("l",lt,"meal","צהריים לפני העבודה",l+". ארוחה מלאה, כדי לא לצאת רעבה.");
+      it("pack",hm(Math.max(mins(lt)+15, mins(ws)-30)),"prep","לארוז לעבודה","ביניים ובקבוק מים.");
+      it("work",ws,"work","עבודה",ws+"-"+we,{ro:true});
+      it("s",hm((mins(ws)+mins(we))/2),"meal","ביניים בעבודה",s+". מהקופסה הארוזה.");
+      it("dn",hm(mins(we)+30),"meal","ארוחת ערב",dn+(mins(we) >= 20*60 ? ". ארוחה פשוטה; אפשר שאריות מהצהריים." : "."));
+    } else {
+      it("wo",woT(),"move",wo.tt,wo.tx,{wo});
+      it("l","13:00","meal","צהריים",l+".");
+      it("s","16:30","meal","ביניים",s+".");
+      it("dn","19:30","meal","ארוחת ערב",dn+".");
+    }
+    it("bed","23:30","wake","לישון","מסכים בצד ב-23:00. 7.5-9 שעות שינה.");
+    return L.sort((a,b) => a.t < b.t ? -1 : a.t > b.t ? 1 : 0);
+  }
+  if (w === 5) {
+    it("wake","08:00","wake","בקימה","כוס מים גדולה.");
+    it("b","08:45","meal","ארוחת בוקר","כמו באמצע השבוע, לבחירה.");
+    it("wo","10:00","move",workout(d).tt,workout(d).tx,{wo:workout(d)});
+    it("l","12:30","meal","צהריים קלים","סלט גדול + חביתה או טונה + פרוסת לחם. להגיע לארוחת שבת רעבה, לא מורעבת.");
+    it("sh","ערב","shared","ארוחת שבת","עם המשפחה, בהנאה: להתחיל בסלטים, חלבון וירקות בצלחת, ומה שאוהבים. חלה וקינוח במנה רגילה.",{ro:true});
+    return L;
+  }
+  it("sh1","שבת","shared","ארוחות שבת","ארוחות משפחתיות, בנחת ובהנאה. בלי סימונים, בלי ספירה ובלי פיצוי אחר כך.",{ro:true});
+  it("sh2","שבת","shared","תנועה","הליכה משפחתית אם בא, בלי מדידה.",{ro:true});
+  return L;
+}
+function strHtml(s){ return `<details class="ex"><summary>איך עושים את התרגילים</summary><p class="small" style="margin:4px 0">${esc(WARM)}</p><ol>${STR[s].map(e => `<li><b>${esc(e[0])}</b>, ${esc(e[1])}: ${esc(e[2])}</li>`).join("")}</ol><p class="small">כשכל הסטים קלים: עוד 2-3 חזרות, קצב איטי יותר, או תיק גב עם בקבוקי מים.</p></details>`; }
+function runHtml(d){ const n = runWeek(d); return `<details class="ex"><summary>על תוכנית הריצה</summary><p class="small" style="margin:4px 0">10 שבועות, 3 פעמים בשבוע, עד 25-30 דקות ריצה רצופה. מותר לחזור על שבוע שהיה קשה. כאב חד או כאב שלא עובר: לעצור.</p><div class="chips"><button class="chip" data-act="rrep">לחזור על שבוע ${n}</button>${n < 10 ? `<button class="chip" data-act="rskip">לעבור לשבוע ${n+1}</button>` : ""}</div></details>`; }
+function weekStats(d){
+  const s = sunday(d); let m = 0, run = 0, str = 0, sl = [], wa = [], days = 0;
+  for (let i = 0; i < 6; i++) { const dd = add(s,i), x = get("d-"+key(dd)), t = x.t || {}, wo = workout(dd);
+    m += Number(x.act)||0; if (Number(x.act) > 0 && wo) { if (wo.type === "run") run++; if (wo.type === "str") str++; }
+    if (Number(x.sleep)) sl.push(Number(x.sleep)); if (Number(x.water)) wa.push(Number(x.water));
+    if (["b","l","s","dn"].filter(k => t[k]).length >= 3) days++; }
+  const avg = a => a.length ? (a.reduce((p,c) => p+c, 0)/a.length).toFixed(1) : "–";
+  return {m, run, str, days, sleep:avg(sl), water:avg(wa)};
+}
+function meterHtml(d){ const {m,run,str} = weekStats(d), p = Math.min(100, m/150*100);
+  return `<div class="card"><div class="hrow"><h3>תנועה השבוע</h3><b>${m} / 150 דק'</b></div><div class="meter"><i style="width:${p}%"></i></div><div class="small">${m >= 150 ? "היעד השבועי הושג" : "נשארו "+(150-m)+" דקות"} · ריצה-הליכה ${run}/3 · כוח ${str}/2</div></div>`; }
+function score(d){ const x = get("d-"+key(d)), t = x.t || {}, L = plan(d).filter(i => !i.ro); if (!L.length) return 0;
+  return L.filter(i => i.wo ? Number(x.act) > 0 : t[i.id]).length / L.length; }
+
+/* ---------- views ---------- */
+let cur = today(), view = "today";
+function rToday(){
+  const d = cur, x = get("d-"+key(d)), t = x.t || {}, w = d.getDay(), sat = w === 6;
+  $("#ht").textContent = key(d) === key(today()) ? "היום, יום "+DN[w] : "יום "+DN[w];
+  $("#hs").textContent = dm(d)+"."+d.getFullYear() + (w <= 4 ? (isWork(w) ? " · יום עבודה" : " · יום חופשי") : "");
+  let h = "";
+  if (today() < startD() && key(d) === key(today())) h += `<div class="banner"><b>מתחילות ביום ${DN[startD().getDay()]} ${dm(startD())}.</b> אפשר כבר להציץ ולסמן. ימי העבודה והשעות: בלשונית "עוד".</div>`;
+  if (sat) h += `<div class="banner"><b>שבת שלום.</b> אין מה לסמן היום.</div>`;
+  if (w <= 4) h += `<div class="seg" role="group" aria-label="סוג היום"><button data-act="work" data-v="0" class="${isWork(w)?"":"on"}">יום חופשי</button><button data-act="work" data-v="1" class="${isWork(w)?"on":""}">יום עבודה</button></div>`;
+  for (const i of plan(d)) {
+    const on = i.wo ? Number(x.act) > 0 : !!t[i.id];
+    h += `<div class="k-${i.k}"><button class="it${i.ro?" ro":""}" role="checkbox" aria-checked="${on && !i.ro}" ${i.ro?"aria-disabled=true":""} data-act="tick" data-id="${i.id}" data-wm="${i.wo?i.wo.min:0}"><span class="tm">${esc(i.t)}</span><span><span class="tt">${esc(i.tt)}</span><br><span class="tx">${esc(i.tx)}</span></span><span class="ck">✓</span></button>`;
+    if (i.wo) { h += `<div class="chips" style="margin:0 68px 8px 0" aria-label="כמה דקות">${[15,20,30,40,60].map(m => `<button class="chip${Number(x.act)===m?" on":""}" data-act="act" data-m="${m}">${m} דק'</button>`).join("")}</div>`;
+      if (i.wo.type === "str") h += strHtml(i.wo.set); if (i.wo.type === "run") h += runHtml(d); }
+    h += `</div>`;
+  }
+  if (!sat) {
+    h += meterHtml(d);
+    const cnt = (f, label, goal, note) => `<div class="cnt"><span>${label}<br><span class="small">${note}</span></span><span class="b"><button data-act="cnt" data-f="${f}" data-v="-1" aria-label="פחות">−</button><output>${Number(x[f])||0}</output><button data-act="cnt" data-f="${f}" data-v="1" aria-label="יותר">+</button></span></div>`;
+    h += `<div class="card">${cnt("water","כוסות מים",8,"בערך 8, יותר בימי ריצה")}${cnt("veg","מנות ירקות",4,"לפחות 4 (כוס חתוכים או קערית סלט)")}</div>
+      <div class="card"><h3>רשות: שינה ומצב רוח</h3><div class="small" style="margin-top:6px">שעות שינה בלילה</div><div class="chips">${[5,6,7,8,9,10].map(v => `<button class="chip${Number(x.sleep)===v?" on":""}" data-act="set" data-f="sleep" data-v="${v}">${v}</button>`).join("")}</div>
+      <div class="small" style="margin-top:10px">מצב רוח ואנרגיה</div><div class="chips">${["קשה","סביר","טוב","מצוין"].map((v,j) => `<button class="chip${Number(x.mood)===j+1?" on":""}" data-act="set" data-f="mood" data-v="${j+1}">${v}</button>`).join("")}</div></div>`;
+  }
+  $("#today").innerHTML = h;
+}
+function rWeek(){
+  $("#ht").textContent = "השבוע"; const s = sunday(today());
+  $("#hs").textContent = dm(s)+" עד "+dm(add(s,6));
+  let h = meterHtml(s) + `<div class="card small">● כתום: תנועה. ריצה-הליכה בא', ג', ה'; כוח בב' וד'; שישי הליכה. אפשר להחליף ימים, רק לא לרוץ יומיים ברצף. לחיצה על "חופשי / עבודה" מחליפה את סוג היום (נשמר לכל השבועות).</div>`;
+  for (let i = 0; i < 7; i++) {
+    const d = add(s,i), now = key(d) === key(today());
+    h += `<div class="wd${now?" now":""}"><div class="hrow"><h3>יום ${DN[i]} <span class="small">${dm(d)}</span></h3>${i <= 4 ? `<button class="chip${isWork(i)?" on":""}" data-act="wwork" data-dow="${i}">${isWork(i) ? "יום עבודה" : "יום חופשי"}</button>` : ""}</div><ul>${plan(d).filter(x => !["wake","bed","pack"].includes(x.id)).map(x => `<li class="${x.k==="move"?"mv":""}"><b>${esc(x.t)}</b><span><strong>${esc(x.tt)}:</strong> ${esc(x.tx)}</span></li>`).join("")}</ul></div>`;
+  }
+  $("#week").innerHTML = h;
+}
+function weights(){ return [...docs.entries()].filter(([k,v]) => k.startsWith("w-") && Number(v.kg) > 0).map(([k,v]) => ({d:k.slice(2), kg:Number(v.kg)})).sort((a,b) => a.d < b.d ? -1 : 1); }
+function rProg(){
+  $("#ht").textContent = "התקדמות"; $("#hs").textContent = "הרגלים, תנועה ושינה";
+  const st = weekStats(today()), n = runWeek(today());
+  const cell = (l, v, s) => `<div><span class="small">${l}</span><b>${v}</b>${s?`<span class="small">${s}</span>`:""}</div>`;
+  let h = meterHtml(today()) + `<div class="stats">${cell("ימים עם 3+ ארוחות", st.days+" / 6")}${cell("ממוצע שינה", st.sleep, "שעות בלילה")}${cell("ממוצע מים", st.water, "כוסות ביום")}${cell("תוכנית הריצה", "שבוע "+n, "מתוך 10")}</div>`;
+  h += `<div class="card"><h3>4 השבועות האחרונים</h3><p class="small" style="margin:4px 0 0">כמה מהיום סומן. לא צריך מושלם: 4 ימים טובים בשבוע זה מצוין.</p><div class="hm"><span></span>${DN.map(x => `<span>${x[0]}'</span>`).join("")}`;
+  const s0 = add(sunday(today()), -21);
+  for (let wk = 0; wk < 4; wk++) { const ws = add(s0, wk*7); h += `<span>${dm(ws)}</span>`;
+    for (let i = 0; i < 7; i++) { const d = add(ws,i), td = key(d) === key(today()) ? " td" : "";
+      if (i === 6) { h += `<span class="c sh${td}" aria-label="שבת">ש</span>`; continue; }
+      if (d > today()) { h += `<span class="c${td}"></span>`; continue; }
+      const p = score(d); h += `<span class="c${td}" style="background:color-mix(in srgb, var(--ok) ${Math.round(p*85)}%, var(--pri2))" aria-label="${dm(d)}: ${Math.round(p*100)}%">${p ? Math.round(p*100) : ""}</span>`; } }
+  h += `</div></div>`;
+  $("#prog").innerHTML = h;
+  $("#wcard").style.display = S().hideW ? "none" : "";
+  if (!S().hideW) rWeight();
+}
+function rWeight(){
+  const L = weights(), h = Number(get("profile").h) >= 120 ? Number(get("profile").h)/100 : 0;
+  let note = "", warn = true;
+  if (L.length) { const first = L[0].kg, last = L[L.length-1].kg, lo = h ? 18.5*h*h : 0, wk = (pd(L[L.length-1].d) - pd(L[0].d))/6048e5;
+    if (lo && last < lo) note = "המשקל מתחת לטווח התקין לגובה: לא לרדת עוד. כדאי לדבר עם רופא/ה.";
+    else if (first - last > 3) note = "ירדת כבר יותר מ-3 ק\"ג, וזה הקצה העליון של התוכנית. מעכשיו שומרים, לא יורדים.";
+    else if (wk >= 2 && (first-last)/wk > 0.5) note = "הירידה מהירה מהקצב שבתוכנית. כדאי להוסיף אוכל ולא לדלג על ארוחות.";
+    else if (L.length > 1) { warn = false; note = "השינוי מההתחלה: " + ((last-first > 0 ? "+" : "") + (last-first).toFixed(1)) + " ק\"ג. בכל מקרה, הכושר וההרגלים הם המדד העיקרי."; } }
+  $("#wnote").innerHTML = note ? `<p class="${warn ? "warn" : "small"}">${esc(note)}</p>` : "";
+  $("#wlist").innerHTML = L.length ? L.slice().reverse().map(e => `<div class="wl"><span>${esc(dm(pd(e.d))+"."+e.d.slice(0,4))}</span><b>${e.kg.toFixed(1)} ק"ג</b><button class="del" data-act="wdel" data-d="${esc(e.d)}" aria-label="מחיקה">×</button></div>`).join("") : `<p class="small">אין שקילות, וזה בסדר גמור.</p>`;
+  drawChart();
+}
+function drawChart(){
+  const s = $("#wchart"), Wd = s.clientWidth, Hh = s.clientHeight; if (!Wd) return;
+  const L = weights();
+  if (L.length < 2) { s.innerHTML = `<text x="${Wd/2}" y="${Hh/2}" text-anchor="middle" font-size="14" fill="var(--mut)">הגרף מופיע אחרי שתי שקילות</text>`; return; }
+  const t0 = +pd(L[0].d), t1 = Math.max(+pd(L[L.length-1].d), t0 + 28*864e5), ks = L.map(e => e.kg);
+  const lo = Math.floor(Math.min(...ks) - 2), hi = Math.ceil(Math.max(...ks) + 2);
+  const pl = 34, pr = 10, pt = 10, pb = 24, X = t => Wd - pr - (t - t0)/(t1 - t0)*(Wd - pl - pr), Y = v => pt + (hi - v)/(hi - lo)*(Hh - pt - pb);
+  let o = "";
+  for (let v = lo; v <= hi; v += 2) o += `<line x1="${pr}" x2="${Wd-pl}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${Wd-pl+4}" y="${Y(v)+4}" font-size="12" fill="var(--mut)">${v}</text>`;
+  for (let t = t0; t <= t1; t += 4*6048e5) o += `<text x="${X(t)}" y="${Hh-6}" font-size="12" fill="var(--mut)" text-anchor="middle">${dm(new Date(t))}</text>`;
+  o += `<polyline fill="none" stroke="var(--pri)" stroke-width="2.5" points="${L.map(e => X(+pd(e.d))+","+Y(e.kg)).join(" ")}"/>`;
+  o += L.map(e => `<circle cx="${X(+pd(e.d))}" cy="${Y(e.kg)}" r="4.5" fill="var(--acc)"/>`).join("");
+  s.innerHTML = o;
+}
+function rShop(){
+  $("#ht").textContent = "קניות"; $("#hs").textContent = "בסיס לשבוע";
+  const c = get("shop").c || {}, n = Object.keys(c).length;
+  $("#shop").innerHTML = `<div class="hrow" style="margin:6px 0"><span class="small">${n} סומנו</span><button class="btn ghost" data-act="shopclr">ניקוי סימונים</button></div>` + SHOP.map(([g,items],gi) => `<h2>${esc(g)}</h2><div class="sh">${items.map((x,i) => `<label><input type="checkbox" data-act="shop" data-id="${gi}-${i}" ${c[gi+"-"+i]?"checked":""}><span>${esc(x)}</span></label>`).join("")}</div>`).join("");
+}
+let impArm = 0;
+function rMore(){
+  $("#ht").textContent = "עוד"; $("#hs").textContent = "כללים, הגדרות וגיבוי";
+  const st = S(), wk = st.work || {}, sel = (k, opts, v) => `<select data-set="${k}">${opts.map(t => `<option${t===v?" selected":""}>${t}</option>`).join("")}</select>`;
+  $("#set").innerHTML = `<div class="small">ימי עבודה (אחר הצהריים)</div><div class="chips">${DN.slice(0,5).map((n,i) => `<button class="chip${wk[i]?" on":""}" data-act="wday" data-dow="${i}" aria-pressed="${!!wk[i]}">${n}</button>`).join("")}</div>
+    <div class="tgrid" style="margin-top:12px"><label>עבודה מ-${sel("ws",WSOPT,wsT())}</label><label>עד${sel("we",WEOPT,weT())}</label>
+    <label>שעת האימון${sel("wo",WOPT,woT())}</label><label>תאריך התחלה<input type="date" data-set="start" value="${key(startD())}"></label></div>
+    <p class="small">בימי עבודה האימון עובר ל-10:00 אם השעה שבחרת נוגעת בעבודה. הצהריים כשעה לפני העבודה, ביניים ארוז באמצע, וערב כחצי שעה אחרי.</p>
+    <div class="small" style="margin-top:8px">תוכנית הריצה: עכשיו שבוע ${runWeek(today())} מתוך 10</div><div class="chips"><button class="chip" data-act="rrep">לחזור על השבוע</button><button class="chip" data-act="rskip">שבוע קדימה</button><button class="chip" data-act="rreset">לפי התאריך</button></div>
+    <label style="margin-top:12px">גובה בס"מ (רשות, רק לבדיקת טווח תקין)<input type="number" data-set="h" min="120" max="220" step="1" inputmode="numeric" value="${Number(get("profile").h)||""}" style="width:110px"></label>
+    <label style="flex-direction:row;display:flex;align-items:center;gap:10px;margin-top:12px;font-size:16px;color:var(--ink)"><input type="checkbox" data-set="hideW" ${st.hideW?"checked":""} style="width:22px;height:22px;min-height:0"> להסתיר את המשקל לגמרי</label>`;
+  $("#bk").innerHTML = `<p class="small" style="margin-top:0">הנתונים נשמרים רק בדפדפן הזה, בטלפון הזה. מחיקת נתוני גלישה תמחק אותם: כדאי לגבות פעם בשבוע (להעתיק ולשמור, למשל בהודעה לעצמך).</p>
+    <div class="row"><button class="btn" data-act="bcopy">העתקת גיבוי</button><button class="btn ghost" data-act="bdl">הורדת קובץ גיבוי</button></div>
+    <label style="margin-top:12px">שחזור: להדביק כאן גיבוי, או לבחור קובץ<textarea id="bin" spellcheck="false"></textarea></label>
+    <div class="row"><input type="file" id="bfile" accept=".json,application/json,text/plain" aria-label="קובץ גיבוי"><button class="btn ghost" data-act="bimp">שחזור</button></div>`;
+}
+function backup(){ return JSON.stringify({app:"habit-plan", v:1, at:new Date().toISOString(), docs:Object.fromEntries(docs)}); }
+function restore(txt){
+  let o; try { o = JSON.parse(txt); } catch(e) { toast("הגיבוי לא תקין"); return; }
+  const d = o && o.docs; if (!d || typeof d !== "object") { toast("הגיבוי לא תקין"); return; }
+  let n = 0; for (const k in d) if (/^(d-|w-)\d{4}-\d\d-\d\d$|^(shop|settings|profile)$/.test(k) && d[k] && typeof d[k] === "object") { put(k, clone(d[k])); n++; }
+  toast("שוחזרו "+n+" רשומות"); render(true);
+}
+const VIEWS = ["today","week","prog","shop","more"];
+function render(force){
+  for (const v of VIEWS) $("#v-"+v).classList.toggle("on", v === view);
+  for (const a of document.querySelectorAll(".tabs a")) a.classList.toggle("on", a.dataset.v === view);
+  $("#dnav").style.visibility = view === "today" ? "visible" : "hidden";
+  if (view === "today") rToday(); else if (view === "week") rWeek(); else if (view === "prog") rProg(); else if (view === "shop") rShop();
+  else if (force || !document.activeElement || !$("#v-more").contains(document.activeElement) || document.activeElement.tagName === "BUTTON") rMore();
+}
+function route(){ const h = location.hash.slice(1); view = VIEWS.includes(h) ? h : "today"; render(true); scrollTo(0,0); }
+
+/* ---------- events ---------- */
+function upd(f){ const k = "d-"+key(cur), x = clone(get(k)); x.t = x.t || {}; f(x); put(k, x); render(); }
+function setS(f){ const st = clone(S()); f(st); put("settings", st); render(); }
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-act]"); if (!b) return; const a = b.dataset.act;
+  if (a === "prev" || a === "next") { cur = add(cur, a === "prev" ? -1 : 1); render(); return; }
+  if (a === "tick") { if (b.classList.contains("ro")) return;
+    const id = b.dataset.id, wm = Number(b.dataset.wm); upd(x => { if (wm) x.act = Number(x.act) > 0 ? 0 : wm; else x.t[id] = !x.t[id]; }); }
+  if (a === "act") upd(x => { const m = Number(b.dataset.m); x.act = Number(x.act) === m ? 0 : m; });
+  if (a === "cnt") upd(x => { const f = b.dataset.f; x[f] = Math.max(0, Math.min(30, (Number(x[f])||0) + Number(b.dataset.v))); });
+  if (a === "set") upd(x => { const f = b.dataset.f, v = Number(b.dataset.v); x[f] = Number(x[f]) === v ? 0 : v; });
+  if (a === "work") setS(st => { st.work = st.work || {}; st.work[cur.getDay()] = b.dataset.v === "1"; });
+  if (a === "wwork" || a === "wday") setS(st => { const w = Number(b.dataset.dow); st.work = st.work || {}; st.work[w] = !st.work[w]; });
+  if (a === "rrep") { setS(st => { st.rshift = (Number(st.rshift)||0) + 1; }); toast("עוד שבוע באותו שלב. זה בסדר גמור."); }
+  if (a === "rskip") setS(st => { st.rshift = (Number(st.rshift)||0) - 1; });
+  if (a === "rreset") setS(st => { st.rshift = 0; });
+  if (a === "wdel") { put("w-"+b.dataset.d, null); render(); }
+  if (a === "shopclr") { put("shop", {c:{}}); render(); }
+  if (a === "bcopy") { try { await navigator.clipboard.writeText(backup()); toast("הגיבוי הועתק. להדביק ולשמור במקום בטוח."); } catch(err) { $("#bin").value = backup(); $("#bin").select(); toast("לא הצלחתי להעתיק; הגיבוי בתיבה, אפשר להעתיק ידנית"); } }
+  if (a === "bdl") { try { const u = URL.createObjectURL(new Blob([backup()], {type:"application/json"})), l = document.createElement("a"); l.href = u; l.download = "plan-backup-"+key(today())+".json"; document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); } catch(err) { toast("ההורדה לא הצליחה; אפשר להעתיק במקום"); } }
+  if (a === "bimp") { const f = $("#bfile").files[0], t = $("#bin").value.trim();
+    if (!f && !t) { toast("להדביק גיבוי או לבחור קובץ"); return; }
+    if (Date.now() - impArm > 5000) { impArm = Date.now(); toast("לחיצה נוספת תחליף רשומות באותם תאריכים"); return; }
+    impArm = 0; if (f) restore(await f.text()); else restore(t); }
+});
+document.addEventListener("change", e => { const b = e.target, k = b.dataset.set;
+  if (k) {
+    if (k === "h") { const v = Number(b.value); if (b.value && !(v >= 120 && v <= 220)) { toast("גובה בס\"מ, למשל 165"); return; } put("profile", {h: v || 0}); toast("נשמר"); return; }
+    if (k === "start") { if (!/^\d{4}-\d\d-\d\d$/.test(b.value)) return; }
+    setS(st => { st[k] = k === "hideW" ? b.checked : b.value; }); toast("נשמר"); return; }
+  if (b.dataset.act !== "shop") return;
+  const s = clone(get("shop")); s.c = s.c || {}; if (b.checked) s.c[b.dataset.id] = 1; else delete s.c[b.dataset.id];
+  put("shop", s); render(); });
+$("#wform").addEventListener("submit", e => { e.preventDefault(); const d = $("#wdate").value, kg = Number($("#wkg").value);
+  if (!d || !(kg >= 30 && kg <= 200)) { toast("משקל לא תקין"); return; }
+  const sw = key(sunday(pd(d))), ew = key(add(sunday(pd(d)), 6));
+  for (const e2 of weights()) if (e2.d >= sw && e2.d <= ew && e2.d !== d) docs.delete("w-"+e2.d); // one weigh-in per week
+  put("w-"+d, {kg: Math.round(kg*10)/10}); $("#wkg").value = ""; toast("נשמר"); render(); });
+$("#wdate").value = key(today());
+new ResizeObserver(() => { if (view === "prog" && !S().hideW) drawChart(); }).observe($("#wchart"));
+addEventListener("hashchange", route);
+load(); route();
+if (PUBLIC && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
