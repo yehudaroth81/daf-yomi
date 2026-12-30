@@ -1,0 +1,1075 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta name="robots" content="noindex,nofollow">
+<title>הרמב״ם בריצה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
+<style>
+/* Layout: sticky control bar; slide = text column (Gemara + explanation) beside the logic flow; bottom line closes each slide. */
+:root{
+  --bg:#F3F5F7; --surface:#FFFFFF; --ink:#18202E; --muted:#5A6375; --line:#DCE1E8; --accent:#24477A; --accent-ink:#FFFFFF;
+  --t-verse:#8A5A2B; --t-drasha:#0E7A84; --t-scene:#9C4F86; --sch:#3E8A3A; --sky:#E9F1F8;
+  --t-opinion:#4447B8; --t-source:#5E6B80; --t-question:#A06400; --t-kushya:#BF3A2B; --t-proof:#2563A8; --t-answer:#23804F; --t-rejection:#BF560D; --t-conclusion:#6D44A8;
+  --f-text:"Frank Ruhl Libre","David Libre","Times New Roman",serif;
+  --f-ui:"Assistant","Segoe UI",Arial,sans-serif;
+  --f-rashi:"Assistant","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F131A; --surface:#171C25; --ink:#E6EAF0; --muted:#9AA3B2; --line:#2A313D; --accent:#8FB2E8; --accent-ink:#0F131A;
+  --t-opinion:#A3A6F7; --t-source:#A4AFC2; --t-question:#E3A93B; --t-kushya:#F07A6C; --t-proof:#73A8EE; --t-answer:#5BC48A; --t-rejection:#F2955A; --t-conclusion:#B595EC;
+  --t-verse:#D6A774; --t-drasha:#58C6CF; --t-scene:#DA8FC6; --sch:#6CC067; --sky:#162232;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F131A; --surface:#171C25; --ink:#E6EAF0; --muted:#9AA3B2; --line:#2A313D; --accent:#8FB2E8; --accent-ink:#0F131A;
+  --t-opinion:#A3A6F7; --t-source:#A4AFC2; --t-question:#E3A93B; --t-kushya:#F07A6C; --t-proof:#73A8EE; --t-answer:#5BC48A; --t-rejection:#F2955A; --t-conclusion:#B595EC;
+  --t-verse:#D6A774; --t-drasha:#58C6CF; --t-scene:#DA8FC6; --sch:#6CC067; --sky:#162232;
+  color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.55;direction:rtl}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-block:10px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font-family:var(--f-text);font-size:1.25rem;font-weight:700}
+.brand span{font-family:var(--f-rashi);color:var(--muted);font-size:.9rem}
+.progress{display:flex;gap:4px;flex:1 1 220px;min-width:0}
+.progress button{flex:1;height:8px;border:0;border-radius:4px;background:var(--line);cursor:pointer;padding:0}
+.progress button.done{background:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.progress button.cur{background:var(--accent)}
+.progress button.ok{box-shadow:0 0 0 2px color-mix(in srgb,var(--t-answer) 70%,transparent) inset}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.timer{font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted);min-width:4.5em;text-align:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:5px 11px;cursor:pointer;font-size:.9rem}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.chip-btn{border:1px solid var(--line);background:transparent;border-radius:8px;padding:5px 11px;cursor:pointer;font-size:.9rem}
+.chip-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
+
+/* slide head */
+main{padding-block:22px 120px}
+.eyebrow{font-family:var(--f-rashi);color:var(--muted);font-size:.92rem;letter-spacing:.02em}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:flex-end;margin-bottom:18px}
+.head h1{font-family:var(--f-text);font-size:clamp(1.55rem,3.2vw,2.2rem);line-height:1.25;margin:4px 0 8px;text-wrap:balance;font-weight:700}
+.speakers{display:flex;flex-wrap:wrap;gap:6px}
+.spk{font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--surface)}
+.spk small{color:var(--muted);margin-inline-start:4px}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap}
+.head-actions a{color:var(--accent);font-size:.9rem;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:5px 11px}
+.head-actions a:hover{border-color:var(--accent)}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:.9rem;color:var(--t-question);background:color-mix(in srgb,var(--t-question) 10%,transparent);border-radius:8px;padding:8px 12px;margin-bottom:16px}
+
+/* columns */
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;min-width:0}
+.panel-title{font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.06em;margin:0 0 10px}
+
+.gemara{display:grid;gap:14px}
+.seg-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:baseline}
+.ref{font-family:var(--f-rashi);font-size:.75rem;color:var(--muted);white-space:nowrap}
+.gtext{font-family:var(--f-text);font-size:1.32rem;line-height:2.05;margin:0}
+.gtext [data-n]{--c:var(--muted);background:color-mix(in srgb,var(--c) 15%,transparent);box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--c) 70%,transparent);border-radius:3px;padding:1px 2px;cursor:pointer;transition:opacity .15s,background .15s}
+.gtext [data-n].hidden-step{background:transparent;box-shadow:none;cursor:default}
+.has-active .gtext [data-n]:not(.on){opacity:.38}
+.has-active .gtext [data-n].on{background:color-mix(in srgb,var(--c) 28%,transparent)}
+
+.explain{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);display:grid;gap:10px}
+.explain p{margin:0;max-width:68ch;font-size:1.02rem;padding-inline-start:12px;border-inline-start:2px solid transparent;transition:opacity .15s}
+.explain p b{font-family:var(--f-text);font-weight:700;font-size:1.06em}
+.explain p.on{border-inline-start-color:var(--c)}
+.has-active .explain p:not(.on){opacity:.45}
+
+/* flow */
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-bottom:12px;font-size:.78rem;color:var(--muted)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--c);margin-inline-end:5px;vertical-align:middle}
+.flow{display:grid;gap:10px}
+.node{--c:var(--muted);position:relative;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:color-mix(in srgb,var(--c) 6%,var(--surface));border-radius:10px;padding:10px 12px;cursor:pointer;margin-inline-start:calc(var(--d,0) * 22px);transition:opacity .2s,transform .2s,box-shadow .15s}
+.node[data-d]:not([data-d="0"])::before{content:"";position:absolute;inset-inline-start:-14px;top:-11px;width:12px;height:30px;border-inline-start:2px solid var(--line);border-bottom:2px solid var(--line);border-end-start-radius:8px}
+.node .top{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-bottom:3px}
+.pill{font-size:.74rem;font-weight:700;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:999px;padding:0 8px}
+.who{font-size:.8rem;color:var(--muted);font-weight:600}
+.onto{font-size:.74rem;color:var(--muted);margin-inline-start:auto}
+.node .txt{font-size:.98rem}
+.node.on{box-shadow:0 0 0 2px var(--c)}
+.has-active .node:not(.on){opacity:.5}
+.node.pending{opacity:.0;transform:translateY(4px);pointer-events:none;height:0;padding:0;border:0;margin:0;overflow:hidden}
+.node.pending::before{display:none}
+@media (prefers-reduced-motion:reduce){.node,.gtext [data-n],.explain p{transition:none}}
+
+.widget{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.widget h3{font-size:.95rem;margin:0 0 8px}
+.wtabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:center}
+th{color:var(--muted);font-weight:600;background:color-mix(in srgb,var(--line) 35%,transparent)}
+td.rowh{font-weight:600;text-align:start}
+td.diff{background:color-mix(in srgb,var(--t-question) 18%,transparent);font-weight:700}
+.wnote{font-size:.78rem;color:var(--muted);margin-top:6px}
+
+.bottomline{margin-top:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--ink);color:var(--bg);border-radius:12px;padding:14px 18px}
+.bottomline .lbl{font-family:var(--f-rashi);font-size:.85rem;opacity:.75;white-space:nowrap}
+.bottomline p{margin:0;font-family:var(--f-text);font-size:1.18rem;font-weight:500;text-wrap:balance}
+
+/* nav */
+.nav{position:fixed;inset:auto 0 0;z-index:5;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;padding-block:10px}
+.nav .btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600}
+.nav .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.nav .btn:disabled{opacity:.4;cursor:default}
+.keys{font-size:.8rem;color:var(--muted)}
+@media (max-width:600px){.keys{display:none}}
+
+/* summary */
+.sum-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.sum-grid{grid-template-columns:minmax(0,1fr)}}
+.times{display:grid;gap:6px}
+.trow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:.88rem}
+.trow .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow .barbg{height:10px;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:5px;overflow:hidden}
+.trow .barf{height:100%;background:var(--accent);border-radius:5px}
+.trow .v{font-variant-numeric:tabular-nums;text-align:end;color:var(--muted)}
+.total{font-family:var(--f-text);font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums}
+.quiz{display:grid;gap:12px}
+.qi{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.qi .q{font-weight:600;margin-bottom:6px}
+.qi .ans{margin:8px 0;color:var(--ink);font-family:var(--f-text);font-size:1.05rem}
+.qi .row{display:flex;gap:8px;flex-wrap:wrap}
+.qi .row button{border:1px solid var(--line);background:transparent;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:.88rem}
+.qi .row button[aria-pressed="true"].yes{border-color:var(--t-answer);color:var(--t-answer);font-weight:700}
+.qi .row button[aria-pressed="true"].no{border-color:var(--t-kushya);color:var(--t-kushya);font-weight:700}
+.score{font-weight:700}
+.credits{font-size:.8rem;color:var(--muted);margin-top:28px;max-width:80ch}
+.credits a{color:inherit}
+.copied{font-size:.85rem;color:var(--t-answer);margin-inline-start:8px}
+.node.pause{border-style:dashed;background:transparent}
+.node.pause .txt{font-weight:600;color:var(--c)}
+.bridge{margin:0;max-width:68ch}
+.bridge b{font-family:var(--f-text)}
+.map{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.maprow{width:100%;display:grid;grid-template-columns:1.8em minmax(0,1fr) auto 3.2em;gap:10px;align-items:center;text-align:start;border:0;border-radius:8px;background:transparent;padding:7px 8px;cursor:pointer}
+.maprow:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.mk{font-family:var(--f-rashi);color:var(--muted);text-align:center}
+.mt{font-weight:600;min-width:0}
+.ma,.mm{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.qi .row button.opt[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:700}
+.dinim{margin-bottom:20px}
+.dinim ol{margin:0;padding-inline-start:1.4em;display:grid;gap:6px;font-family:var(--f-text);font-size:1.12rem}
+.dinim b{font-weight:700}
+.pre-check{margin-bottom:20px;display:grid;gap:10px}
+.pq .q{font-weight:600}
+.pq .guess{font-size:.9rem;color:var(--muted)}
+.pq .ans{font-family:var(--f-text);font-size:1.05rem}
+.dafsel select{font:inherit;font-family:var(--f-rashi);font-size:.95rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.when{display:block;font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:2px}
+.dfields{display:grid;gap:8px}
+.dfields label{display:grid;grid-template-columns:minmax(0,1fr) 6.5em auto;gap:8px;align-items:center;font-size:.92rem}
+.dfields input{font:inherit;width:100%;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.dfields small{color:var(--muted)}
+.dres{margin-top:10px;font-size:1.05rem}
+.dres b{font-family:var(--f-text);font-size:1.3rem;color:var(--t-conclusion);font-variant-numeric:tabular-nums}
+.verses{margin-top:16px;display:grid;gap:10px}
+.verse{--c:var(--t-verse);border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));background:color-mix(in srgb,var(--c) 5%,var(--surface));border-radius:10px;padding:10px 14px;transition:opacity .15s}
+.verse.vhide{opacity:.25}
+.has-active .verse[data-n]:not(.on){opacity:.45}
+.verse.on{box-shadow:0 0 0 2px var(--c)}
+.vhead{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;color:var(--muted);font-family:var(--f-rashi)}
+.vhead a{color:var(--accent);text-decoration:none;font-family:var(--f-ui)}
+.vtext{margin:4px 0 0;font-family:var(--f-text);font-size:1.22rem;line-height:2}
+.vk{background:color-mix(in srgb,var(--c) 18%,transparent);color:inherit;border-radius:3px;padding:0 2px;box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--c) 65%,transparent)}
+.vk sup{font-family:var(--f-ui);font-size:.62em;font-weight:700;color:var(--c);margin-inline-end:2px}
+.discuss{margin-top:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;border:1.5px dashed var(--t-scene);border-radius:12px;padding:12px 18px}
+.discuss .lbl{font-family:var(--f-rashi);font-size:.85rem;color:var(--t-scene);white-space:nowrap}
+.discuss p{margin:0;font-size:1.05rem;font-weight:600}
+.where{margin-bottom:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.where summary{cursor:pointer;font-size:.88rem;font-weight:600;color:var(--muted)}
+.tree{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px}
+.tr button{width:100%;text-align:start;border:0;background:transparent;cursor:pointer;padding:5px 8px;padding-inline-start:calc(8px + var(--d)*18px);border-radius:6px;font-size:.92rem;position:relative}
+.tr button::before{content:"";position:absolute;inset-inline-start:calc(var(--d)*18px - 6px);top:50%;width:8px;border-top:1.5px solid var(--line)}
+.tr[style*="--d:0"] button::before{display:none}
+.tr button:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.tr.side button{color:var(--muted);font-style:italic}
+.tr.past button{color:var(--muted)}
+.tr.cur button{color:var(--accent);font-weight:700;background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.tr .tag{font-style:normal;font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:0 6px;margin-inline-end:6px}
+.tl-wrap{overflow-x:auto}
+.tl{position:relative;min-width:440px;padding-top:calc(var(--rows)*42px + 6px);padding-bottom:34px}
+.tl-pts{position:absolute;inset:0 0 34px 0}
+.tl-pt{position:absolute;bottom:calc(var(--r)*42px + 10px);transform:translateX(50%);text-align:center;display:grid;font-size:.8rem;line-height:1.25;white-space:nowrap;padding:3px 7px;border-radius:7px;background:color-mix(in srgb,var(--t-proof) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--t-proof) 45%,transparent)}
+.tl-pt::after{content:"";position:absolute;left:50%;bottom:calc(-10px - var(--r)*42px);height:calc(10px + var(--r)*42px);border-left:1.5px solid color-mix(in srgb,var(--t-proof) 55%,transparent)}
+.tl-pt span{color:var(--muted);font-size:.74rem}
+.tl-pt.start{background:color-mix(in srgb,var(--t-answer) 14%,var(--surface));border-color:color-mix(in srgb,var(--t-answer) 50%,transparent)}
+.tl-pt.end{background:color-mix(in srgb,var(--t-conclusion) 12%,var(--surface));border-color:color-mix(in srgb,var(--t-conclusion) 50%,transparent)}
+.tl-pt.clash{background:color-mix(in srgb,var(--t-kushya) 16%,var(--surface));border-color:var(--t-kushya)}
+.tl-pt.clash span{color:var(--t-kushya);font-weight:700}
+.tl-axis{position:absolute;inset:auto 0 0 0;height:34px;border-top:2px solid var(--ink)}
+.tl-tick{position:absolute;top:0;transform:translateX(50%);font-size:.74rem;color:var(--muted);white-space:nowrap;padding-top:6px;font-family:var(--f-rashi)}
+.tl-tick i{position:absolute;top:-6px;left:50%;height:8px;border-left:2px solid var(--ink)}
+.sum{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tile{display:grid;justify-items:center;min-width:3.2em;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.tile b{font-family:var(--f-text);font-size:1.25rem}
+.tile small{color:var(--muted);font-variant-numeric:tabular-nums}
+.tile.total{border-color:var(--t-drasha);background:color-mix(in srgb,var(--t-drasha) 12%,var(--surface))}
+.tile.total b{color:var(--t-drasha);font-variant-numeric:tabular-nums}
+.op{color:var(--muted);font-weight:700}
+.ladder{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ladder li{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 10px;margin-inline-start:calc(var(--k)*10px);border-radius:8px;border:1px solid var(--line)}
+.ladder .ln{font-family:var(--f-text);font-size:1.3rem;font-weight:700;font-variant-numeric:tabular-nums;text-align:center}
+.ladder .lw{font-weight:600;font-size:.92rem}
+.ladder .lw small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.ladder .lr{font-size:.74rem;color:var(--t-rejection);border:1px solid var(--t-rejection);border-radius:999px;padding:0 7px}
+.ladder li.past{opacity:.55}
+.ladder li.next{opacity:.35}
+.ladder li.cur{border-color:var(--t-drasha);background:color-mix(in srgb,var(--t-drasha) 12%,var(--surface))}
+.ladder li.cur .ln{color:var(--t-drasha)}
+.ladder li.rej .ln{text-decoration:line-through}
+.sk-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:520px){.sk-grid{grid-template-columns:minmax(0,1fr)}}
+.sk svg{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.sk-side{display:grid;gap:10px;min-width:0}
+.sk-row{display:grid;gap:4px;font-size:.88rem}
+.sk-row input{width:100%;accent-color:var(--accent)}
+.sk-row output{font-variant-numeric:tabular-nums;font-weight:700}
+.sk-chk{display:flex;gap:8px;align-items:center;font-size:.88rem;cursor:pointer}
+.sk-chk input{accent-color:var(--accent);width:16px;height:16px}
+.sk-status{display:grid;gap:6px;border-top:1px dashed var(--line);padding-top:10px}
+.sk-st{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:6px 8px;align-items:center;font-size:.86rem}
+.sk-st span:last-child{color:var(--muted)}
+.sk-st.dim{opacity:.5}
+.chip{font-size:.74rem;font-weight:700;border-radius:999px;padding:1px 8px;border:1px solid}
+.chip.ok{color:var(--t-answer);border-color:var(--t-answer)}
+.chip.bad{color:var(--t-kushya);border-color:var(--t-kushya)}
+.paras{display:grid;gap:10px;margin-bottom:6px}
+.paras p{margin:0;max-width:68ch;font-size:1.06rem;line-height:1.7}
+.paras b{font-family:var(--f-text);font-weight:700;font-size:1.05em}
+.cite{font-family:var(--f-ui);font-size:.68em;color:var(--t-verse);background:color-mix(in srgb,var(--t-verse) 10%,transparent);border-radius:4px;padding:0 3px;vertical-align:.15em;white-space:nowrap}
+td.yes{color:var(--t-answer);font-weight:700;font-size:1.05rem}
+td.no{color:var(--t-kushya);font-weight:700;font-size:1.05rem}
+.unit-tl{margin:0 0 16px;padding-top:0;border-top:0}
+.unit-tl .tl{min-width:600px}
+.unit-tl h3{font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.tl-pt.lo{opacity:.42}
+.tl-pt.hi{box-shadow:0 0 0 2px var(--accent);font-weight:600}
+.tl-pt.fuzzy{border-style:dashed}
+.bands{display:grid;gap:6px}
+.brow{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:8px;align-items:center}
+.blab{font-size:.85rem;font-weight:600}
+.btrack{position:relative;height:34px;background:color-mix(in srgb,var(--line) 40%,transparent);border-radius:6px}
+.bseg{position:absolute;top:0;bottom:0;display:grid;place-items:center;border-inline-start:2px solid var(--surface);background:color-mix(in srgb,var(--t-verse) 18%,var(--surface));color:var(--ink);font-variant-numeric:tabular-nums;min-width:2px}
+.bseg b{font-family:var(--f-text);font-size:1.05rem}
+.bseg.none{background:var(--line)}
+.bseg.none b{display:none}
+.baxis{position:relative;height:18px;font-size:.74rem;color:var(--muted)}
+.baxis span{position:absolute;transform:translateX(50%);white-space:nowrap}
+.baxis span:first-child{transform:none}
+.baxis span:last-child{transform:translateX(100%)}
+.vilna{margin-bottom:16px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--accent) 3%,var(--surface))}
+.vhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:.86rem;margin-bottom:8px}
+.vhead b{font-size:.78rem;letter-spacing:.04em;color:var(--accent)}
+.vhead q{font-family:var(--f-text);font-weight:600;quotes:"«" "»"}
+.vrow{display:flex;gap:12px;align-items:flex-start}
+.vrow+.vrow{margin-top:10px}
+.vcrop{position:relative;overflow:hidden;flex:1 1 auto;min-width:0;border-radius:6px;background:#f4efe3;cursor:zoom-in;border:1px solid var(--line)}
+.vcrop img,.vthumb img,.vfull img{position:absolute;max-width:none;display:block}
+.vhl{position:absolute;border:2px solid #d9480f;background:rgba(255,196,0,.22);border-radius:3px;pointer-events:none;mix-blend-mode:multiply}
+.widget.photo{margin:0}.widget.photo img{width:100%;max-width:520px;display:block;margin:0 auto;border-radius:8px}.widget.photo figcaption{font-size:.8rem;color:var(--muted);margin-top:6px;text-align:center}.widget.photo a{color:var(--muted)}
+.lnks{display:flex;flex-wrap:wrap;gap:8px}.lnks a{text-decoration:none}
+.figsvg svg{width:100%;max-width:440px;height:auto;display:block;margin:4px auto 0;font-family:var(--f-ui,inherit)}
+.vdim{position:absolute;left:0;right:0;background:rgba(40,30,10,.38);pointer-events:none}
+.vbar{position:absolute;right:0;width:6px;background:#d9480f;pointer-events:none}
+.vthumb{position:relative;flex:none;width:72px;border:1px solid var(--line);border-radius:4px;overflow:hidden;cursor:zoom-in;background:#f4efe3}
+.vthumb .vhl{border-width:1.5px;border-radius:1px}
+.vcap{font-size:.72rem;color:var(--muted);text-align:center;margin-top:3px;font-family:var(--f-rashi)}
+.vmore{font-size:.74rem;color:var(--muted);margin-top:4px}
+.vcover{display:flex;gap:14px;flex-wrap:wrap}
+.vcover .vthumb{width:150px}
+.vmodal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);overflow:auto;padding:16px;display:flex;justify-content:center;align-items:flex-start}
+.vmodal .vfull{position:relative;width:min(800px,100%);background:#f4efe3;border-radius:6px}
+.vmodal .vx{position:fixed;top:10px;left:12px;font-size:1.4rem;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:50%;width:38px;height:38px;cursor:pointer}
+@media (max-width:560px){.vthumb{display:none}.vcover .vthumb{display:block;width:44%}}
+textarea.copybox{width:100%;min-height:90px;margin-top:8px;font:inherit;font-size:.85rem;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+
+.geo{margin:4px 0 6px}
+.geo svg{width:100%;max-width:460px;height:auto;max-height:78vh;display:block;margin:0 auto;font-family:var(--f-ui)}
+.geo .gp{cursor:pointer}
+.geo .gp .hl{opacity:0;transition:opacity .15s}
+.geo .gp.on .hl{opacity:.28}
+.has-active .geo .gp:not(.on){opacity:.35}
+.geo-leg{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;font-size:.78rem;color:var(--muted);margin-top:6px}
+.geo-leg svg{width:16px;height:16px;vertical-align:-3px;margin-inline-end:4px;display:inline}
+.geo-un{font-size:.86rem;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.geo-un b{font-family:var(--f-text)}
+.geo-un span{color:var(--muted)}
+
+/* ---- משנה בריצה: line view, speakers, mishnah widgets ---- */
+.mlines{margin-bottom:16px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--accent) 3%,var(--surface))}
+.mlines+.mlines{margin-top:-4px}
+.mlhead{display:flex;justify-content:space-between;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-bottom:8px}
+.mlhead b{font-size:.78rem;letter-spacing:.04em;color:var(--accent)}
+.mlhead .chip-btn{font-size:.78rem;padding:2px 9px}
+.mllist{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.ml{--sc:var(--muted);display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:10px;align-items:baseline;padding:1px 0;padding-inline-end:4px;border-inline-start:3px solid var(--sc);padding-inline-start:8px;transition:opacity .15s}
+.ml.first:not(:first-child){margin-top:6px}
+.ml .mls{font-size:.76rem;font-weight:700;color:var(--sc);line-height:1.3}
+.ml .gtext{font-size:1.3rem;line-height:1.95}
+.ml.off{opacity:.4}
+.ml.off .gtext{font-size:1.1rem;line-height:1.8}
+.mlines.only .ml.off{display:none}
+@media (max-width:560px){.ml{grid-template-columns:minmax(0,1fr);gap:0}.ml .mls:empty{display:none}.ml .gtext{font-size:1.22rem}}
+.gloss{margin:0;display:grid;gap:8px}
+.gloss div{display:grid;grid-template-columns:minmax(5.5em,auto) minmax(0,1fr);gap:4px 12px;align-items:baseline}
+.gloss dt{font-family:var(--f-text);font-weight:700;font-size:1.12rem}
+.gloss dd{margin:0;font-size:.95rem}
+.gloss dd small,.cmc small{color:var(--muted)}
+@media (max-width:520px){.gloss div{grid-template-columns:minmax(0,1fr)}}
+.hal{border:1px solid color-mix(in srgb,var(--t-conclusion) 35%,var(--line));border-radius:10px;padding:10px 14px;margin-top:16px;background:color-mix(in srgb,var(--t-conclusion) 5%,var(--surface))}
+.hal h3{color:var(--t-conclusion)}
+.hal p{margin:0;font-size:1rem}
+.lbd{color:var(--t-question)}
+.keh{border:1.5px dashed var(--t-question);border-radius:10px;padding:10px 14px;margin-top:16px}
+.keh h3{color:var(--t-question)}
+.keh p{margin:0 0 4px;font-size:.9rem;color:var(--muted)}
+.cmg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px}
+.cmc{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg)}
+.cmc>b{display:block;font-size:.82rem;color:var(--accent);margin-bottom:2px}
+.cmc p{margin:0;font-size:.93rem}
+.cmc p b{font-family:var(--f-text)}
+.stl{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.stl li{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:8px}
+.stl li.cur{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+.stn{font-family:var(--f-text);font-size:1.25rem;font-weight:700;text-align:center;color:var(--accent)}
+.stl b{display:block;font-size:.95rem}
+.stl small{display:block;color:var(--muted);font-size:.8rem}
+.stp{font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 7px;white-space:nowrap}
+.ws td:first-child{text-align:start;font-weight:600;white-space:nowrap}
+.ws td{text-align:start}
+.ws .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sc);margin-inline-end:6px}
+.wide{display:grid;gap:4px}
+.rc-tools{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.rc-tools .chip-btn{font-size:.86rem}
+.rc-m{margin:0 0 14px}
+.rc-m h4{font-size:.8rem;color:var(--muted);margin:0 0 4px;letter-spacing:.04em}
+.rc-l{--sc:var(--muted);border-inline-start:3px solid var(--sc);padding-inline-start:10px;font-family:var(--f-text);font-size:1.32rem;line-height:2.15}
+.rc-w{display:inline;border:0;background:transparent;padding:0 2px;margin:0;font:inherit;line-height:1.35;height:auto;vertical-align:baseline;color:inherit;cursor:pointer;border-radius:4px;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+.rc-w.h{color:transparent;background:color-mix(in srgb,var(--muted) 15%,transparent);box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--muted) 70%,transparent)}
+.rc-w.peek{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+.rc-nw{white-space:nowrap}
+.brand b{white-space:nowrap}
+.tl{min-width:300px}
+.tl-wrap{padding-inline:6px 40px}
+.rc-tip{border-top:1px dashed var(--line);padding-top:10px;margin-top:4px;font-size:.98rem}
+.rc-tip p{margin:0 0 6px}
+.rc-keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rc-keys span{font-family:var(--f-text);font-weight:700;border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--bg)}
+.rc-done{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:.88rem;color:var(--muted)}
+
+/* ---- פילוסופיה בריצה ---- */
+.ml .lnote{margin:0 0 10px;font-size:1rem;line-height:1.6;color:var(--ink)}
+.ml .lnote b{font-family:var(--f-text)}
+.mlines{margin-bottom:18px}
+.mlhead a{font-size:.82rem;color:var(--accent)}
+.mlsub{margin:-4px 0 10px;font-size:.86rem;color:var(--muted)}
+.grc{margin-top:8px;font-size:.88rem;color:var(--muted)}
+.grc summary{cursor:pointer;padding:6px 0}
+.grc p{direction:ltr;text-align:left;margin:4px 0;font-family:"Times New Roman",serif;font-size:1rem;line-height:1.6;color:var(--ink)}
+.figsvg svg{max-width:520px}
+.brand{min-width:0;max-width:100%;flex-wrap:wrap}
+.dafsel{min-width:0;max-width:100%}.dafsel select{max-width:min(100%,82vw);text-overflow:ellipsis}
+.sc{display:grid;gap:12px}
+.sc .qi{padding:14px}
+.sc .show,.sc .yes,.sc .no{min-height:44px;padding-inline:16px!important}
+.open{border:1.5px dashed var(--t-scene);border-radius:12px;padding:12px 16px;margin-top:4px}
+.open b{color:var(--t-scene);font-size:.86rem}
+.open p{margin:4px 0 0;font-size:1.08rem;font-weight:600}
+.src-links{margin-top:14px;font-size:.88rem;color:var(--muted)}
+.src-links ul{margin:6px 0 0;padding-inline-start:1.2em;display:grid;gap:4px}
+.src-links a{color:var(--accent)}
+
+/* ---- הרמב״ם בריצה ---- */
+.dafsel{display:none}
+.figsvg svg.tallfig{max-width:430px}
+.ws td{vertical-align:top}.ws td:first-child{white-space:normal!important}
+@media (max-width:560px){.ws table{font-size:.86rem;table-layout:fixed}.ws th,.ws td{padding:7px 6px}}
+.selfq{margin-top:12px;border:1px solid var(--line);border-inline-start:3px solid var(--accent);border-radius:10px;padding:12px 16px;background:var(--surface)}
+.selfq .sqrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.selfq .lbl{font-size:.82rem;color:var(--accent);font-weight:700}
+.selfq .sq{margin:0;flex:1 1 16em;min-width:0;font-weight:600}
+.selfq .sqbtn{min-height:44px;padding-inline:16px;color:var(--accent);border-color:var(--accent)}
+.selfq .sa{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-family:var(--f-text);font-size:1.1rem}
+@media (max-width:560px){.bottomline,.discuss{grid-template-columns:minmax(0,1fr);gap:4px}}
+.check{color:var(--ink);background:var(--surface);border:1px solid var(--line)}
+</style>
+
+</head><body>
+<header class="bar">
+  <div class="wrap">
+    <div class="brand"><b>הרמב״ם בריצה</b><span id="dafName"></span>
+      <label class="dafsel"><span class="sr">בחירת יחידה</span><select id="dafSel"></select></label></div>
+    <nav class="progress" id="progress" aria-label="שקפים"></nav>
+    <div class="tools">
+      <span class="timer" id="timer" title="זמן לימוד כולל">00:00</span>
+      <div class="seg" role="group" aria-label="מצב">
+        <button id="mStudy" aria-pressed="true">לימוד</button>
+        <button id="mLesson" aria-pressed="false">שיעור</button>
+      </div>
+      <button class="chip-btn" id="tExplain" aria-pressed="true">ביאור</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="stage"></main>
+
+<div class="nav">
+  <div class="wrap">
+    <button class="btn" id="prev">→ הקודם</button>
+    <span class="keys" id="keys">חיצים למעבר · לחיצה על שלב מדגישה את הטקסט</span>
+    <div style="display:flex;gap:8px">
+      <button class="btn" id="step" hidden>הצעד הבא</button>
+      <button class="btn primary" id="next">הבא ←</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const LIB = {"library":[{"id":"rambam1","daf":"כ׳ בטבת","group":"הרמב״ם","kind":"חיים, משנה ומורשת","book":"","masechet":"","spk":{"pm":{"name":"פירוש המשנה","c":"--t-proof"},"sm":{"name":"ספר המצוות","c":"--t-drasha"},"mt":{"name":"משנה תורה","c":"--t-answer"},"mn":{"name":"מורה הנבוכים","c":"--t-conclusion"},"ig":{"name":"איגרת","c":"--t-question"},"rf":{"name":"על הרפואה","c":"--t-kushya"},"lg":{"name":"מילות ההיגיון","c":"--t-source"}},"mishnayot":{},"deepen":null,"multi":false,"tree":null,"ladder":null,"timeline":null,"perekMap":null,"reviewFrom":[],"summaryTitle":"מה לוקחים מכאן","slides":[{"id":"r1","amud":"★","kind":"פתיחה","title":"הרבה ספרים. מטרה אחת?","wide":true,"min":0.75,"paras":["**כ׳ בטבת** הוא יום פטירתו של רבי משה בן מימון. הוא היה פוסק, פילוסוף, רופא ומנהיג קהילה.","את משנה תורה כתב בעברית, ואת רוב שאר ספריו בערבית: הלכה, פילוסופיה, רפואה, ומכתבים לקהילות נרדפות. האם יש לכל זה **חוט אחד**? הוא עצמו כותב שלכל מעשי האדם צריכה להיות תכלית אחת. אנחנו נבדוק אם היא מחברת גם את ספריו:"],"ml":[{"ref":"","label":"שמונה פרקים, פרק ה׳","sub":"ההקדמה שלו למסכת אבות. תרגום ר׳ שמואל אבן תיבון.","url":"https://www.sefaria.org/Eight_Chapters?lang=he","rows":[["pm","וישים לנגד עיניו תמיד תכלית אחת, והוא השגת השם ית׳ כפי יכולת האדם",1,"כל כוחות הנפש וכל המעשים מכוונים ל**מטרה אחת**: לדעת את ה׳, עד כמה שאדם יכול."]]}],"bottom":"החוט שנבדוק: לדעת את ה׳. האם ההלכה, המידות, הרפואה והפילוסופיה הן הדרך לשם?","selfq":{"q":"מהי ה״תכלית האחת״ שהרמב״ם מציב לאדם?","a":"**לדעת את ה׳**, כפי יכולת האדם. כל השאר, גם אכילה, עבודה ובריאות, אמור להוביל לשם."},"speakers":[],"verses":[],"widgets":[],"text":[],"explain":[],"nodes":[],"refs":[],"check":null,"discuss":null},{"id":"r2","amud":"★","kind":"חייו","title":"מקורדובה עד פוסטאט","wide":true,"wf":true,"min":1,"paras":["כשהיה ילד כבשו המוואחידון, שושלת קנאית מצפון אפריקה, את **קורדובה**. מי שלא היה מוסלמי נדרש להתאסלם, לגלות או למות. המשפחה ברחה, נדדה שנים והגיעה ל**פאס**.","ב־1165 הפליגו ל**עכו**. הרמב״ם עלה ל**ירושלים**, אבל לא נשאר בארץ. המשפחה עברה למצרים: תחילה ל**אלכסנדריה**, ואחר כך ל**פוסטאט**, ושם חי עד מותו."],"widgets":[{"type":"figure","title":"הנדודים","svg":"<svg class=\"tallfig\" viewBox=\"0 0 360 414\" role=\"img\" aria-label=\"מפת הנדודים: קורדובה, פאס, עכו, ירושלים, אלכסנדריה, פוסטאט, וטבריה מקום הקבר\"><clipPath id=\"cm1\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"152.5\" rx=\"8\"/></clipPath><g clip-path=\"url(#cm1)\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"152.5\" fill=\"color-mix(in srgb,var(--t-proof) 16%,var(--surface))\"/><path transform=\"translate(0 0)\" d=\"M255.5 85.4L256.7 85.5L257.3 84.9L258.1 85.4L258.6 86.5L259.3 87.1L260.7 86.9L262.1 86.5L264.3 86.6L265.1 87.2L266.5 87.3L267.9 87.6L269.8 87.2L269.9 88.8L270.7 89.3L272.1 88.5L273.2 88.5L274.1 87.6L274.1 89.0L273.8 90.1L272.3 90.4L270.6 90.3L268.9 90.5L265.8 90.9L262.7 91.1L262.3 90.4L261.1 89.4L260.1 89.0L256.6 88.4L255.7 88.2L254.3 88.3L253.5 88.1L253.1 86.6L253.3 85.4L254.1 85.6L254.4 84.8L255.5 85.4ZM252.1 52.8L252.6 53.8L253.8 54.6L255.7 55.4L257.4 55.5L257.8 56.3L258.2 57.1L258.3 58.7L258.7 59.8L259.4 60.4L260.1 60.6L261.1 60.8L261.0 61.7L260.2 62.1L259.3 61.8L258.2 60.8L258.0 60.0L257.4 58.9L256.9 58.2L255.7 58.1L254.7 58.1L253.9 57.7L253.7 56.7L252.8 56.1L251.7 54.9L250.9 54.3L250.0 53.9L249.2 53.6L248.0 53.9L248.8 53.2L250.1 52.4L250.9 52.1L252.1 52.8ZM336.7 84.9L332.7 87.7L332.5 88.6L333.2 89.9L333.6 90.6L332.7 90.8L331.8 90.8L330.9 90.8L329.5 92.4L328.7 92.9L327.8 93.2L326.9 93.4L326.0 93.6L325.6 94.6L324.9 94.0L323.6 93.9L321.7 93.3L321.0 92.6L320.3 91.0L320.2 89.7L321.5 89.7L322.1 89.0L323.3 88.9L324.6 88.8L325.0 87.9L325.1 86.8L326.5 87.1L327.9 87.3L329.0 87.3L330.2 87.1L333.7 86.0L334.7 85.3L336.3 84.5L337.5 84.2L336.7 84.9ZM96.9 44.9L98.4 44.9L99.2 45.2L98.9 46.4L98.4 47.1L98.0 47.9L97.6 48.7L96.9 49.2L95.0 48.9L94.0 48.5L93.8 47.5L92.9 47.1L91.9 47.9L91.1 47.3L94.1 44.3L95.0 43.8L97.0 43.2L97.3 43.9L96.9 44.9ZM146.5 34.5L147.8 37.6L147.7 38.7L146.6 40.3L146.8 41.4L147.1 42.7L147.0 43.6L146.4 49.0L146.2 50.0L146.0 50.8L144.7 50.8L143.7 50.3L142.8 50.5L142.1 50.1L141.9 52.0L141.4 52.8L140.8 53.2L139.5 53.1L138.6 52.7L137.8 51.4L137.2 50.4L137.2 49.6L137.1 47.8L137.5 47.0L137.6 46.2L137.7 45.3L138.2 44.4L137.2 43.7L137.2 42.5L137.6 41.6L137.7 40.1L137.0 38.7L136.3 37.6L135.5 36.7L135.4 35.5L135.6 34.6L136.4 34.7L137.6 34.9L138.4 34.8L139.4 34.3L140.3 33.8L141.7 32.3L142.5 32.0L143.1 31.0L143.9 31.4L145.2 31.9L145.8 32.8L145.9 34.0ZM145.4 16.1L145.2 17.5L145.6 18.2L146.0 22.3L145.0 24.1L144.7 26.4L144.2 27.4L143.6 29.0L143.1 29.7L141.7 28.8L140.9 28.4L140.2 27.7L140.8 27.0L139.9 26.3L139.9 25.1L139.2 24.6L139.4 23.4L139.0 22.7L138.4 21.7L139.2 21.1L138.6 20.5L138.9 19.8L139.5 18.6L140.3 18.0L141.7 17.7L142.4 17.1L143.2 16.9L144.1 17.0L144.2 16.1L144.2 14.8L144.9 14.1L145.2 14.8L145.4 15.6ZM192.1 59.8L191.6 60.9L189.5 64.0L189.1 65.3L188.7 66.4L188.5 67.9L189.1 68.8L189.5 70.1L189.9 70.9L189.1 72.1L188.5 73.0L188.6 74.0L187.7 74.4L186.8 74.1L185.9 74.2L184.7 73.7L183.8 73.4L182.8 71.7L182.0 71.0L181.1 70.5L180.2 70.4L179.3 70.5L178.5 70.2L176.8 69.0L175.1 68.1L174.4 67.6L173.6 66.9L172.6 66.6L171.8 66.0L170.5 66.1L169.6 65.8L168.7 65.1L168.2 64.1L168.4 62.5L168.9 61.4L169.8 60.9L170.3 60.2L171.2 61.3L172.0 61.5L172.7 61.1L173.6 60.1L174.6 60.1L175.3 60.7L176.1 61.0L177.6 61.9L178.4 62.1L179.5 61.7L180.4 61.5L182.2 61.8L183.2 61.5L184.9 61.1L185.6 60.5L186.5 60.3L187.5 60.3L188.6 60.5L189.4 59.9L190.3 59.9L191.5 59.2L192.5 59.4ZM200.3 14.3L201.7 14.6L202.8 14.5L203.7 14.6L204.4 15.1L202.8 15.0L201.8 15.3L201.0 15.1L200.3 14.3ZM204.5 13.1L200.5 13.1L199.5 12.9L198.4 12.4L199.3 12.1L200.3 12.3L203.4 12.9L204.5 13.1ZM201.3 11.7L200.1 11.7L199.1 11.6L198.8 10.6L199.9 10.7L201.7 10.9L201.3 11.7ZM286.0 81.7L285.1 81.4L285.4 80.3L285.1 79.4L285.8 78.4L286.6 77.7L288.5 76.9L288.3 79.0L287.8 79.8L287.0 80.5L286.0 81.7ZM280.9 86.1L280.1 84.8L280.8 83.6L281.3 82.7L281.2 83.7L280.8 84.5L281.4 86.0ZM279.2 74.1L280.0 73.0L281.2 72.4L282.3 72.7L281.1 73.3L279.8 73.6ZM268.4 71.8L267.3 71.6L267.0 70.8L268.3 69.6L268.7 71.1ZM266.4 70.8L265.8 71.5L265.1 71.1L266.1 70.0L266.4 70.8ZM278.2 63.7L279.2 64.0L280.0 64.7L278.4 65.3L277.4 64.7L276.6 64.7L277.6 63.7ZM272.1 66.4L272.6 65.4L273.5 65.4L274.4 65.1L273.5 66.0L272.1 66.4ZM270.8 73.5L269.9 73.5L270.8 72.9L271.9 72.1L270.8 73.5ZM275.4 75.4L274.5 76.1L274.0 75.3L274.9 75.2ZM260.7 73.7L259.1 74.7L259.3 73.9L260.7 73.7ZM264.2 64.2L263.4 64.1L262.7 63.6L262.1 62.9L262.4 62.1L263.1 62.8L263.9 63.3L264.2 64.2ZM266.2 65.8L265.5 66.3L264.7 65.6L266.0 65.5ZM272.6 59.9L271.9 60.4L271.1 59.6L271.8 58.6L270.8 57.1L272.0 56.2L272.8 56.7L273.1 59.0L272.6 59.9ZM275.1 49.3L276.0 50.8L276.5 51.9L275.7 51.7L276.1 52.5L274.9 52.7L273.1 52.2L273.8 50.8L272.5 51.5L271.2 51.1L271.2 49.7L272.1 49.7L273.2 49.2L274.6 48.8ZM254.9 51.3L254.0 51.5L253.5 50.4L254.9 51.3ZM261.8 54.2L261.0 54.5L260.1 53.5L260.3 52.6L261.0 53.6L261.8 54.2ZM269.5 38.8L268.6 39.1L267.7 38.3L268.6 38.0L269.3 38.5ZM267.6 43.0L267.1 43.9L267.0 44.7L266.2 44.3L265.2 44.5L264.8 43.7L264.7 42.9L266.0 42.8L266.9 43.0L267.7 42.5ZM262.5 37.0L261.5 37.4L260.5 36.7L261.1 35.6L262.1 35.4L262.6 36.2L262.5 37.0ZM271.7 41.6L269.9 41.9L269.9 41.0L271.0 40.7L271.7 41.2ZM156.7 102.7L155.9 103.0L155.2 102.7L155.0 101.4L156.4 101.1L157.2 101.7L156.7 102.7ZM152.4 15.6L152.5 16.5L151.0 16.8L150.2 16.3L151.3 16.0L152.1 16.0ZM137.7 51.8L137.3 52.7L136.8 52.0L137.7 51.8ZM105.7 44.4L103.2 43.4L102.2 43.1L102.3 42.3L103.9 42.2L105.1 42.6L105.8 43.7ZM85.0 55.5L83.5 55.5L83.8 54.6L85.0 55.3ZM83.8 53.2L82.4 53.6L82.4 52.7L83.1 51.6L84.7 51.3L85.2 52.0L84.2 53.0ZM184.3 82.4L183.3 82.7L182.7 82.2L182.7 81.2L184.1 82.1ZM189.1 1.6L188.0 1.0L187.0 0.1L185.8 -1.6L186.6 -1.1L187.7 -0.3L188.5 0.6L189.5 1.4ZM207.6 16.5L208.7 17.1L205.6 16.3L207.6 16.5ZM230.6 58.3L230.7 59.4L232.0 60.6L230.6 60.8L229.8 60.4L229.0 60.1L229.1 58.7L229.9 58.8L230.2 57.6L230.6 58.3ZM232.8 63.8L233.6 64.7L232.2 65.1L231.3 64.4L230.8 63.6L231.3 62.6L231.8 63.3L232.8 63.8ZM231.2 56.1L230.2 56.4L230.5 54.7L231.3 53.9L231.4 55.9ZM226.6 48.3L225.8 48.5L225.1 48.0L224.5 46.8L223.3 45.5L223.7 44.8L224.7 44.6L225.4 45.0L224.9 45.8L225.2 46.7L225.4 47.6L226.2 48.2ZM253.2 62.6L252.3 62.8L252.6 62.0L253.2 62.6ZM249.3 79.2L248.5 79.3L248.2 77.9L249.7 78.6ZM362.3 -2.9L362.3 155.3L338.1 155.3L339.2 152.4L339.3 150.4L340.5 144.3L340.7 143.1L339.7 143.6L338.8 145.1L337.9 150.0L336.6 153.8L336.5 155.3L330.4 155.3L328.7 153.5L327.4 151.8L327.1 150.6L326.5 147.9L326.1 147.0L324.5 145.0L324.1 143.9L323.4 142.7L322.8 140.1L322.2 138.4L321.5 138.9L321.0 140.6L320.6 141.7L320.9 142.6L322.2 144.0L322.8 146.0L322.7 147.8L323.9 149.7L324.2 150.5L324.8 151.8L325.7 153.0L327.1 155.2L-2.3 155.3L-2.3 139.3L-1.9 138.6L-1.3 137.1L-0.9 134.8L-1.2 133.9L-2.1 132.4L-2.3 124.4L-1.3 121.9L1.2 118.3L1.6 116.8L1.9 114.5L1.9 113.7L5.1 110.3L6.9 107.8L7.6 107.2L9.2 106.0L14.8 103.5L18.0 101.7L19.9 100.3L21.0 98.8L24.1 92.7L27.1 84.0L27.4 83.0L28.7 82.7L29.7 82.6L30.5 82.3L31.4 81.7L32.3 81.9L31.9 83.4L32.5 84.7L33.7 86.1L35.7 87.8L37.3 88.6L39.6 89.0L42.3 88.2L43.8 88.2L45.3 88.3L46.8 88.5L48.2 88.2L49.3 87.5L50.0 86.6L50.1 87.5L50.8 88.9L51.8 89.2L54.2 89.3L55.8 89.5L57.3 89.7L58.1 89.6L59.9 88.8L61.4 87.6L62.5 87.1L63.5 85.8L64.4 85.0L65.7 84.2L69.5 82.3L71.3 82.7L72.4 82.6L73.1 81.9L73.9 80.4L75.2 79.4L76.7 78.5L78.8 77.6L80.2 76.8L82.4 76.0L87.9 75.6L90.7 75.2L92.6 75.3L94.6 74.0L95.5 73.5L99.7 73.4L101.7 72.5L109.2 72.5L110.1 72.8L111.0 73.3L112.6 74.5L113.3 74.8L114.3 74.6L116.6 73.4L119.2 72.8L120.6 72.1L121.2 71.0L122.4 70.6L123.1 71.4L125.8 72.2L127.5 72.0L127.9 70.6L129.7 70.9L131.0 71.5L132.4 72.6L133.4 72.8L135.0 72.3L138.5 72.1L140.4 71.5L142.2 70.0L147.0 68.2L148.1 68.5L147.7 69.4L148.1 70.2L148.4 69.4L149.3 69.0L150.9 69.5L150.8 71.1L151.9 72.7L151.6 73.5L152.5 74.0L153.3 73.5L153.7 72.6L155.2 72.1L156.6 70.9L157.6 71.8L158.0 72.7L156.8 73.9L155.5 76.3L154.3 77.0L153.4 77.9L153.0 79.3L153.2 80.7L153.9 82.1L154.6 82.9L157.1 84.5L157.3 86.2L157.4 87.3L157.9 88.2L156.7 90.2L156.0 91.6L154.7 93.6L153.5 94.9L150.9 96.8L150.3 97.4L149.7 98.7L149.7 99.5L150.6 101.5L151.7 102.6L152.8 103.3L154.8 103.0L154.9 104.7L155.7 104.6L156.7 103.6L157.7 104.2L158.2 106.1L159.0 106.6L159.6 107.6L160.9 107.8L162.1 108.4L163.3 108.7L166.8 110.9L168.0 111.2L170.5 111.5L173.4 110.6L174.5 110.4L176.4 111.3L177.3 111.5L178.7 111.6L181.2 112.3L183.2 113.9L189.0 115.4L189.7 116.1L190.4 117.6L190.4 119.4L190.8 120.7L191.5 122.4L192.2 123.6L193.1 124.6L194.0 125.2L196.3 126.1L198.8 126.5L201.3 126.6L205.7 127.9L209.3 129.3L210.3 130.0L212.1 130.8L215.8 134.2L217.8 135.4L219.2 135.6L220.5 135.4L222.8 134.2L223.8 133.5L226.1 130.5L226.8 129.0L227.1 127.9L227.0 126.8L226.8 125.8L226.1 124.7L225.7 123.3L225.4 120.8L225.8 119.1L226.2 118.1L226.9 117.0L228.8 115.0L230.7 113.6L234.1 111.7L236.1 111.7L236.9 111.5L238.5 110.2L240.0 110.4L242.7 110.4L243.9 110.7L245.3 111.5L247.1 112.1L248.3 112.6L249.6 113.2L249.9 114.8L249.8 115.9L251.1 117.1L255.0 117.6L255.8 117.9L256.9 118.8L260.3 119.1L261.8 119.0L263.3 119.3L264.4 120.2L265.1 121.8L266.0 123.5L267.2 123.7L271.1 122.7L275.4 123.8L277.8 124.2L281.5 125.0L283.7 126.6L285.9 126.8L287.0 127.7L291.2 128.2L293.4 129.2L294.7 130.0L295.4 130.3L297.0 129.9L298.2 129.3L299.4 128.5L302.0 126.5L302.9 126.1L304.3 126.2L304.9 125.2L305.6 124.3L306.9 124.1L309.6 123.2L306.9 124.7L307.9 124.8L309.0 124.4L310.2 124.2L310.6 123.0L311.7 123.0L314.2 124.3L316.6 123.6L317.6 123.9L318.9 125.4L317.0 124.0L316.1 125.8L317.1 126.3L317.9 126.5L318.7 127.8L319.5 127.5L320.0 126.7L319.5 125.8L320.4 126.2L322.0 127.7L323.1 127.9L324.4 127.5L326.5 127.0L327.0 127.8L328.4 127.4L330.6 127.4L332.4 126.9L334.5 125.7L336.2 124.0L336.8 123.1L338.4 120.1L339.3 117.2L340.3 113.3L340.9 111.2L341.4 109.9L341.7 108.8L342.0 108.1L342.4 107.1L342.8 105.8L343.4 104.8L344.8 101.2L345.5 99.7L345.8 97.7L347.0 95.9L347.9 95.3L348.3 94.1L347.7 91.9L347.7 91.0L347.7 89.9L348.1 88.4L347.9 87.2L346.7 85.1L347.3 82.4L348.2 81.0L347.6 79.5L347.1 78.0L347.6 77.1L348.8 76.0L350.0 74.7L350.0 73.9L349.5 72.9L348.9 72.3L347.8 72.9L347.0 73.6L345.9 74.1L345.0 75.3L343.9 75.5L342.2 74.9L340.4 74.1L339.4 73.4L338.6 73.2L337.8 73.5L335.5 75.2L333.4 77.7L330.9 79.3L329.5 79.6L326.3 80.0L325.0 80.1L324.0 80.7L322.0 80.0L320.8 79.2L320.0 78.4L318.9 76.7L318.0 75.9L316.2 75.2L312.9 73.4L312.1 73.2L309.8 72.9L307.5 72.7L307.0 73.4L306.8 76.0L306.4 76.7L306.3 78.0L305.5 78.7L304.8 78.3L303.2 78.6L300.9 79.4L297.6 78.5L296.6 77.9L296.0 77.2L295.8 76.0L295.3 74.9L294.7 74.2L293.5 74.6L290.9 73.3L289.6 73.3L288.7 74.5L287.4 74.9L287.9 73.8L285.7 74.0L284.6 74.6L283.7 74.5L283.2 73.9L284.4 73.5L286.7 73.3L287.9 72.2L289.0 71.5L284.7 71.4L282.2 71.3L281.5 70.7L282.4 70.3L283.7 69.9L283.6 69.1L282.6 68.5L281.8 68.1L281.1 66.8L280.7 65.7L280.1 65.2L281.3 64.6L281.5 63.1L281.4 62.1L279.1 61.3L278.1 60.6L277.1 60.0L276.4 60.5L275.2 59.9L274.1 59.3L274.5 58.4L275.2 57.7L274.8 56.6L275.3 55.8L276.4 56.6L276.5 57.9L277.1 58.7L277.5 57.9L278.5 58.4L280.3 58.0L279.3 57.7L278.3 56.6L277.9 55.6L278.9 54.5L279.7 53.5L279.0 53.0L278.2 52.8L278.4 51.9L277.4 49.9L278.1 48.4L278.9 47.5L275.6 47.4L274.6 47.8L272.8 48.0L272.7 47.0L273.1 46.2L273.1 44.1L273.3 43.0L274.3 42.6L275.6 41.0L277.6 39.1L279.7 39.1L280.5 38.6L281.8 38.5L282.1 39.3L283.2 39.8L285.2 39.7L286.1 39.2L285.2 38.3L286.3 38.0L287.2 38.2L286.7 39.3L289.4 39.0L292.1 39.3L292.9 39.2L294.9 39.2L294.1 38.3L293.3 37.8L294.6 36.9L298.8 36.1L301.4 35.8L297.7 35.2L296.9 34.8L295.8 33.9L295.2 33.3L295.4 32.4L296.0 31.2L297.4 31.2L301.9 31.9L305.2 31.5L308.8 32.5L312.2 32.3L312.9 31.8L313.7 30.3L318.5 27.7L320.2 26.4L322.0 25.7L325.1 24.9L327.7 23.8L334.7 24.2L338.9 24.2L340.9 23.2L342.0 23.6L341.8 24.9L342.5 25.8L343.1 26.4L345.1 27.3L347.9 26.5L348.9 26.8L349.9 29.3L350.6 30.1L351.6 30.7L352.4 30.8L353.0 30.2L354.5 29.9L356.1 30.7L356.7 31.6L359.5 32.3L362.0 32.6L362.3 -1.8L360.6 -1.6L359.3 -2.2L338.5 -2.9L336.8 -2.1L335.3 -0.4L333.8 0.7L332.5 1.1L331.3 1.0L330.6 0.6L329.0 -0.5L329.6 -1.7L329.9 -2.9L297.2 -2.9L295.3 -2.5L294.3 -2.9L293.7 -2.1L293.5 -1.0L293.8 -0.1L292.6 1.2L292.2 1.9L292.3 4.9L291.8 6.7L291.5 9.5L290.8 10.6L289.7 10.2L288.3 10.5L287.5 11.7L286.7 12.5L286.4 14.1L286.4 16.7L285.3 17.1L283.3 19.4L284.5 20.0L285.9 21.8L287.1 23.4L287.1 25.2L287.6 26.4L288.7 28.1L289.9 28.9L294.5 31.0L295.3 31.2L295.1 32.0L294.9 32.8L293.2 33.6L289.5 32.7L288.6 32.6L286.7 33.4L285.3 33.2L283.4 33.6L282.9 34.9L281.6 36.3L279.4 37.5L277.8 38.1L275.5 40.4L274.4 41.7L273.5 42.2L273.9 40.9L273.9 39.9L274.6 39.2L275.3 38.6L277.4 37.7L278.0 36.9L276.3 36.9L274.7 37.1L273.6 37.0L272.7 37.1L272.2 36.0L270.8 34.8L268.1 34.4L266.7 33.9L265.1 33.4L264.3 33.7L262.7 34.7L261.8 34.6L260.9 34.0L259.5 34.2L258.4 35.4L257.2 36.0L256.2 35.7L254.8 35.8L254.9 36.9L255.7 37.7L255.6 38.9L256.8 39.0L258.2 39.8L258.8 40.6L259.2 41.5L258.4 40.8L257.8 40.2L257.0 40.0L255.9 39.5L254.5 39.7L255.2 40.9L256.0 41.4L256.6 42.6L255.3 42.7L254.0 40.7L252.2 40.4L252.3 41.8L254.1 43.3L252.0 43.0L251.5 42.0L251.3 40.8L249.7 40.0L248.1 39.1L247.8 38.2L248.3 37.2L247.5 37.4L246.1 38.2L246.2 39.4L245.9 40.2L245.6 41.7L245.8 42.5L247.7 44.8L248.3 46.4L249.7 47.7L250.7 49.0L251.4 50.7L250.6 51.4L249.9 51.1L250.2 50.4L248.9 49.3L247.7 49.9L248.1 50.8L248.7 52.1L248.4 52.9L247.4 53.3L246.5 53.4L245.6 53.7L246.5 53.8L247.2 54.3L249.1 54.9L250.0 55.6L250.9 55.6L251.8 56.9L253.3 57.3L254.2 58.6L255.3 58.8L256.3 59.3L256.8 60.6L256.8 62.4L257.1 63.7L257.0 64.7L255.7 64.1L254.5 63.0L253.4 61.8L252.2 62.0L250.4 62.3L249.6 62.8L250.1 63.9L250.4 65.6L251.6 65.8L252.4 66.7L250.9 67.9L250.2 68.3L249.7 67.3L248.5 66.5L247.2 65.9L247.1 67.7L247.8 68.7L248.9 71.3L249.4 72.9L249.3 74.9L249.8 75.8L250.2 76.7L249.4 76.4L247.7 74.4L247.3 73.5L245.9 73.6L245.0 75.6L245.0 76.7L244.1 76.1L244.2 74.8L243.0 72.6L242.3 71.8L241.4 71.3L240.8 72.5L240.8 73.3L239.3 72.8L238.1 70.7L238.1 69.6L238.9 68.5L238.0 66.3L236.8 65.4L235.8 64.1L235.2 63.6L234.6 63.0L236.0 61.7L236.7 60.1L237.8 60.4L238.7 60.3L239.3 59.3L240.9 58.9L243.1 60.1L245.5 60.9L246.7 61.5L247.4 62.1L248.3 62.3L248.1 61.5L249.9 61.2L250.1 60.3L249.2 60.0L247.7 59.7L247.1 59.2L245.7 58.6L244.5 57.8L243.7 58.5L241.0 58.0L239.8 58.4L238.6 58.6L237.2 58.9L236.6 58.0L236.2 57.3L235.9 58.4L235.0 58.6L234.1 57.1L233.6 55.7L232.6 54.5L231.8 53.6L232.8 53.0L234.2 53.5L234.7 52.6L233.9 52.2L233.0 52.1L231.9 52.3L231.3 51.8L230.3 51.0L229.5 50.0L228.3 49.3L227.4 47.2L226.7 46.3L226.0 45.6L225.9 44.8L224.8 42.5L222.0 40.9L221.3 40.2L220.8 39.0L221.7 39.3L221.7 38.4L220.9 37.0L221.2 35.3L221.8 34.0L221.8 32.3L222.0 31.1L221.8 30.3L221.7 29.3L222.1 28.0L222.7 27.2L222.7 25.8L221.9 25.2L220.9 25.1L219.7 24.3L219.2 23.2L217.5 21.4L215.5 20.2L214.6 19.7L213.2 18.8L211.9 17.8L209.3 16.2L207.5 15.8L205.0 14.6L203.3 14.2L204.7 14.0L208.5 15.7L207.5 14.9L205.5 13.2L204.0 12.3L202.2 10.6L199.9 9.9L198.3 9.1L197.4 9.2L196.3 9.5L195.2 9.3L194.9 8.5L193.9 7.3L192.7 6.6L191.5 5.6L189.1 3.1L188.6 2.3L189.4 2.2L190.5 2.0L189.7 1.1L187.5 -1.0L186.9 -2.0L186.8 -2.9L167.6 -2.9L166.7 -2.9L167.0 0.7L167.7 2.6L168.4 3.5L170.0 4.8L171.6 5.5L174.6 7.8L176.2 8.5L177.7 10.6L178.5 12.6L179.4 15.7L180.1 17.3L181.4 19.0L184.1 21.5L186.6 23.3L189.0 24.4L190.8 24.6L195.0 24.4L196.6 24.8L196.8 25.6L195.6 26.7L194.7 27.4L194.6 28.5L195.4 29.2L199.5 31.1L203.8 32.8L205.1 33.6L206.6 34.9L210.3 36.6L210.9 37.5L213.2 39.3L214.2 40.8L214.4 41.9L213.9 43.0L213.7 43.8L213.3 44.6L212.3 44.3L211.2 43.5L209.6 40.2L206.6 39.9L205.0 39.1L204.6 38.2L203.2 38.0L202.4 38.5L201.5 39.8L200.4 41.6L199.4 44.2L199.3 45.3L199.9 46.3L201.6 46.9L203.0 47.8L203.9 48.8L203.9 51.1L204.3 52.4L203.7 53.2L202.6 53.0L201.1 53.5L200.0 54.3L199.6 55.1L199.7 57.2L199.5 58.0L197.5 59.6L196.4 61.1L195.8 62.5L193.2 62.5L192.6 61.6L192.6 60.3L193.0 59.4L194.0 59.0L194.6 57.3L194.4 56.1L195.1 55.1L196.8 54.7L196.9 53.0L196.1 52.2L195.9 51.1L195.5 49.0L194.2 46.4L193.5 44.1L193.0 43.0L192.1 42.4L190.7 42.4L187.3 40.6L187.6 39.3L187.3 38.4L186.9 37.6L186.4 36.9L184.7 36.7L183.5 36.8L182.6 37.2L183.5 35.9L182.4 35.1L181.1 35.1L180.4 34.6L178.9 32.1L178.0 31.1L176.6 31.1L175.1 30.7L174.2 30.6L173.0 31.0L171.2 29.5L169.5 28.9L166.3 25.6L165.3 24.4L163.2 23.0L161.9 21.1L160.8 20.4L159.3 19.8L158.5 20.1L158.3 18.7L156.5 16.8L155.5 16.2L155.0 15.2L154.3 14.7L153.3 14.6L153.3 13.7L153.4 12.4L152.8 10.8L151.8 9.4L151.2 6.2L150.8 5.3L149.7 4.6L147.3 3.8L143.9 1.7L141.2 0.9L139.9 0.7L138.3 1.5L136.3 3.5L134.7 5.5L132.0 6.6L130.2 7.0L128.4 7.7L125.3 10.1L124.2 10.7L123.8 11.8L123.1 12.4L121.1 13.0L119.6 13.6L117.3 13.4L116.2 12.6L114.2 12.1L113.5 11.0L112.6 10.9L111.6 10.8L110.9 10.2L109.9 10.5L108.9 10.7L106.5 10.0L105.1 9.7L104.3 8.9L102.7 8.9L101.8 9.9L97.7 12.5L97.0 13.5L96.1 15.1L96.4 18.2L97.3 19.4L97.6 20.3L98.1 21.1L97.0 21.4L96.9 22.3L97.6 23.0L97.6 24.4L96.9 25.1L95.8 26.0L90.5 28.9L89.2 30.3L84.8 31.5L82.0 32.4L80.7 32.8L79.0 34.4L78.2 35.0L79.6 36.0L78.3 36.9L77.3 37.0L75.6 39.8L74.0 41.9L73.1 42.7L72.2 44.1L70.3 47.5L70.2 48.4L71.2 51.8L71.7 52.7L72.5 53.4L74.0 54.1L73.8 55.3L72.4 56.4L69.8 57.8L68.8 58.9L68.5 60.0L67.8 60.5L67.5 62.0L67.1 63.0L66.5 64.1L67.2 65.5L66.5 65.9L65.6 66.0L62.6 66.1L60.2 67.8L59.0 69.2L57.9 72.0L56.6 73.6L55.1 73.2L54.0 73.1L52.9 73.3L52.3 73.9L51.4 74.2L50.5 73.9L48.6 73.8L47.8 73.8L46.5 74.2L45.4 73.9L43.4 73.8L39.3 74.1L38.3 75.0L37.0 76.2L35.0 76.2L33.2 77.0L31.9 78.7L31.7 79.7L30.9 80.3L29.7 80.7L28.3 80.2L27.1 79.3L25.5 77.8L25.1 76.9L24.8 76.0L23.9 74.9L23.7 74.0L24.3 72.9L25.1 72.3L23.8 73.1L23.0 71.9L20.0 69.6L20.2 68.8L19.3 69.6L17.8 69.5L16.0 69.8L12.8 71.4L12.0 71.4L10.4 70.7L7.8 70.5L6.9 70.3L5.8 70.8L5.0 70.7L4.3 71.3L4.4 69.9L5.3 67.4L5.2 65.8L5.4 64.5L5.2 63.2L4.8 62.3L5.3 60.2L5.3 59.1L4.7 57.7L6.4 57.9L5.4 57.0L4.5 57.1L3.1 57.6L2.2 57.7L2.3 56.8L1.9 55.7L3.1 55.3L4.0 54.3L3.8 53.3L4.3 52.4L5.4 51.7L4.2 52.3L3.1 54.0L2.8 54.9L1.9 55.1L1.1 55.3L0.2 55.0L0.2 53.8L0.5 52.8L0.7 51.3L1.1 50.0L1.0 49.2L1.9 48.3L2.7 47.2L3.8 44.6L5.1 41.8L4.8 40.4L5.6 37.1L6.2 35.7L6.3 34.1L6.5 33.1L6.3 31.9L5.8 30.6L5.3 28.0L5.3 27.1L4.7 26.1L5.5 24.4L4.7 22.8L5.6 21.8L6.2 21.2L5.2 21.1L5.9 19.9L5.3 19.3L5.3 18.5L3.9 18.2L3.6 17.5L4.3 16.5L3.5 16.1L2.9 15.6L2.0 14.5L2.5 12.6L3.6 12.0L4.8 11.1L6.4 11.3L7.4 11.1L8.3 10.6L9.6 10.1L9.3 9.2L10.4 8.3L11.5 7.7L12.6 7.6L13.8 7.0L14.6 7.4L16.1 7.7L17.1 8.6L18.7 9.0L19.9 8.7L22.1 8.6L23.2 8.8L25.1 8.5L26.2 8.6L28.0 8.1L29.4 8.7L32.0 9.0L33.7 9.5L38.1 10.3L39.7 10.3L42.0 9.9L43.0 9.5L43.9 9.7L45.2 9.3L46.6 10.0L49.4 10.8L50.2 10.1L52.8 10.4L54.9 11.2L55.9 11.2L57.5 11.0L58.8 10.5L60.3 10.1L61.4 8.9L62.5 4.6L63.2 -0.6L63.8 -1.5L63.9 -2.5L63.4 -1.8L63.3 -2.9Z\" fill=\"var(--surface)\" stroke=\"var(--muted)\" stroke-width=\".8\" fill-rule=\"evenodd\"/><rect x=\"294.9\" y=\"103.9\" width=\"58.2\" height=\"39.1\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.4\"/><path d=\"M36.2 63.1L34.5 99.8L32.0 82.0L80.4 69.6L147.8 64.8L180.0 86.7L256.6 97.2L317.9 107.7L341.5 110.2\" fill=\"none\" stroke=\"var(--t-kushya)\" stroke-width=\"2\" stroke-dasharray=\"5 4\" stroke-linejoin=\"round\"/><circle cx=\"36.2\" cy=\"63.1\" r=\"8\" fill=\"var(--t-kushya)\" stroke=\"var(--surface)\" stroke-width=\"1.5\"/><text x=\"36.2\" y=\"67.1\" fill=\"var(--surface)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">1</text><text x=\"48.2\" y=\"63.1\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\" text-anchor=\"end\" direction=\"rtl\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.5\" stroke-linejoin=\"round\">קורדובה</text><circle cx=\"34.5\" cy=\"99.8\" r=\"8\" fill=\"var(--t-kushya)\" stroke=\"var(--surface)\" stroke-width=\"1.5\"/><text x=\"34.5\" y=\"103.8\" fill=\"var(--surface)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">2</text><text x=\"46.5\" y=\"106.8\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\" text-anchor=\"end\" direction=\"rtl\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.5\" stroke-linejoin=\"round\">פאס</text></g><path d=\"M294.9 142.9L0 186.5M353.1 142.9L360 186.5\" stroke=\"var(--muted)\" stroke-width=\".8\" stroke-dasharray=\"3 3\"/><text x=\"232.0\" y=\"176.5\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">הגדלה: מזרח הים התיכון</text><clipPath id=\"cm2\"><rect x=\"0\" y=\"186.5\" width=\"360\" height=\"227.9\" rx=\"8\"/></clipPath><g clip-path=\"url(#cm2)\"><rect x=\"0\" y=\"186.5\" width=\"360\" height=\"227.9\" fill=\"color-mix(in srgb,var(--t-proof) 16%,var(--surface))\"/><path transform=\"translate(0 186.5)\" d=\"M374.2 -16.7L374.2 244.6L280.1 244.6L281.9 236.0L283.4 228.8L283.0 224.8L279.7 229.2L277.0 231.7L271.7 240.6L270.9 244.6L187.3 244.6L183.3 239.8L180.6 233.5L178.4 230.7L176.3 226.7L172.8 211.3L168.9 201.6L164.5 204.2L165.3 208.4L161.5 214.0L159.1 220.6L160.9 226.0L168.9 234.2L170.5 237.8L172.1 244.6L-14.2 244.6L-14.2 145.5L-9.1 147.7L-1.3 152.5L3.4 154.0L7.6 153.7L13.2 151.9L20.3 148.6L28.0 143.9L44.0 131.9L49.7 129.8L53.4 130.3L57.9 130.2L59.8 126.9L62.2 124.7L63.7 122.1L66.1 119.1L74.4 118.2L91.1 113.0L89.3 115.5L74.0 121.3L80.5 122.1L87.2 120.1L94.8 118.8L96.2 116.3L97.2 111.6L98.7 111.0L103.9 111.9L119.6 119.0L123.5 119.2L134.5 115.3L136.8 114.4L140.4 116.6L148.5 125.6L145.7 125.4L137.0 117.7L136.2 121.5L131.3 128.3L137.5 131.2L142.5 132.3L145.2 136.0L146.9 139.4L151.9 137.9L155.5 133.4L153.6 130.8L152.3 128.2L154.0 128.1L157.4 130.3L167.3 138.9L170.7 140.7L174.5 140.4L182.6 138.0L184.8 138.4L195.6 135.2L196.9 137.5L198.7 139.8L207.4 137.2L221.0 137.3L232.2 134.5L245.2 127.6L246.2 126.6L255.2 117.6L259.5 112.0L269.0 94.7L274.9 78.0L280.5 54.8L284.5 43.0L287.9 35.2L289.4 28.7L291.6 24.5L293.9 19.0L296.1 11.5L300.1 5.4L308.4 -15.5L309.0 -16.7Z\" fill=\"var(--surface)\" stroke=\"var(--muted)\" stroke-width=\".8\" fill-rule=\"evenodd\"/><path d=\"M312.6 226.2L314.5 227.1L315.0 229.9L314.8 233.2L313.6 236.0L311.4 236.0L309.6 233.2L309.1 231.0L309.8 228.2L311.2 226.8Z\" fill=\"color-mix(in srgb,var(--t-proof) 16%,var(--surface))\" stroke=\"var(--t-proof)\" stroke-width=\"1\"/><path d=\"M308.4 288.2L310.7 288.8L311.7 296.6L311.7 306.0L309.8 314.3L307.9 322.7L305.5 328.2L302.7 327.7L302.7 317.1L302.7 305.5L305.5 296.6L306.5 291.0Z\" fill=\"color-mix(in srgb,var(--t-proof) 16%,var(--surface))\" stroke=\"var(--t-proof)\" stroke-width=\"1\"/><path d=\"M142.1 206.0L288.0 223.7L295.1 287.7\" fill=\"none\" stroke=\"var(--t-kushya)\" stroke-width=\"2\" stroke-dasharray=\"5 4\" stroke-linejoin=\"round\"/><path d=\"M283.3 223.7L198.9 264.3L45.0 319.9L105.6 386.6\" fill=\"none\" stroke=\"var(--t-kushya)\" stroke-width=\"2\" stroke-dasharray=\"5 4\" stroke-linejoin=\"round\"/><text x=\"104.2\" y=\"256.0\" fill=\"var(--t-proof)\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">הים התיכון</text><circle cx=\"288.0\" cy=\"223.7\" r=\"8\" fill=\"var(--t-kushya)\" stroke=\"var(--surface)\" stroke-width=\"1.5\"/><text x=\"288.0\" y=\"227.7\" fill=\"var(--surface)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">3</text><text x=\"276.0\" y=\"217.7\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.5\" stroke-linejoin=\"round\">עכו</text><text x=\"276.0\" y=\"231.7\" fill=\"var(--muted)\" font-size=\"12\" font-weight=\"400\" text-anchor=\"start\" direction=\"rtl\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.5\" stroke-linejoin=\"round\">1165</text><circle cx=\"295.1\" cy=\"287.7\" r=\"8\" fill=\"var(--t-kushya)\" stroke=\"var(--surface)\" stroke-width=\"1.5\"/><text x=\"295.1\" y=\"291.7\" fill=\"var(--surface)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">4</text><text x=\"283.1\" y=\"289.7\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.5\" stroke-linejoin=\"round\">ירושלים</text><text x=\"283.1\" y=\"303.7\" fill=\"var(--muted)\" font-size=\"12\" font-weight=\"400\" text-anchor=\"start\" direction=\"rtl\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.5\" stroke-linejoin=\"round\">1165</text><circle cx=\"45.0\" cy=\"319.9\" r=\"8\" fill=\"var(--t-kushya)\" stroke=\"var(--surface)\" stroke-width=\"1.5\"/><text x=\"45.0\" y=\"323.9\" fill=\"var(--surface)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">5</text><text x=\"57.0\" y=\"315.9\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\" text-anchor=\"end\" direction=\"rtl\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.5\" stroke-linejoin=\"round\">אלכסנדריה</text><circle cx=\"105.6\" cy=\"386.6\" r=\"8\" fill=\"var(--t-kushya)\" stroke=\"var(--surface)\" stroke-width=\"1.5\"/><text x=\"105.6\" y=\"390.6\" fill=\"var(--surface)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">6</text><text x=\"117.6\" y=\"386.6\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\" text-anchor=\"end\" direction=\"rtl\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.5\" stroke-linejoin=\"round\">פוסטאט</text><text x=\"117.6\" y=\"400.6\" fill=\"var(--muted)\" font-size=\"12\" font-weight=\"400\" text-anchor=\"end\" direction=\"rtl\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.5\" stroke-linejoin=\"round\">עד 1204</text><circle cx=\"309.3\" cy=\"231.5\" r=\"8\" fill=\"var(--t-kushya)\" stroke=\"var(--surface)\" stroke-width=\"1.5\"/><text x=\"309.3\" y=\"235.5\" fill=\"var(--surface)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">7</text><text x=\"321.3\" y=\"241.5\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\" text-anchor=\"end\" direction=\"rtl\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.5\" stroke-linejoin=\"round\">טבריה</text><text x=\"321.3\" y=\"255.5\" fill=\"var(--muted)\" font-size=\"12\" font-weight=\"400\" text-anchor=\"end\" direction=\"rtl\" paint-order=\"stroke\" stroke=\"var(--surface)\" stroke-width=\"3.5\" stroke-linejoin=\"round\">הקבר</text></g></svg>","note":"קווי הנסיעה סכמטיים, והיציאה למצרים מעכו היא השערה; רק קו החוף והערים במקומם."}],"ml":[{"ref":"","label":"סוף פירוש המשנה, עוקצין","sub":"הוא מתנצל אם נפלה טעות, ומספר איך נכתב הספר.","url":"https://www.sefaria.org/Rambam_on_Mishnah_Oktzin.3.12?lang=he","rows":[["pm","כי מהן הלכות תליתי פירושם במסעות הדרך ומהם ענינים כתבתים ואני עליתי בספינות בים המלח [הים המלוח: הים התיכון]",1,"את ספרו הגדול הראשון כתב **בדרכים ועל סיפון אונייה**."]]}],"check":"מקורות מוסלמיים מספרים שאולץ להתאסלם למראית עין. חוקרים רבים דוחים את הדיווח ואחרים מקבלים אותו. הטוענים נגדו אומרים שאין לו מקור יהודי מהימן.","bottom":"פירוש המשנה, הספר המסודר, נכתב בידי פליט.","selfq":{"q":"למה עזבה המשפחה את קורדובה?","a":"המוואחידון כבשו את העיר ב־1148, והיהודים נדרשו **להתאסלם, לגלות או למות**."},"speakers":[],"verses":[],"text":[],"explain":[],"nodes":[],"refs":[],"discuss":null},{"id":"r3","amud":"★","kind":"חייו","title":"האח שטבע, והרופא שנולד","wide":true,"min":1,"paras":["אחיו **דוד** סחר באבנים יקרות ופרנס את הבית, והרמב״ם ישב ולמד. דוד טבע באוקיינוס ההודי עם כספי המשפחה, בין 1169 ל־1177 (החוקרים חלוקים בשנה). הרמב״ם התחיל להתפרנס כרופא."],"ml":[{"ref":"","label":"מכתב לר׳ יפת הדיין, מעכו","sub":"לדבריו שם, הוא מתאבל כבר כשמונה שנים.","url":"https://he.wikisource.org/wiki/%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%94%D7%A8%D7%9E%D7%91%22%D7%9D","rows":[["ig","והוא היה האח והוא היה התלמיד",1,""],["ig","[...] ולולי התורה שהיא שעשועי ודברי החכמות שאשכח בהם יגוני אז אבדתי בעניי",1,"גם כאן אותו חוט: **התורה והחכמה** הן מה שהחזיק אותו בחיים."]]}],"widgets":[{"type":"figure","title":"חייו וחיבוריו","svg":"<svg class=\"tallfig\" viewBox=\"0 0 360 645\" role=\"img\" aria-label=\"ציר זמן: מימין אירועי חייו, משמאל חיבוריו\"><line x1=\"192\" y1=\"28\" x2=\"192\" y2=\"636\" stroke=\"var(--line)\" stroke-width=\"6\" stroke-linecap=\"round\"/><rect x=\"188\" y=\"249.0\" width=\"8\" height=\"60.2\" rx=\"3\" fill=\"var(--t-proof)\"/><rect x=\"188\" y=\"309.2\" width=\"8\" height=\"77.4\" rx=\"3\" fill=\"var(--t-answer)\"/><rect x=\"188\" y=\"464.0\" width=\"8\" height=\"38.7\" rx=\"3\" fill=\"var(--t-conclusion)\"/><text x=\"355.0\" y=\"15.0\" fill=\"var(--muted)\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">החיים</text><text x=\"5.0\" y=\"15.0\" fill=\"var(--muted)\" font-size=\"14\" font-weight=\"700\" text-anchor=\"end\" direction=\"rtl\">החיבורים</text><path d=\"M199 51.2L213 51.2\" stroke=\"var(--muted)\" stroke-width=\".9\"/><circle cx=\"199\" cy=\"51.2\" r=\"3.6\" fill=\"var(--ink)\"/><text x=\"216.0\" y=\"56.2\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"600\" text-anchor=\"end\" direction=\"rtl\">נולד בקורדובה <tspan fill=\"var(--muted)\" font-size=\"12.5\">1138</tspan></text><path d=\"M199 137.2L213 137.2\" stroke=\"var(--muted)\" stroke-width=\".9\"/><circle cx=\"199\" cy=\"137.2\" r=\"3.6\" fill=\"var(--ink)\"/><text x=\"216.0\" y=\"142.2\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"600\" text-anchor=\"end\" direction=\"rtl\">כיבוש קנאי, בורחים <tspan fill=\"var(--muted)\" font-size=\"12.5\">1148</tspan></text><path d=\"M199 240.4L213 240.4\" stroke=\"var(--muted)\" stroke-width=\".9\"/><circle cx=\"199\" cy=\"240.4\" r=\"3.6\" fill=\"var(--ink)\"/><text x=\"216.0\" y=\"245.4\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"600\" text-anchor=\"end\" direction=\"rtl\">פאס <tspan fill=\"var(--muted)\" font-size=\"12.5\">סביב 1160</tspan></text><path d=\"M199 283.4L213 283.4\" stroke=\"var(--muted)\" stroke-width=\".9\"/><circle cx=\"199\" cy=\"283.4\" r=\"3.6\" fill=\"var(--ink)\"/><text x=\"216.0\" y=\"288.4\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"600\" text-anchor=\"end\" direction=\"rtl\">עכו וירושלים <tspan fill=\"var(--muted)\" font-size=\"12.5\">1165</tspan></text><path d=\"M199 296.3L213 302.4\" stroke=\"var(--muted)\" stroke-width=\".9\"/><circle cx=\"199\" cy=\"296.3\" r=\"3.6\" fill=\"var(--ink)\"/><text x=\"216.0\" y=\"307.4\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"600\" text-anchor=\"end\" direction=\"rtl\">מצרים <tspan fill=\"var(--muted)\" font-size=\"12.5\">1166</tspan></text><path d=\"M199 335.0L213 335.0\" stroke=\"var(--muted)\" stroke-width=\".9\"/><circle cx=\"199\" cy=\"335.0\" r=\"3.6\" fill=\"var(--ink)\"/><text x=\"216.0\" y=\"340.0\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"600\" text-anchor=\"end\" direction=\"rtl\">ראש היהודים <tspan fill=\"var(--muted)\" font-size=\"12.5\">~1171</tspan></text><path d=\"M199 386.6L213 386.6\" stroke=\"var(--muted)\" stroke-width=\".9\"/><circle cx=\"199\" cy=\"386.6\" r=\"3.6\" fill=\"var(--t-kushya)\"/><text x=\"216.0\" y=\"391.6\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"600\" text-anchor=\"end\" direction=\"rtl\">דוד אחיו טובע <tspan fill=\"var(--muted)\" font-size=\"12.5\">~1177</tspan></text><path d=\"M199 455.4L213 455.4\" stroke=\"var(--muted)\" stroke-width=\".9\"/><circle cx=\"199\" cy=\"455.4\" r=\"3.6\" fill=\"var(--ink)\"/><text x=\"216.0\" y=\"460.4\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"600\" text-anchor=\"end\" direction=\"rtl\">רופא הווזיר <tspan fill=\"var(--muted)\" font-size=\"12.5\">~1185</tspan></text><path d=\"M199 468.3L213 474.4\" stroke=\"var(--muted)\" stroke-width=\".9\"/><circle cx=\"199\" cy=\"468.3\" r=\"3.6\" fill=\"var(--ink)\"/><text x=\"216.0\" y=\"479.4\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"600\" text-anchor=\"end\" direction=\"rtl\">אברהם בנו נולד <tspan fill=\"var(--muted)\" font-size=\"12.5\">1186</tspan></text><path d=\"M199 626.5L213 626.5\" stroke=\"var(--muted)\" stroke-width=\".9\"/><circle cx=\"199\" cy=\"626.5\" r=\"3.6\" fill=\"var(--t-kushya)\"/><text x=\"216.0\" y=\"631.5\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"600\" text-anchor=\"end\" direction=\"rtl\">נפטר, כ׳ בטבת <tspan fill=\"var(--muted)\" font-size=\"12.5\">1204</tspan></text><path d=\"M185 249.0L171 249.0\" stroke=\"var(--muted)\" stroke-width=\".9\"/><circle cx=\"185\" cy=\"249.0\" r=\"3.6\" fill=\"var(--t-proof)\"/><text x=\"168.0\" y=\"254.0\" fill=\"var(--t-proof)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">פירוש המשנה <tspan fill=\"var(--muted)\" font-size=\"12.5\">1161–1168</tspan></text><path d=\"M185 283.4L171 283.4\" stroke=\"var(--muted)\" stroke-width=\".9\"/><circle cx=\"185\" cy=\"283.4\" r=\"3.6\" fill=\"var(--t-question)\"/><text x=\"168.0\" y=\"288.4\" fill=\"var(--t-question)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">איגרת השמד <tspan fill=\"var(--muted)\" font-size=\"12.5\">~1165</tspan></text><path d=\"M185 311.8L171 311.8\" stroke=\"var(--muted)\" stroke-width=\".9\"/><circle cx=\"185\" cy=\"311.8\" r=\"3.6\" fill=\"var(--t-drasha)\"/><text x=\"168.0\" y=\"316.8\" fill=\"var(--t-drasha)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">ספר המצוות <tspan fill=\"var(--muted)\" font-size=\"12.5\">~1168</tspan></text><path d=\"M185 322.1L171 330.8\" stroke=\"var(--muted)\" stroke-width=\".9\"/><circle cx=\"185\" cy=\"322.1\" r=\"3.6\" fill=\"var(--t-answer)\"/><text x=\"168.0\" y=\"335.8\" fill=\"var(--t-answer)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">משנה תורה <tspan fill=\"var(--muted)\" font-size=\"12.5\">עד ~1177</tspan></text><path d=\"M185 348.8L171 349.8\" stroke=\"var(--muted)\" stroke-width=\".9\"/><circle cx=\"185\" cy=\"348.8\" r=\"3.6\" fill=\"var(--t-question)\"/><text x=\"168.0\" y=\"354.8\" fill=\"var(--t-question)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">איגרת תימן <tspan fill=\"var(--muted)\" font-size=\"12.5\">~1172</tspan></text><path d=\"M185 472.6L171 472.6\" stroke=\"var(--muted)\" stroke-width=\".9\"/><circle cx=\"185\" cy=\"472.6\" r=\"3.6\" fill=\"var(--t-conclusion)\"/><text x=\"168.0\" y=\"477.6\" fill=\"var(--t-conclusion)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">מורה הנבוכים <tspan fill=\"var(--muted)\" font-size=\"12.5\">עד ~1190</tspan></text><path d=\"M185 507.0L171 507.0\" stroke=\"var(--muted)\" stroke-width=\".9\"/><circle cx=\"185\" cy=\"507.0\" r=\"3.6\" fill=\"var(--t-question)\"/><text x=\"168.0\" y=\"512.0\" fill=\"var(--t-question)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">תחיית המתים <tspan fill=\"var(--muted)\" font-size=\"12.5\">1191</tspan></text><path d=\"M185 537.1L171 537.1\" stroke=\"var(--muted)\" stroke-width=\".9\"/><circle cx=\"185\" cy=\"537.1\" r=\"3.6\" fill=\"var(--t-question)\"/><text x=\"168.0\" y=\"542.1\" fill=\"var(--t-question)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">נגד אסטרולוגיה <tspan fill=\"var(--muted)\" font-size=\"12.5\">~1194</tspan></text><path d=\"M185 567.2L171 567.2\" stroke=\"var(--muted)\" stroke-width=\".9\"/><circle cx=\"185\" cy=\"567.2\" r=\"3.6\" fill=\"var(--t-kushya)\"/><text x=\"168.0\" y=\"572.2\" fill=\"var(--t-kushya)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">ספרי הרפואה <tspan fill=\"var(--muted)\" font-size=\"12.5\">שנות ה־90</tspan></text></svg>","note":"בקנה מידה. ~ פירושו בערך; טביעת דוד מסומנת בסוף הטווח המקובל, 1169–1177. הצבע של כל חיבור נשאר קבוע בכל השקפים."}],"check":"שנת הלידה: בסוף פירוש המשנה כתב שסיים אותו בגיל 30, ב־1168. מכאן 1138, וכך מעדיפים החוקרים. מסורת מאוחרת אומרת ערב פסח 1135.","bottom":"את ספריו הגדולים כתב בין גלות, אבל ועבודה, לא בישיבה שקטה.","selfq":{"q":"איך יודעים שנולד ב־1138?","a":"מ**החשבון שלו עצמו**: את פירוש המשנה סיים ב־1168, ״ואני בן שלשים שנה״."},"speakers":[],"verses":[],"text":[],"explain":[],"nodes":[],"refs":[],"discuss":null},{"id":"r4","amud":"★","kind":"מפת החיבורים","title":"איך הכל מתחבר","wide":true,"min":1,"paras":["קוראים מלמטה למעלה. כל שכבה מכינה את זו שמעליה: גוף בריא וחשיבה ישרה, אחר כך מעשים, מידות, ודעות אמת. בראש עומדת המטרה."],"widgets":[{"type":"figure","title":"בניין אחד","svg":"<svg class=\"tallfig\" viewBox=\"0 0 360 486\" role=\"img\" aria-label=\"איך החיבורים מתחברים: הגוף, המעשה והמידות והדעות נושאים את המטרה, ידיעת השם\"><rect x=\"30\" y=\"6\" width=\"300\" height=\"56\" rx=\"12\" fill=\"var(--ink)\"/><text x=\"180.0\" y=\"30.0\" fill=\"var(--bg)\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">המטרה: לדעת את ה׳</text><text x=\"180.0\" y=\"51.0\" fill=\"var(--bg)\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\" direction=\"rtl\">וללכת בדרכיו: חסד, משפט וצדקה</text><path d=\"M236 98L236 68M239.6 74.0L236 68L232.4 74.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><text x=\"354.0\" y=\"92.0\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">דעות אמת</text><rect x=\"76\" y=\"104\" width=\"132\" height=\"66\" rx=\"9\" fill=\"color-mix(in srgb,var(--t-conclusion) 12%,var(--surface))\" stroke=\"var(--t-conclusion)\" stroke-width=\"1.4\"/><text x=\"142.0\" y=\"134.0\" fill=\"var(--t-conclusion)\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">מורה הנבוכים</text><text x=\"142.0\" y=\"152.0\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\" direction=\"rtl\">ליחיד שהתבלבל</text><rect x=\"216\" y=\"104\" width=\"138\" height=\"66\" rx=\"9\" fill=\"color-mix(in srgb,var(--t-answer) 12%,var(--surface))\" stroke=\"var(--t-answer)\" stroke-width=\"1.4\"/><text x=\"285.0\" y=\"134.0\" fill=\"var(--t-answer)\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">ספר המדע</text><text x=\"285.0\" y=\"152.0\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\" direction=\"rtl\">ממשנה תורה, לכולם</text><path d=\"M285 208L285 176M288.6 182.0L285 176L281.4 182.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><path d=\"M142 208L142 176M145.6 182.0L142 176L138.4 182.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><text x=\"354.0\" y=\"200.0\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">מידות</text><rect x=\"76\" y=\"214\" width=\"278\" height=\"48\" rx=\"9\" fill=\"color-mix(in srgb,var(--t-proof) 12%,var(--surface))\" stroke=\"var(--t-proof)\" stroke-width=\"1.4\"/><text x=\"215.0\" y=\"235.0\" fill=\"var(--t-proof)\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">שמונה פרקים</text><text x=\"215.0\" y=\"253.0\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\" direction=\"rtl\">איך מרפאים את הנפש</text><path d=\"M215 298L215 268M218.6 274.0L215 268L211.4 274.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><text x=\"354.0\" y=\"290.0\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">מעשים</text><rect x=\"264\" y=\"304\" width=\"90\" height=\"72\" rx=\"9\" fill=\"color-mix(in srgb,var(--t-proof) 12%,var(--surface))\" stroke=\"var(--t-proof)\" stroke-width=\"1.4\"/><text x=\"309.0\" y=\"326.5\" fill=\"var(--t-proof)\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">פירוש</text><text x=\"309.0\" y=\"346.5\" fill=\"var(--t-proof)\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">המשנה</text><text x=\"309.0\" y=\"364.5\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\" direction=\"rtl\">להבין</text><rect x=\"170\" y=\"304\" width=\"78\" height=\"72\" rx=\"9\" fill=\"color-mix(in srgb,var(--t-drasha) 12%,var(--surface))\" stroke=\"var(--t-drasha)\" stroke-width=\"1.4\"/><text x=\"209.0\" y=\"326.5\" fill=\"var(--t-drasha)\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">ספר</text><text x=\"209.0\" y=\"346.5\" fill=\"var(--t-drasha)\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">המצוות</text><text x=\"209.0\" y=\"364.5\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\" direction=\"rtl\">לספור</text><rect x=\"76\" y=\"304\" width=\"78\" height=\"72\" rx=\"9\" fill=\"color-mix(in srgb,var(--t-answer) 12%,var(--surface))\" stroke=\"var(--t-answer)\" stroke-width=\"1.4\"/><text x=\"115.0\" y=\"326.5\" fill=\"var(--t-answer)\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">משנה</text><text x=\"115.0\" y=\"346.5\" fill=\"var(--t-answer)\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">תורה</text><text x=\"115.0\" y=\"364.5\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\" direction=\"rtl\">לקיים</text><path d=\"M262 340L251 340M257.0 336.4L251 340L257.0 343.6\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><path d=\"M168 340L157 340M163.0 336.4L157 340L163.0 343.6\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><path d=\"M215 412L215 382M218.6 388.0L215 382L211.4 388.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><text x=\"354.0\" y=\"404.0\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">הבסיס</text><rect x=\"218\" y=\"418\" width=\"136\" height=\"60\" rx=\"9\" fill=\"color-mix(in srgb,var(--t-kushya) 12%,var(--surface))\" stroke=\"var(--t-kushya)\" stroke-width=\"1.4\"/><text x=\"286.0\" y=\"445.0\" fill=\"var(--t-kushya)\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">ספרי הרפואה</text><text x=\"286.0\" y=\"463.0\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\" direction=\"rtl\">גוף בריא</text><rect x=\"76\" y=\"418\" width=\"134\" height=\"60\" rx=\"9\" fill=\"color-mix(in srgb,var(--t-source) 12%,var(--surface))\" stroke=\"var(--t-source)\" stroke-width=\"1.4\"/><text x=\"143.0\" y=\"445.0\" fill=\"var(--t-source)\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">מילות ההיגיון</text><text x=\"143.0\" y=\"463.0\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\" direction=\"rtl\">חשיבה ישרה</text><rect x=\"6\" y=\"104\" width=\"54\" height=\"374\" rx=\"9\" fill=\"color-mix(in srgb,var(--t-question) 12%,var(--surface))\" stroke=\"var(--t-question)\" stroke-width=\"1.4\"/><g transform=\"translate(33 291) rotate(-90)\"><text x=\"0.0\" y=\"-4.0\" fill=\"var(--t-question)\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">האיגרות והתשובות</text><text x=\"0.0\" y=\"15.0\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\" direction=\"rtl\">אותן דעות, לאנשים במצוקה</text></g></svg>","note":"הסידור בשכבות הוא שלנו. הוא בנוי על דבריו במורה הנבוכים (ג׳, כ״ז) ובשמונה פרקים (פרק ה׳). האם ״ללכת בדרכיו״ הוא חלק מהמטרה או תוצאה שלה? נחזור לזה בשקף 14."}],"bottom":"כל ספר עונה על שאלה אחרת, אבל כולם עולים לאותה קומה.","selfq":{"q":"מה מקומה של הרפואה בבניין?","a":"היא **הבסיס**. בלי גוף בריא קשה לחשוב, ולכן גם הריפוי משרת את ידיעת ה׳."},"speakers":[],"verses":[],"text":[],"explain":[],"nodes":[],"refs":[],"check":null,"discuss":null},{"id":"r5","kind":"ההקדמות","title":"הסוד נמצא בהקדמות","wide":true,"min":0.75,"paras":["הרמב״ם כמעט לא פותח ספר בלי **הקדמה**, ושם הוא מסביר מה הוא עושה ולמה. מי שקורא רק את ההקדמות כבר רואה את השיטה."],"widgets":[{"type":"whosaid","title":"שש הקדמות, שש שאלות","cols":["ההקדמה","השאלה","התשובה בקצרה"],"rows":[{"spk":"pm","cells":["לפירוש המשנה","איך עברה התורה שבעל פה? ולשם מה נברא האדם?","ממשה עד התלמוד. האדם נברא **לדעת ולעשות טוב**."]},{"spk":"pm","cells":["לפרק חלק","במה מאמינים, ומה השכר?","**י״ג עיקרים**, והאמת בשביל האמת."]},{"spk":"pm","cells":["שמונה פרקים (לאבות)","איך מתקנים את האופי?","כמו רופא: מכירים את הנפש, ומרגילים אותה ל**אמצע**."]},{"spk":"sm","cells":["לספר המצוות","מה נחשב מצווה?","**י״ד שורשים**, כללי ספירה."]},{"spk":"mt","cells":["למשנה תורה","למה צריך ספר חדש?","צרות, והתלמוד קשה. צריך **הכל, ברור וקצר**."]},{"spk":"mn","cells":["למורה הנבוכים","למי הספר, ואיך קוראים בו?","למאמין שלמד פילוסופיה ו**התבלבל**."]}]}],"bottom":"בהקדמות הוא מסביר מה מטרת הספר ואיך הוא בנוי.","selfq":{"q":"מהם ״שמונה פרקים״?","a":"ההקדמה של הרמב״ם לפירושו על **מסכת אבות**. זו תורת הנפש והמידות שלו."},"speakers":[],"verses":[],"text":[],"explain":[],"nodes":[],"refs":[],"amud":"","check":null,"discuss":null},{"id":"r6","kind":"הקדמה לפירוש המשנה","title":"לשם מה נברא האדם?","min":1,"nt":"המהלך","ml":[{"ref":"","label":"הקדמת הרמב״ם למשנה","sub":"מתרגום ימי־ביניימי, דפוס וילנא. במקור: ערבית.","url":"https://www.sefaria.org/Rambam_Introduction_to_the_Mishnah?lang=he","rows":[["pm","{q|למה נמצא האדם ומה היתה כוונת יצירתו}",1,""],["pm","[...] {a|לצייר בנפשו הסודות המושכלות ולדעת האמתות} על פי מה שהם עליו",1,""],["pm","[...] {b|כי תכלית העולם וכל אשר בו הוא איש חכם וטוב}",1,""],["pm","[...] {c|שאין האדם שלם אלא כשיהיה כולל הדעת והמעשה}",1,""]]}],"explain":[["a","״לצייר בנפשו״: להבין באמת, לא רק לדקלם."],["b","לא חכם בלבד. **חכם וטוב**. מי שיודע ורודף אחרי תאוות עדיין לא הגיע."],["c","הוא מוסיף שזה לא ידוע רק מהנביאים. גם **חכמי האומות** הבינו זאת."]],"nodes":[{"id":"q","type":"question","label":"השאלה","text":"לכל דבר יש תכלית. מה התכלית של האדם?"},{"id":"n","type":"rejection","label":"לא זה","text":"לאכול, לשתות ולבנות? גם בעלי חיים אוכלים ושותים.","to":"q"},{"id":"a","type":"answer","label":"אלא זה","text":"להבין את האמת.","to":"q"},{"id":"b","type":"proof","label":"ולא רק שכל","text":"צריך גם להיות טוב. התאוות חוסמות את הדרך.","to":"a"},{"id":"c","type":"conclusion","label":"המסקנה","text":"אדם שלם: דעת ומעשה יחד.","to":"b"}],"bottom":"כבר בספר הראשון, בסביבות גיל 30: האדם השלם הוא איש חכם וטוב.","selfq":{"q":"למה לא מספיק להיות חכם?","a":"כי השלמות כוללת **דעת ומעשה**. תכלית העולם היא ״איש חכם **וטוב**״."},"speakers":[],"verses":[],"widgets":[],"text":[],"refs":[],"amud":"","check":null,"discuss":null},{"id":"r7","kind":"הקדמה לפרק חלק","title":"י״ג עיקרים, והאמת לשמה","wide":true,"wf":true,"min":0.75,"paras":["המשנה אומרת: ״כל ישראל יש להם חלק לעולם הבא״. הרמב״ם שואל מה זה העולם הבא, ובמה צריך להאמין. הוא מנסח **שלושה עשר עיקרים**."],"widgets":[{"type":"figure","title":"העיקרים בשלוש קבוצות","svg":"<svg class=\"tallfig\" viewBox=\"0 0 360 204\" role=\"img\" aria-label=\"שלושה עשר העיקרים בשלוש קבוצות\"><rect x=\"6\" y=\"4\" width=\"348\" height=\"58\" rx=\"9\" fill=\"color-mix(in srgb,var(--t-conclusion) 12%,var(--surface))\" stroke=\"var(--t-conclusion)\" stroke-width=\"1.4\"/><text x=\"180.0\" y=\"30.0\" fill=\"var(--t-conclusion)\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">א׳–ה׳ · הקב״ה</text><text x=\"180.0\" y=\"48.0\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\" direction=\"rtl\">קיים, אחד, בלי גוף, קדמון, ורק אותו עובדים</text><rect x=\"6\" y=\"72\" width=\"348\" height=\"58\" rx=\"9\" fill=\"color-mix(in srgb,var(--t-answer) 12%,var(--surface))\" stroke=\"var(--t-answer)\" stroke-width=\"1.4\"/><text x=\"180.0\" y=\"98.0\" fill=\"var(--t-answer)\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">ו׳–ט׳ · התורה</text><text x=\"180.0\" y=\"116.0\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\" direction=\"rtl\">נבואה, נבואת משה, תורה מן השמים, לא תוחלף</text><rect x=\"6\" y=\"140\" width=\"348\" height=\"58\" rx=\"9\" fill=\"color-mix(in srgb,var(--t-question) 12%,var(--surface))\" stroke=\"var(--t-question)\" stroke-width=\"1.4\"/><text x=\"180.0\" y=\"166.0\" fill=\"var(--t-question)\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">י׳–י״ג · הגמול</text><text x=\"180.0\" y=\"184.0\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\" direction=\"rtl\">ה׳ יודע, שכר ועונש, משיח, תחיית המתים</text></svg>","note":"החלוקה לשלוש קבוצות אינה מדברי הרמב״ם; היא כאן לנוחות הלימוד. ״אני מאמין״ שבסידור הוא קיצור מאוחר, לא לשון הרמב״ם."}],"ml":[{"ref":"","label":"הקדמה לפרק חלק, סנהדרין פרק י׳","sub":"על מי שלומד בשביל כסף, כבוד או פרס.","url":"https://www.sefaria.org/Rambam_on_Mishnah_Sanhedrin.10.1?lang=he","rows":[["pm","וכן אין תכלית האמת אלא שידע שהוא אמת והתורה אמת ותכלית ידיעתה לעשותה",1,"ילד לומד בשביל ממתק. אדם בוגר לומד **כי זו האמת**, ומקיים מה שלמד."]]}],"bottom":"האמונה אצלו היא קודם כל משהו שיודעים, לא רק משהו שאומרים.","selfq":{"q":"למה ללמוד תורה, לפי ההקדמה הזאת?","a":"**כי היא אמת**, וכדי לקיים אותה. פרס וכבוד הם דרך לעורר ילדים."},"speakers":[],"verses":[],"text":[],"explain":[],"nodes":[],"refs":[],"amud":"","check":null,"discuss":null},{"id":"r8","amud":"★","kind":"שמונה פרקים והלכות דעות","title":"רופא הנפש והדרך האמצעית","wide":true,"min":1,"ml":[{"ref":"","label":"שמונה פרקים, פרק א׳","sub":"תרגום ר׳ שמואל אבן תיבון, בן דורו של הרמב״ם.","url":"https://www.sefaria.org/Eight_Chapters?lang=he","rows":[["pm","שתיקון המדות הוא רפואת הנפש וכחותיה",1,"כמו שרופא צריך להכיר את הגוף, מי שמתקן מידות צריך להכיר את **הנפש**."]]},{"ref":"","label":"משנה תורה, הלכות דעות א׳, ד׳","sub":"אותו רעיון, עכשיו כהלכה.","url":"https://www.sefaria.org/Mishneh_Torah,_Human_Dispositions.1?lang=he","rows":[["mt","הַדֶּרֶךְ הַיְשָׁרָה הִיא מִדָּה בֵּינוֹנִית שֶׁבְּכָל דֵּעָה וְדֵעָה",1,"״דעה״ כאן פירושה **תכונת אופי**."]]}],"widgets":[{"type":"figure","title":"האמצע בין שני קצוות","svg":"<svg class=\"tallfig\" viewBox=\"0 0 360 252\" role=\"img\" aria-label=\"הדרך האמצעית בכסף, במצב רוח ובכעס\"><text x=\"301.0\" y=\"15.0\" fill=\"var(--t-kushya)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">קצה</text><text x=\"182.0\" y=\"15.0\" fill=\"var(--t-answer)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">האמצע</text><text x=\"61.0\" y=\"15.0\" fill=\"var(--t-kushya)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">קצה</text><text x=\"354.0\" y=\"38.0\" fill=\"var(--muted)\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">כסף</text><rect x=\"248\" y=\"46\" width=\"106\" height=\"46\" rx=\"8\" fill=\"color-mix(in srgb,var(--t-kushya) 13%,var(--surface))\" stroke=\"var(--t-kushya)\" stroke-width=\"1\"/><text x=\"301.0\" y=\"66.0\" fill=\"var(--ink)\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">קופץ</text><text x=\"301.0\" y=\"83.0\" fill=\"var(--ink)\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">את ידו</text><rect x=\"124\" y=\"46\" width=\"116\" height=\"46\" rx=\"8\" fill=\"color-mix(in srgb,var(--t-answer) 13%,var(--surface))\" stroke=\"var(--t-answer)\" stroke-width=\"2\"/><text x=\"182.0\" y=\"66.0\" fill=\"var(--ink)\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">נותן צדקה</text><text x=\"182.0\" y=\"83.0\" fill=\"var(--ink)\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">כפי יכולתו</text><rect x=\"6\" y=\"46\" width=\"110\" height=\"46\" rx=\"8\" fill=\"color-mix(in srgb,var(--t-kushya) 13%,var(--surface))\" stroke=\"var(--t-kushya)\" stroke-width=\"1\"/><text x=\"61.0\" y=\"66.0\" fill=\"var(--ink)\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">מפזר את</text><text x=\"61.0\" y=\"83.0\" fill=\"var(--ink)\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">כל ממונו</text><text x=\"354.0\" y=\"114.0\" fill=\"var(--muted)\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">מצב רוח</text><rect x=\"248\" y=\"122\" width=\"106\" height=\"46\" rx=\"8\" fill=\"color-mix(in srgb,var(--t-kushya) 13%,var(--surface))\" stroke=\"var(--t-kushya)\" stroke-width=\"1\"/><text x=\"301.0\" y=\"142.0\" fill=\"var(--ink)\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">עצב</text><text x=\"301.0\" y=\"159.0\" fill=\"var(--ink)\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">ואונן</text><rect x=\"124\" y=\"122\" width=\"116\" height=\"46\" rx=\"8\" fill=\"color-mix(in srgb,var(--t-answer) 13%,var(--surface))\" stroke=\"var(--t-answer)\" stroke-width=\"2\"/><text x=\"182.0\" y=\"142.0\" fill=\"var(--ink)\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">שמח בנחת,</text><text x=\"182.0\" y=\"159.0\" fill=\"var(--ink)\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">פנים יפות</text><rect x=\"6\" y=\"122\" width=\"110\" height=\"46\" rx=\"8\" fill=\"color-mix(in srgb,var(--t-kushya) 13%,var(--surface))\" stroke=\"var(--t-kushya)\" stroke-width=\"1\"/><text x=\"61.0\" y=\"142.0\" fill=\"var(--ink)\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">מהולל</text><text x=\"61.0\" y=\"159.0\" fill=\"var(--ink)\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">ושוחק</text><text x=\"354.0\" y=\"190.0\" fill=\"var(--muted)\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">כעס *</text><rect x=\"248\" y=\"198\" width=\"106\" height=\"46\" rx=\"8\" fill=\"color-mix(in srgb,var(--t-kushya) 13%,var(--surface))\" stroke=\"var(--t-kushya)\" stroke-width=\"1\"/><text x=\"301.0\" y=\"218.0\" fill=\"var(--ink)\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">כמו מת,</text><text x=\"301.0\" y=\"235.0\" fill=\"var(--ink)\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">לא מרגיש</text><rect x=\"124\" y=\"198\" width=\"116\" height=\"46\" rx=\"8\" fill=\"color-mix(in srgb,var(--t-answer) 13%,var(--surface))\" stroke=\"var(--t-answer)\" stroke-width=\"2\"/><text x=\"182.0\" y=\"218.0\" fill=\"var(--ink)\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">כועס רק על</text><text x=\"182.0\" y=\"235.0\" fill=\"var(--ink)\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">דבר גדול</text><rect x=\"6\" y=\"198\" width=\"110\" height=\"46\" rx=\"8\" fill=\"color-mix(in srgb,var(--t-kushya) 13%,var(--surface))\" stroke=\"var(--t-kushya)\" stroke-width=\"1\"/><text x=\"61.0\" y=\"218.0\" fill=\"var(--ink)\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">נוח</text><text x=\"61.0\" y=\"235.0\" fill=\"var(--ink)\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">לכעוס</text></svg>","note":"* בכעס ובגאווה הוא מחמיר בפרק ב׳: מתרחקים מהם עד הקצה האחר."}],"check":"בפרק א׳ מותר לכעוס ״על דבר גדול״, ובפרק ב׳ הכעס רע ומתרחקים ממנו לגמרי. המפרשים מיישבים את הפער בכמה דרכים.","bottom":"האיזון אינו המטרה. הוא מפנה את הנפש כדי שתוכל לדעת.","selfq":{"q":"מי שקמצן מאוד, איך ״מתרפא״?","a":"הוא **מתרגל נתינה** שוב ושוב, ואפילו נוטה לקצה השני לזמן מה, עד שהוא מתייצב באמצע."},"speakers":[],"verses":[],"text":[],"explain":[],"nodes":[],"refs":[],"discuss":null},{"id":"r9","kind":"כלי עבודה","title":"לספור ולהגדיר","wide":true,"min":0.75,"paras":["לפני בניין צריך תוכנית ומילים מדויקות. שני ספרים קצרים יחסית עושים את זה."],"ml":[{"ref":"","label":"ספר המצוות, ההקדמה","sub":"הוא כבר מתכנן את משנה תורה, ומפחד לשכוח מצווה.","url":"https://www.sefaria.org/Sefer_HaMitzvot,_Introductions,_The_Rambam's_Introduction?lang=he","rows":[["sm","ולכן ראיתי שאקדים לפני החבור שזכרתי מאמר, והוא הספר הזה",1,"הספר הוא **תוכן העניינים** של משנה תורה: 613 מצוות, 248 עשה ו־365 לא תעשה."]]}],"widgets":[{"type":"commentators","title":"שני הכלים","sides":[["ספר המצוות","י״ד כללים קובעים מה נספר ומה לא. **המצווה הראשונה ברשימה: להאמין בה׳.**"],["מילות ההיגיון","מילון קצר למונחי הלוגיקה: מהו משפט, מהי הוכחה. בסופו חלוקת החכמות, וגם **הנהגת האדם את נפשו**."]]}],"check":"ייחוס ״מילות ההיגיון״ לרמב״ם שנוי במחלוקת. הרברט דוידסון ערער עליו; הרב קאפח ואחרים קיבלו אותו.","bottom":"מי שרוצה סדר גדול מתחיל בהגדרות קטנות.","selfq":{"q":"למה כתב את ספר המצוות לפני משנה תורה?","a":"כדי **לקבוע את הרשימה** מראש, ולוודא שאף מצווה לא תישמט מהחיבור הגדול."},"speakers":[],"verses":[],"text":[],"explain":[],"nodes":[],"refs":[],"amud":"","discuss":null},{"id":"r10","amud":"★","kind":"משנה תורה","title":"כל התורה שבעל פה, בסדר חדש","wide":true,"min":1,"ml":[{"ref":"","label":"ההקדמה למשנה תורה","sub":"","url":"https://www.sefaria.org/Mishneh_Torah,_Transmission_of_the_Oral_Law?lang=he","rows":[["mt","וּבַזְּמָן הַזֶּה תָּכְפוּ צָרוֹת יְתֵרוֹת, וְדָחֲקָה שָׁעָה אֶת הַכֹּל",1,"הסיבה היא **צורך השעה**: גלות, ומעטים מבינים תלמוד."],["mt","[...] כֻּלָּן בְּלָשׁוֹן בְּרוּרָה וְדֶרֶךְ קְצָרָה, עַד שֶׁתְּהֶא תּוֹרָה שֶׁבְּעַל פֶּה כֻּלָּהּ סְדוּרָה בְּפִי הַכֹּל",1,"**״בפי הכל״**: לא רק לחכמים. לכן בעברית של המשנה, בלי שמות ובלי ויכוחים."]]}],"widgets":[{"type":"figure","title":"ארבעה עשר הספרים","svg":"<svg class=\"tallfig\" viewBox=\"0 0 360 474\" role=\"img\" aria-label=\"ארבעה עשר ספרי משנה תורה\"><rect x=\"6\" y=\"4\" width=\"348\" height=\"29\" rx=\"8\" fill=\"color-mix(in srgb,var(--t-conclusion) 11%,var(--surface))\" stroke=\"var(--t-conclusion)\" stroke-width=\"1.2\"/><rect x=\"326\" y=\"4\" width=\"28\" height=\"29\" rx=\"8\" fill=\"var(--t-conclusion)\"/><text x=\"316.0\" y=\"24.0\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">א׳</text><text x=\"282.0\" y=\"24.0\" fill=\"var(--t-conclusion)\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">מדע</text><text x=\"214.0\" y=\"24.0\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" direction=\"rtl\">אמונות, מידות, לימוד, תשובה</text><rect x=\"6\" y=\"41\" width=\"348\" height=\"61\" rx=\"8\" fill=\"color-mix(in srgb,var(--t-proof) 11%,var(--surface))\" stroke=\"var(--t-proof)\" stroke-width=\"1.2\"/><rect x=\"326\" y=\"41\" width=\"28\" height=\"61\" rx=\"8\" fill=\"var(--t-proof)\"/><g transform=\"translate(340 71.5) rotate(-90)\"><text x=\"0.0\" y=\"5.0\" fill=\"var(--surface)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">לזכור</text></g><text x=\"316.0\" y=\"61.0\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">ב׳</text><text x=\"282.0\" y=\"61.0\" fill=\"var(--t-proof)\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">אהבה</text><text x=\"214.0\" y=\"61.0\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" direction=\"rtl\">קריאת שמע, תפילה, ברכות</text><text x=\"316.0\" y=\"93.0\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">ג׳</text><text x=\"282.0\" y=\"93.0\" fill=\"var(--t-proof)\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">זמנים</text><text x=\"214.0\" y=\"93.0\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" direction=\"rtl\">שבת ומועדים</text><line x1=\"14\" y1=\"72\" x2=\"318\" y2=\"72\" stroke=\"var(--line)\"/><rect x=\"6\" y=\"110\" width=\"348\" height=\"93\" rx=\"8\" fill=\"color-mix(in srgb,var(--t-drasha) 11%,var(--surface))\" stroke=\"var(--t-drasha)\" stroke-width=\"1.2\"/><rect x=\"326\" y=\"110\" width=\"28\" height=\"93\" rx=\"8\" fill=\"var(--t-drasha)\"/><g transform=\"translate(340 156.5) rotate(-90)\"><text x=\"0.0\" y=\"5.0\" fill=\"var(--surface)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">להתקדש</text></g><text x=\"316.0\" y=\"130.0\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">ד׳</text><text x=\"282.0\" y=\"130.0\" fill=\"var(--t-drasha)\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">נשים</text><text x=\"214.0\" y=\"130.0\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" direction=\"rtl\">קידושין וגירושין</text><text x=\"316.0\" y=\"162.0\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">ה׳</text><text x=\"282.0\" y=\"162.0\" fill=\"var(--t-drasha)\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">קדושה</text><text x=\"214.0\" y=\"162.0\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" direction=\"rtl\">ביאות ומאכלות אסורות</text><line x1=\"14\" y1=\"141\" x2=\"318\" y2=\"141\" stroke=\"var(--line)\"/><text x=\"316.0\" y=\"194.0\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">ו׳</text><text x=\"282.0\" y=\"194.0\" fill=\"var(--t-drasha)\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">הפלאה</text><text x=\"214.0\" y=\"194.0\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" direction=\"rtl\">שבועות ונדרים</text><line x1=\"14\" y1=\"173\" x2=\"318\" y2=\"173\" stroke=\"var(--line)\"/><rect x=\"6\" y=\"211\" width=\"348\" height=\"125\" rx=\"8\" fill=\"color-mix(in srgb,var(--t-question) 11%,var(--surface))\" stroke=\"var(--t-question)\" stroke-width=\"1.2\"/><rect x=\"326\" y=\"211\" width=\"28\" height=\"125\" rx=\"8\" fill=\"var(--t-question)\"/><g transform=\"translate(340 273.5) rotate(-90)\"><text x=\"0.0\" y=\"5.0\" fill=\"var(--surface)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">ארץ ומקדש</text></g><text x=\"316.0\" y=\"231.0\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">ז׳</text><text x=\"282.0\" y=\"231.0\" fill=\"var(--t-question)\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">זרעים</text><text x=\"214.0\" y=\"231.0\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" direction=\"rtl\">תרומות, מעשרות, שמיטה</text><text x=\"316.0\" y=\"263.0\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">ח׳</text><text x=\"282.0\" y=\"263.0\" fill=\"var(--t-question)\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">עבודה</text><text x=\"214.0\" y=\"263.0\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" direction=\"rtl\">המקדש וקרבנות הציבור</text><line x1=\"14\" y1=\"242\" x2=\"318\" y2=\"242\" stroke=\"var(--line)\"/><text x=\"316.0\" y=\"295.0\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">ט׳</text><text x=\"282.0\" y=\"295.0\" fill=\"var(--t-question)\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">קרבנות</text><text x=\"214.0\" y=\"295.0\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" direction=\"rtl\">קרבנות היחיד</text><line x1=\"14\" y1=\"274\" x2=\"318\" y2=\"274\" stroke=\"var(--line)\"/><text x=\"316.0\" y=\"327.0\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">י׳</text><text x=\"282.0\" y=\"327.0\" fill=\"var(--t-question)\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">טהרה</text><text x=\"214.0\" y=\"327.0\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" direction=\"rtl\">טומאה וטהרה</text><line x1=\"14\" y1=\"306\" x2=\"318\" y2=\"306\" stroke=\"var(--line)\"/><rect x=\"6\" y=\"344\" width=\"348\" height=\"125\" rx=\"8\" fill=\"color-mix(in srgb,var(--t-answer) 11%,var(--surface))\" stroke=\"var(--t-answer)\" stroke-width=\"1.2\"/><rect x=\"326\" y=\"344\" width=\"28\" height=\"125\" rx=\"8\" fill=\"var(--t-answer)\"/><g transform=\"translate(340 406.5) rotate(-90)\"><text x=\"0.0\" y=\"5.0\" fill=\"var(--surface)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">חברה</text></g><text x=\"316.0\" y=\"364.0\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">י״א</text><text x=\"282.0\" y=\"364.0\" fill=\"var(--t-answer)\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">נזקים</text><text x=\"214.0\" y=\"364.0\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" direction=\"rtl\">היזק לממון או לגוף</text><text x=\"316.0\" y=\"396.0\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">י״ב</text><text x=\"282.0\" y=\"396.0\" fill=\"var(--t-answer)\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">קניין</text><text x=\"214.0\" y=\"396.0\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" direction=\"rtl\">מכירה וקנייה</text><line x1=\"14\" y1=\"375\" x2=\"318\" y2=\"375\" stroke=\"var(--line)\"/><text x=\"316.0\" y=\"428.0\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">י״ג</text><text x=\"282.0\" y=\"428.0\" fill=\"var(--t-answer)\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">משפטים</text><text x=\"214.0\" y=\"428.0\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" direction=\"rtl\">שומרים, הלוואות, טענות</text><line x1=\"14\" y1=\"407\" x2=\"318\" y2=\"407\" stroke=\"var(--line)\"/><text x=\"316.0\" y=\"460.0\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">י״ד</text><text x=\"282.0\" y=\"460.0\" fill=\"var(--t-answer)\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\" direction=\"rtl\">שופטים</text><text x=\"214.0\" y=\"460.0\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" direction=\"rtl\">בית דין, עדות, מלך ומשיח</text><line x1=\"14\" y1=\"439\" x2=\"318\" y2=\"439\" stroke=\"var(--line)\"/></svg>","note":"ולכן ״היד החזקה״: י״ד = 14. שמות הקבוצות מימין הם שלנו; שמות הספרים ותוכנם לפי הקדמתו. הוא עצמו מסביר רק למה ״מדע״ ראשון."}],"bottom":"אפשר לקרוא את הסדר כך: קודם יודעים, אחר כך עושים, ובסוף בונים חברה.","selfq":{"q":"למה הספר הראשון הוא ״מדע״ ולא תפילה או שבת?","a":"כי אלה המצוות שהן **עיקר הדת**, ולדבריו צריך לדעת אותן ״תחילת הכול״."},"speakers":[],"verses":[],"text":[],"explain":[],"nodes":[],"refs":[],"check":null,"discuss":null},{"id":"r11","amud":"★","kind":"משנה תורה","title":"השורה הראשונה והשורה האחרונה","wide":true,"min":0.75,"paras":["פתחו את משנה תורה בהתחלה, ואחר כך בסוף, כאלף פרקים אחרי כן. מה חוזר?"],"ml":[{"ref":"","label":"ההתחלה · יסודי התורה א׳, א׳","sub":"","url":"https://www.sefaria.org/Mishneh_Torah,_Foundations_of_the_Torah.1?lang=he","rows":[["mt","יְסוֹד הַיְסוֹדוֹת וְעַמּוּד הַחָכְמוֹת לֵידַע שֶׁיֵּשׁ שָׁם מָצוּי רִאשׁוֹן",1,"המצווה הראשונה בספר היא **לידע**."]]},{"ref":"","label":"הסוף · הלכות מלכים י״ב, ה׳","sub":"על ימות המשיח. אין רעב ואין מלחמה, ואז:","url":"https://www.sefaria.org/Mishneh_Torah,_Kings_and_Wars.12?lang=he","rows":[["mt","וְלֹא יִהְיֶה עֵסֶק כָּל הָעוֹלָם אֶלָּא לָדַעַת אֶת ה׳ בִּלְבַד",1,"גם הגאולה היא תנאי, לא מטרה. השלום והשפע מפנים את כולם **לדעת**."],["mt","[...] כִּי מָלְאָה הָאָרֶץ דֵּעָה אֶת ה׳ כַּמַּיִם לַיָּם מְכַסִּים",1,"פסוק מישעיהו (י״א, ט׳), והמילים האחרונות של הספר."]]}],"bottom":"ספר ההלכה הגדול נפתח בידיעת ה׳ ונחתם בה.","selfq":{"q":"בשביל מה רצו החכמים את ימות המשיח, לפי הרמב״ם?","a":"לא בשביל שלטון ולא בשביל תענוג, אלא כדי להיות **פנויים לתורה ולחכמה**, וכך לזכות לחיי העולם הבא."},"speakers":[],"verses":[],"widgets":[],"text":[],"explain":[],"nodes":[],"refs":[],"check":null,"discuss":null},{"id":"r12","kind":"מורה הנבוכים","title":"למי שהתבלבל","wide":true,"min":1,"paras":["הספר נכתב בערבית, לתלמיד אהוב, ר׳ יוסף בן יהודה, שנסע. המבולבל כאן אינו כופר. הוא **מאמין** שלמד פילוסופיה, ורואה פסוקים כמו ״יד ה׳״ ולא יודע מה לעשות: לוותר על השכל או על התורה?"],"ml":[{"ref":"","label":"מורה הנבוכים, הפתיחה","sub":"תרגום ר׳ שמואל אבן תיבון, בן דורו של הרמב״ם.","url":"https://www.sefaria.org/Guide_for_the_Perplexed,_Prefatory_Remarks?lang=he&vhe=Moreh_Nevuchim,_translated_by_Ibn_Tibon","rows":[["mn","להעיר איש בעל דת שהרגלה בנפשו ועלתה בהאמנתו אמיתת תורתנו והוא שלם בדתו ובמידותיו",1,"זה הקורא: מאמין ובעל מידות."],["mn","[...] השב פרקיו זה על זה",1,"הוראת הפעלה: אל תקראו פרק לבד. **פרק אחד מאיר פרק אחר**."]]},{"ref":"","label":"מורה הנבוכים א׳, נ״ט","sub":"איך מדברים על ה׳ בלי לטעות?","url":"https://www.sefaria.org/Guide_for_the_Perplexed,_Part_1.59?lang=he&vhe=Moreh_Nevuchim,_translated_by_Ibn_Tibon","rows":[["mn","כל מה שתוסיף בשלילה ממנו ית׳ – תקרב אל ההשגה",1,"עדיף לומר מה ה׳ **איננו**: לא גוף, לא חלש, לא רבים. כל שלילה נכונה מנקה טעות."]]}],"widgets":[{"type":"structure","title":"שלושת חלקי הספר, בגדול","items":[{"n":"א׳","label":"מילים","sub":"מה פירוש ״יד״, ״ראה״, ״ישב״ כשמדובר בה׳"},{"n":"ב׳","label":"עולם ונבואה","sub":"מציאות ה׳, בריאת העולם, מהי נבואה"},{"n":"ג׳","label":"אדם ומצוות","sub":"מעשה מרכבה, הרע וההשגחה, טעמי המצוות, השלמות"}]}],"bottom":"הוא לא מבקש לבחור בין שכל לתורה. הוא מלמד לקרוא טוב יותר.","selfq":{"q":"מי הוא ה״נבוך״?","a":"**מאמין שלמד פילוסופיה**, ונתקע בין פשט הפסוקים לבין מה ששכלו אומר."},"speakers":[],"verses":[],"text":[],"explain":[],"nodes":[],"refs":[],"amud":"","check":null,"discuss":null},{"id":"r13","amud":"★","kind":"מורה הנבוכים","title":"בשביל מה המצוות?","min":1.25,"nt":"המהלך","ml":[{"ref":"","label":"מורה הנבוכים ג׳, כ״ז","sub":"תרגום ר׳ שמואל אבן תיבון, בן דורו של הרמב״ם.","url":"https://www.sefaria.org/Guide_for_the_Perplexed,_Part_3.27?lang=he&vhe=Moreh_Nevuchim,_translated_by_Ibn_Tibon","rows":[["mn","{q|כוונת כלל התורה – שני דברים: והם תקון הנפש, ותקון הגוף}",1,""],["mn","[...] {g|להסיר החמס מביניהם}",1,""],["mn","[...] {m|ללמד כל איש מבני אדם מדות מועילות בחברה}",1,""],["mn","[...] {n|תיקון הנפש – רצוני לומר: נתינת הדעות האמיתיות}",1,""],["mn","[...] {d|זה השלמות האחרון אין בו מעשים ולא מדות}",1,""],["mn","[...] {w|אי אפשר לו שיציר מושכל}",1,""],["mn","[...] {w2|בעוד שיש לו כאב, או רעב חזק}",1,""]]}],"explain":[["g","״תיקון הגוף״ הוא לא רק בריאות. הוא גם **חברה** מסודרת, בלי אלימות."],["w","״יצייר מושכל״: יבין רעיון. אדם רעב, כואב או מפוחד לא פנוי להבין."],["n","תיקון הנפש חשוב יותר, אבל תיקון הגוף **בא קודם בזמן**."]],"nodes":[{"id":"q","type":"question","label":"השאלה","text":"מה התורה רוצה להשיג?"},{"id":"g","type":"answer","label":"מטרה א׳: הגוף","text":"חברה בלי עוול, וצרכים בסיסיים לכולם.","to":"q"},{"id":"m","type":"proof","label":"וגם מידות","text":"אנשים שאפשר לחיות איתם.","to":"g"},{"id":"w","type":"proof","label":"למה זה קודם","text":"מי שסובל לא יכול לחשוב.","to":"g"},{"id":"w2","type":"source","label":"הדוגמה שלו","text":"כאב, רעב, צמא, חום או קור.","to":"w"},{"id":"n","type":"conclusion","label":"מטרה ב׳: הנפש","text":"דעות אמת. היא המטרה האחרונה.","to":"q"},{"id":"d","type":"source","label":"ובלשונו","text":"בשלמות האחרונה אין מעשים ולא מידות, רק דעות.","to":"n"}],"bottom":"כאן כל הבניין בפסקה אחת: צדק, מידות ובריאות נושאים את הדעת.","selfq":{"q":"מה חשוב יותר, ומה קודם בזמן?","a":"**תיקון הנפש חשוב יותר**. תיקון הגוף והחברה **בא קודם**, כי בלעדיו אי אפשר להגיע לנפש."},"speakers":[],"verses":[],"widgets":[],"text":[],"refs":[],"check":null,"discuss":null},{"id":"r14","amud":"★","kind":"מורה הנבוכים","title":"הארמון, והסוף המפתיע","wide":true,"wf":true,"min":1.25,"paras":["לקראת סוף הספר הוא מספר משל: מלך יושב בארמון, ואנשים נמצאים במרחקים שונים ממנו."],"widgets":[{"type":"figure","title":"מי קרוב למלך?","svg":"<svg class=\"tallfig\" viewBox=\"0 0 360 282\" role=\"img\" aria-label=\"משל הארמון: שש קבוצות של אנשים, מבחוץ ועד הבית שבו המלך\"><rect x=\"3\" y=\"3\" width=\"354\" height=\"276\" rx=\"10\" fill=\"color-mix(in srgb,var(--t-conclusion) 4%,var(--surface))\" stroke=\"var(--t-conclusion)\" stroke-width=\"1\"/><text x=\"180.0\" y=\"26.0\" fill=\"var(--ink)\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">מחוץ לעיר: בלי שום אמונה</text><rect x=\"12\" y=\"39\" width=\"336\" height=\"233\" rx=\"10\" fill=\"color-mix(in srgb,var(--t-conclusion) 11%,var(--surface))\" stroke=\"var(--t-conclusion)\" stroke-width=\"1\"/><text x=\"180.0\" y=\"62.0\" fill=\"var(--ink)\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">בעיר, הגב לארמון: דעות מוטעות</text><rect x=\"21\" y=\"75\" width=\"318\" height=\"190\" rx=\"10\" fill=\"color-mix(in srgb,var(--t-conclusion) 18%,var(--surface))\" stroke=\"var(--t-conclusion)\" stroke-width=\"1\"/><text x=\"180.0\" y=\"98.0\" fill=\"var(--ink)\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">רוצים להגיע, עוד לא ראו: שומרי מצוות</text><rect x=\"30\" y=\"111\" width=\"300\" height=\"147\" rx=\"10\" fill=\"color-mix(in srgb,var(--t-conclusion) 25%,var(--surface))\" stroke=\"var(--t-conclusion)\" stroke-width=\"1\"/><text x=\"180.0\" y=\"134.0\" fill=\"var(--ink)\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">מקיפים, מחפשים שער: תלמודיים</text><rect x=\"39\" y=\"147\" width=\"282\" height=\"104\" rx=\"10\" fill=\"color-mix(in srgb,var(--t-conclusion) 32%,var(--surface))\" stroke=\"var(--t-conclusion)\" stroke-width=\"1\"/><text x=\"180.0\" y=\"170.0\" fill=\"var(--ink)\" font-size=\"13.5\" font-weight=\"600\" text-anchor=\"middle\" direction=\"rtl\">בפרוזדור: חוקרים את עיקרי הדת</text><rect x=\"48\" y=\"183\" width=\"264\" height=\"61\" rx=\"10\" fill=\"var(--t-conclusion)\" stroke=\"var(--t-conclusion)\" stroke-width=\"1\"/><text x=\"180.0\" y=\"218.5\" fill=\"var(--surface)\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" direction=\"rtl\">בבית, עם המלך</text></svg>","note":"לפי מורה הנבוכים ג׳, נ״א. הסדר אינו תמיד סדר של קרבה: על בעלי הדעות המוטעות שבעיר הוא כותב שהם ״יותר רעים מן הראשונים הרבה״. המשל עורר ביקורת: מי שלומד רק תלמוד, בלי לחקור את עיקרי האמונה, נשאר בו מחוץ לבית."}],"ml":[{"ref":"","label":"מורה הנבוכים ג׳, נ״ד · הפרק האחרון","sub":"תרגום ר׳ שמואל אבן תיבון, בן דורו של הרמב״ם.","url":"https://www.sefaria.org/Guide_for_the_Perplexed,_Part_3.54?lang=he&vhe=Moreh_Nevuchim,_translated_by_Ibn_Tibon","rows":[["mn","כל זה אין לדמותו אל התכלית האחרון ולא ישוה בו, אבל הם הצעות בגלל זה התכלית",1,"״כל זה״: מעשי התורה והמידות הטובות. ״הצעות״ = הכנות. הם **הכנה לתכלית**, ולא התכלית עצמה."],["mn","[...] להגיע אל השגת האלוה כפי היכולת",1,"התכלית: לדעת."],["mn","[...] וללכת אחרי ההשגה ההיא בדרכים שיתכוון בהם תמיד לעשות ׳חסד צדקה ומשפט׳",1,"ואז, בשורות הסיום, המעשים חוזרים: מי שמכיר את דרכי ה׳ **מתנהג כמוהו**."]]}],"check":"לפני שפותחים את פרק נ״א המלא: יש בו גם דברים קשים על עמים רחוקים, שהוא מציב למטה ממדרגת האדם.","discuss":"באותו פרק המעשים הם רק הכנה לתכלית, ובסיומו שלמות האדם כוללת גם חסד, צדקה ומשפט. איך זה מתיישב? על כך נחלקו: יש רואים במעשים האלה חלק מהתכלית, ויש רואים בהם תוצאה של הידיעה, והיא לבדה התכלית.","bottom":"המעשים מכינים לידיעה, והידיעה חוזרת אל העולם בחסד, צדקה ומשפט. מה מהם התכלית? זו השאלה הפתוחה.","selfq":{"q":"מה המתח בפרק האחרון של המורה?","a":"המעשים והמידות הם רק **הכנה לתכלית**, שהיא ידיעת ה׳. ובכל זאת הספר נגמר במעשה: **חסד, צדקה ומשפט**."},"speakers":[],"verses":[],"text":[],"explain":[],"nodes":[],"refs":[]},{"id":"r15","amud":"★","kind":"האיגרות","title":"מכתבים לאנשים במצוקה","wide":true,"min":1.25,"paras":["האיגרות הן אותה שיטה, כשהיא פוגשת פחד, גזירה או בלבול."],"ml":[{"ref":"","label":"איגרת השמד (מאמר קידוש השם) · סביב 1165","sub":"ליהודים שנאלצו לומר את הצהרת האמונה המוסלמית.","url":"https://www.sefaria.org/Iggerot_HaRambam,_Maamar_Kiddush_HaShem?lang=he","rows":[["ig","אומרין לו שיודה ולא יהרג",1,"באונס הזה דרשו **דיבור בלבד**, ולכן לא חייבים למות."],["ig","[...] שיצא מאלה המקומות וילך למקום שהוא יכול להעמיד דתו",1,"אבל לא נשארים. **עוזבים** למקום שבו אפשר לקיים תורה."]]},{"ref":"","label":"איגרת תימן · סביב 1172","sub":"גזירת שמד, תעמולה, ואדם שהכריז שהוא משיח.","url":"https://www.sefaria.org/Iggerot_HaRambam,_Iggeret_Teiman?lang=he","rows":[["ig","אבל אתם אחינו חזקו ואמצו ויאמץ לבבכם",1,"הוא מחזק, עונה לטענות, ומזהיר ממשיחי שקר ומחישובי קץ."]]},{"ref":"","label":"מאמר תחיית המתים · 1191","sub":"האשימו אותו שהוא לא מאמין בה.","url":"https://www.sefaria.org/Iggerot_HaRambam,_Maamar_Tekhiyat_HaMetim?lang=he","rows":[["ig","שתחית המתים פנה התורה והוא שוב הנפש לגוף",1,"״פינה״ = יסוד. הוא מאמין כפשוטו, אבל התכלית היא **העולם הבא**, שאין בו גוף."]]}],"check":"ייחוס איגרת השמד מקובל. מיכאל פרידלנדר והרברט דוידסון ערערו עליו, ודוד הנשקה דחה את הערעור. באיגרת תימן הוא אוסר לחשב קץ, ובכל זאת מוסר מסורת משפחתית על שנת חזרת הנבואה.","bottom":"גם במצוקה הוא נותן שני דברים: סיבה לחשוב, ודרך לפעול.","selfq":{"q":"מה שתי ההוראות באיגרת השמד?","a":"לומר ו**לא למות**, כי דורשים רק דיבור. ואחר כך **לעזוב** למקום שבו אפשר לשמור תורה."},"speakers":[],"verses":[],"widgets":[],"text":[],"explain":[],"nodes":[],"refs":[],"discuss":null},{"id":"r16","kind":"האיגרות והתשובות","title":"נגד הכוכבים, ובעד הגר","wide":true,"min":1,"ml":[{"ref":"","label":"לחכמי דרום צרפת, על האסטרולוגיה · סביב 1194","sub":"מכונה ״לחכמי מונפלייה״; בנוסח שלפנינו: ״לחכמי מרשילייא״.","url":"https://he.wikisource.org/wiki/%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%94%D7%A8%D7%9E%D7%91%22%D7%9D","rows":[["ig","שאין ראוי לו לאדם להאמין אלא באחד משלשה דברים",1,"הוכחה שכלית, מה שהחושים קולטים, ומה שקיבלנו מהנביאים ומהצדיקים. אסטרולוגיה היא **אף אחד** מהם."],["ig","[...] ולעולם אל ישליך אדם דעתו אחריו כי העינים הם לפנים לא לאחור",1,"משפט שאפשר לתלות על הקיר."]]},{"ref":"","label":"לר׳ שמואל אבן תיבון, המתרגם","sub":"איך מתרגמים את המורה?","url":"https://he.wikisource.org/wiki/%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%94%D7%A8%D7%9E%D7%91%22%D7%9D","rows":[["ig","שיבין הענין תחילה ואחר כך יספר ויפרש",1,"לא מילה במילה. קודם **מבינים**, ואז אומרים מחדש."]]}],"widgets":[{"type":"commentators","title":"ועוד מכתבים","sides":[["לעובדיה הגר","האם גר יכול לומר ״אלוהי אבותינו״? **כן.** אברהם הוא אבי כל מי שמקבל את דרכו."],["לחכמי לוניל","עונה על קושיות על משנה תורה, ומשבח אותם על שהם עוד לומדים בעומק."],["התשובות (שו״ת)","מאות תשובות הלכתיות, רובן בערבית, לשאלות של יום יום מקהילות רבות."]]}],"check":"גם על ייחוס המכתב נגד האסטרולוגיה ערער הרברט דוידסון.","bottom":"אותו כלל לתלמידי חכמים ולגר: האמת והדרך קובעות, לא הכוכבים ולא הייחוס.","selfq":{"q":"באילו שלושה דברים ראוי להאמין?","a":"**הוכחה שכלית**, מה ש**החושים** מראים, ומה ש**קיבלנו** מהנביאים ומהצדיקים."},"speakers":[],"verses":[],"text":[],"explain":[],"nodes":[],"refs":[],"amud":"","discuss":null},{"id":"r17","kind":"הרפואה","title":"רופא ביום, ובלילה","wide":true,"min":1,"ml":[{"ref":"","label":"לאבן תיבון: יום בחיי","sub":"בסוף ימיו. הארמון בקהיר, הבית בפוסטאט.","url":"https://he.wikisource.org/wiki/%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%94%D7%A8%D7%9E%D7%91%22%D7%9D","rows":[["ig","כל יום ויום אני עולה לאלקאייר״ה בהשכמה",1,"בבוקר: חולי הארמון."],["ig","[...] ואמצא האכסדראות כלם מלאות בני אדם גוים ויהודים",1,"אחר הצהריים: תור בבית."],["ig","[...] ואני שוכב פרקדן מרוב העיפות",1,"בלילה הוא ממשיך לקבל חולים **בשכיבה**."]]},{"ref":"","label":"שמונה פרקים, פרק ה׳","sub":"למה זה שווה את המאמץ?","url":"https://www.sefaria.org/Eight_Chapters?lang=he","rows":[["rf","יש למלאכת הרפואות מבוא גדול מאוד במעלות ובידיעת השם",1,"הרפואה היא לא עוד מקצוע. היא **עבודת ה׳**."]]},{"ref":"","label":"משנה תורה, הלכות דעות ד׳, א׳","sub":"","url":"https://www.sefaria.org/Mishneh_Torah,_Human_Dispositions.4?lang=he","rows":[["rf","הוֹאִיל וֶהֱיוֹת הַגּוּף בָּרִיא וְשָׁלֵם מִדַּרְכֵי הַשֵּׁם הוּא",1,"לכן פרק שלם בספר ההלכה עוסק באוכל, בשינה ובתנועה."]]}],"widgets":[{"type":"glossary","title":"מספרי הרפואה, כעשרה חיבורים בערבית","items":[["פרקי משה","אוסף גדול של כללי רפואה, רובם לפי גלנוס. בסופו הוא גם חולק עליו."],["הנהגת הבריאות","לאל־אפדל, בנו של צלאח א־דין. תזונה, תנועה, וגם **מצב הרוח**."],["ספר הקצרת","על אסתמה, ובעצם מדריך לחיים בריאים."],["סמי המוות","רעלים, הכשות וטיפול בהם."]]}],"bottom":"גוף בריא הוא לא המטרה, אבל בלעדיו קשה להגיע אליה.","selfq":{"q":"למה יש פרק על אוכל ושינה בתוך ספר הלכה?","a":"כי ״היות הגוף בריא״ הוא **מדרכי ה׳**: חולה מתקשה להבין ולדעת את הבורא."},"speakers":[],"verses":[],"text":[],"explain":[],"nodes":[],"refs":[],"amud":"","check":null,"discuss":null},{"id":"r18","amud":"★","kind":"החוט","title":"אותו כיוון, בספרים שונים","wide":true,"min":1.5,"paras":["פתחנו בטענה שיש **תכלית אחת**. נראה כמה עדויות. שימו לב למילים שחוזרות: לדעת, תכלית, השגה. בספר המצוות ובאיגרת הניסוח אחר: אמונה ויראה."],"ml":[{"ref":"","label":"פירוש המשנה · שמונה פרקים, ה׳","sub":"","url":"https://www.sefaria.org/Eight_Chapters?lang=he","rows":[["pm","תכלית אחת, והוא השגת השם ית׳ כפי יכולת האדם",1,""]]},{"ref":"","label":"ספר המצוות · עשה א׳","sub":"","url":"https://www.sefaria.org/Sefer_HaMitzvot,_Positive_Commandments.1?lang=he","rows":[["sm","הצווי אשר צונו בהאמנת האלהות",1,"המצווה הראשונה ברשימה. במשנה תורה אותה מצווה מנוסחת ״לידע״."]]},{"ref":"","label":"משנה תורה · הלכות דעות ג׳, ב׳","sub":"","url":"https://www.sefaria.org/Mishneh_Torah,_Human_Dispositions.3?lang=he","rows":[["mt","צָרִיךְ הָאָדָם שֶׁיְּכַוִּן לִבּוֹ וְכָל מַעֲשָׂיו כֻּלָּם לֵידַע אֶת הַשֵּׁם בָּרוּךְ הוּא בִּלְבַד",1,""]]},{"ref":"","label":"משנה תורה, על בריאות הגוף · הלכות דעות ג׳, ג׳","sub":"","url":"https://www.sefaria.org/Mishneh_Torah,_Human_Dispositions.3?lang=he","rows":[["mt","שֶׁיְּהֵא גּוּפוֹ שָׁלֵם וְחָזָק כְּדֵי שֶׁתִּהְיֶה נַפְשׁוֹ יְשָׁרָה לָדַעַת אֶת ה׳",1,""]]},{"ref":"","label":"מורה הנבוכים · ג׳, נ״ד","sub":"","url":"https://www.sefaria.org/Guide_for_the_Perplexed,_Part_3.54?lang=he&vhe=Moreh_Nevuchim,_translated_by_Ibn_Tibon","rows":[["mn","והיא התכלית, היא השגתו ית׳",1,""]]},{"ref":"","label":"איגרת השמד","sub":"","url":"https://www.sefaria.org/Iggerot_HaRambam,_Maamar_Kiddush_HaShem?lang=he","rows":[["ig","ויראת ה׳ היא שעומדת",1,"בית ורכוש חולפים. זה מה שנשאר, ולכן שווה להיות בשבילו פליט."]]}],"widgets":[{"type":"glossary","title":"אז מה כל חיבור תורם?","items":[["הלכה","סדר, צדק והרגלים טובים. מפנה מקום לדעת."],["מידות","שהתאוות והכעס לא ינהלו אותנו."],["רפואה","שהגוף לא יפריע."],["פילוסופיה","שמה שנדע יהיה אמת."],["איגרות","שגם מי שנרדף ומבולבל יוכל להמשיך בדרך."]]}],"bottom":"כך אפשר לקרוא את כולם כדרך אחת: גוף, מעשה, מידות, דעת, וחזרה אל העולם בחסד.","selfq":{"q":"נסו במשפט אחד: מה מחבר בין ספר הלכה, ספר רפואה ומורה הנבוכים?","a":"לפי הקריאה הזאת, שלושתם מכינים את האדם **לדעת את ה׳** וללכת בדרכיו: הרפואה את הגוף, ההלכה את המעשה והחברה, והמורה את המחשבה."},"speakers":[],"verses":[],"text":[],"explain":[],"nodes":[],"refs":[],"check":null,"discuss":null},{"id":"r19","kind":"המחלוקת","title":"רמב״ם אחד או שניים?","wide":true,"min":1,"paras":["החוט שהצגנו הוא קריאה **מקובלת**, אבל לא היחידה. הוא עצמו הודה שיש במורה סתירות מכוונות, וכך פתח דלת לוויכוח של 800 שנה."],"ml":[{"ref":"","label":"מורה הנבוכים, הפתיחה · הסיבה השביעית לסתירות","sub":"תרגום ר׳ שמואל אבן תיבון, בן דורו של הרמב״ם.","url":"https://www.sefaria.org/Guide_for_the_Perplexed,_Part_1,_Introduction?lang=he&vhe=Moreh_Nevuchim,_translated_by_Ibn_Tibon","rows":[["mn","יצטרך להעלים קצת עניניהם ולגלות קצתם",1,"בנושאים עמוקים מאוד המחבר **מסתיר חלק ומגלה חלק**. הוא אומר שזה קורה גם בספר הזה."]]}],"widgets":[{"type":"commentators","title":"הפוסק מול הפילוסוף","sides":[["רמב״ם אחד","יצחק טברסקי ואחרים: ההלכה והפילוסופיה משלימות זו את זו."],["שני רמב״מים","ליאו שטראוס: בין הפילוסופים לבין אנשי התורה יש **מתח שאי אפשר לבטל**. המורה נכתב ברמזים ובסתירות מכוונות, ואין לראות בו חיבור נחות ממשנה תורה."]]},{"type":"commentators","title":"איך קוראים את המורה","sides":[["קריאה גלויה","הוא מתכוון למה שהוא כותב. למשל: העולם **נברא**, ואין הוכחה לקדמותו (ב׳, כ״ה)."],["קריאה נסתרת","כבר אבן תיבון קרא כך. בעת החדשה שטראוס: בין השורות יש דעות נועזות יותר, למשל על בריאת העולם."]],"note":"במחקר של השנים האחרונות הקריאה הנסתרת נחלשה, אבל היא לא נעלמה."}],"check":"זו הצגה מקוצרת של עמדות מורכבות.","bottom":"המחלוקת היא על העומק, לא על עצם השאלה: איך חיים גם עם תורה וגם עם שכל.","selfq":{"q":"למה בכלל חושבים שיש במורה סוד?","a":"כי **הוא עצמו כותב** בפתיחה שבנושאים עמוקים צריך להעלים חלק ולגלות חלק."},"speakers":[],"verses":[],"text":[],"explain":[],"nodes":[],"refs":[],"amud":"","discuss":null},{"id":"r20","kind":"מורשת","title":"ממשה עד משה","wide":true,"min":0.75,"paras":["נפטר בפוסטאט ב**כ׳ בטבת ד׳תתקס״ה**, דצמבר 1204. בנו **אברהם** החליף אותו בהנהגת יהודי מצרים. המסורת מספרת שהובא לקבורה ב**טבריה**, ושם מציינים את קברו עד היום."],"widgets":[{"type":"structure","title":"מה קרה אחריו","items":[{"n":"1","label":"ביקורת","sub":"הראב״ד השיג על משנה תורה, בין השאר כי אין בו מקורות"},{"n":"2","label":"פולמוס","sub":"בצרפת ובספרד היו שהחרימו את המורה ואת ספר המדע, והיו שהגנו עליהם"},{"n":"3","label":"הלכה","sub":"משנה תורה נעשה עמוד יסוד של הפסיקה, ונכתבו עליו מאות פירושים"},{"n":"4","label":"עולם","sub":"תומאס אקווינס והוגים נוצרים אחרים למדו מן המורה"}]}],"check":"הקבורה בטבריה: מקור קדום (אלקיפטי, במאה ה־13) מזכיר אותה, אבל אין לה עדות מזמן הפטירה. יש גם מסורת על חברון.","bottom":"״ממשה עד משה לא קם כמשה״: כך כתוב היום על מצבתו.","discuss":"הרמב״ם אומר שגם אכילה ושינה יכולות להיות עבודת ה׳, אם הן מכוונות למטרה. איזה דבר יומיומי שלנו היה משתנה אם היינו שואלים עליו ״בשביל מה״?","selfq":{"q":"על מה התלונן הראב״ד?","a":"בין השאר על כך שהרמב״ם פסק **בלי לציין מקורות**, ולכן קשה לבדוק אחריו."},"speakers":[],"verses":[],"text":[],"explain":[],"nodes":[],"refs":[],"amud":""}],"sources":[["הקדמה לפירוש המשנה (ספריא)","https://www.sefaria.org/Rambam_Introduction_to_the_Mishnah?lang=he"],["שמונה פרקים (ספריא)","https://www.sefaria.org/Eight_Chapters?lang=he"],["הקדמה לפרק חלק (ספריא)","https://www.sefaria.org/Rambam_on_Mishnah_Sanhedrin.10.1?lang=he"],["ספר המצוות, ההקדמה (ספריא)","https://www.sefaria.org/Sefer_HaMitzvot,_Introductions,_The_Rambam's_Introduction?lang=he"],["משנה תורה, ההקדמה (ספריא)","https://www.sefaria.org/Mishneh_Torah,_Transmission_of_the_Oral_Law?lang=he"],["הלכות דעות, פרק ג׳ (ספריא)","https://www.sefaria.org/Mishneh_Torah,_Human_Dispositions.3?lang=he"],["מורה הנבוכים (ספריא)","https://www.sefaria.org/Guide_for_the_Perplexed?lang=he&vhe=Moreh_Nevuchim,_translated_by_Ibn_Tibon"],["מילות ההיגיון (ספריא)","https://www.sefaria.org/Treatise_on_Logic?lang=he"],["איגרות הרמב״ם (ספריא)","https://www.sefaria.org/Iggerot_HaRambam?lang=he"],["איגרות הרמב״ם (ויקיטקסט): אבן תיבון, מרשילייא, ר׳ יפת","https://he.wikisource.org/wiki/%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%94%D7%A8%D7%9E%D7%91%22%D7%9D"],["Stanford Encyclopedia of Philosophy: Maimonides","https://plato.stanford.edu/entries/maimonides/"],["ויקיפדיה: רמב״ם","https://he.wikipedia.org/wiki/%D7%A8%D7%9E%D7%91%22%D7%9D"]],"bridge":"פוסק, פילוסוף, רופא ופליט. האם יש **חוט אחד** שמחבר את כל מה שכתב? נלך אחריו מהספר הראשון ועד האיגרות. שקפים עם ★ הם מסלול קצר של כ־12 דקות.","pretest":[{"q":"במה נפתח משנה תורה, ספר ההלכה הגדול?","options":["בהלכות תפילה","בידיעת ה׳","בהלכות שבת"],"a":"בידיעת ה׳: ״יסוד היסודות... לידע שיש שם מצוי ראשון״."},{"q":"באיזו שפה נכתב מורה הנבוכים?","options":["עברית","ארמית","ערבית באותיות עבריות"],"a":"ערבית יהודית. לעברית תרגם אותו ר׳ שמואל אבן תיבון, עוד בחיי הרמב״ם."}],"quiz":[],"dinim":["**החוט**: כל החיים והמצוות מכוונים לתכלית אחת, לדעת את ה׳.","**הגוף והחברה קודמים בזמן**: רעב, כאב ועוול לא משאירים מקום למחשבה.","**המידות**: הדרך האמצעית היא רפואת הנפש.","**משנה תורה** נפתח בידיעת ה׳ ונחתם ב״מלאה הארץ דעה״.","**מורה הנבוכים**: המעשים והמידות הם הכנה לתכלית, ובכל זאת הספר נגמר בחסד, צדקה ומשפט. איך זה מתיישב? על כך נחלקו.","**יש מחלוקת** אם הפוסק והפילוסוף הם אדם אחד בשיטתו. אנחנו הצגנו את הקריאה המאחדת."],"credits":"<b>מקורות ורישיונות.</b> משנה תורה: <a href=\"https://www.toratemetfreeware.com/\" target=\"_blank\" rel=\"noopener\">תורת אמת</a> (CC BY-NC, לשימוש לא מסחרי), דרך ספריא; ההקדמה למשנה תורה: <a href=\"https://he.wikisource.org/wiki/%D7%A8%D7%9E%D7%91%22%D7%9D_%D7%94%D7%A7%D7%93%D7%9E%D7%94_%D7%9C%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_(%D7%9E%D7%A1%D7%99%D7%A8%D7%AA_%D7%AA%D7%95%D7%A8%D7%94_%D7%A9%D7%91%D7%A2%D7%9C_%D7%A4%D7%94)\" target=\"_blank\" rel=\"noopener\">ויקיטקסט</a>, דרך ספריא (CC BY-SA); האיגרות <a href=\"https://he.wikisource.org/wiki/%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%94%D7%A8%D7%9E%D7%91%22%D7%9D/%D7%90%D7%92%D7%A8%D7%AA_%D7%94%D7%A8%D7%9E%D7%91%22%D7%9D_%D7%9C%D7%A8%D7%91%D7%99_%D7%99%D7%A4%D7%AA_%D7%91%D7%9F_%D7%A8%D7%91%D7%99_%D7%90%D7%9C%D7%99%D7%94%D7%95_%D7%94%D7%93%D7%99%D7%99%D7%9F\" target=\"_blank\" rel=\"noopener\">לר׳ יפת</a>, <a href=\"https://he.wikisource.org/wiki/%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%94%D7%A8%D7%9E%D7%91%22%D7%9D/%D7%90%D7%92%D7%A8%D7%AA_%D7%94%D7%A8%D7%9E%D7%91%22%D7%9D_%D7%9C%D7%97%D7%9B%D7%9E%D7%99_%D7%A7%D7%94%D7%9C_%D7%A2%D7%99%D7%A8_%D7%9E%D7%90%D7%A8%D7%A9%D7%99%D7%9C%D7%99%D7%99%D7%90\" target=\"_blank\" rel=\"noopener\">למרשילייא</a> ו<a href=\"https://he.wikisource.org/wiki/%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%94%D7%A8%D7%9E%D7%91%22%D7%9D/%D7%90%D7%92%D7%A8%D7%AA_%D7%94%D7%A8%D7%9E%D7%91%22%D7%9D_%D7%9C%D7%A8%D7%91%D7%99_%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91%D7%9F_%D7%A8%D7%91%D7%99_%D7%99%D7%94%D7%95%D7%93%D7%94_%D7%90%D7%91%D7%9F_%D7%AA%D7%91%D7%95%D7%9F\" target=\"_blank\" rel=\"noopener\">לאבן תיבון</a>: ויקיטקסט (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.he\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>); שאר הציטוטים: מהדורות בנחלת הכלל, דרך <a href=\"https://www.sefaria.org/\" target=\"_blank\" rel=\"noopener\">ספריא</a>. מפה: Natural Earth (נחלת הכלל).<br>הציטוטים קוצרו ונבדקו מול המקורות מילה במילה: [...] מסמן דילוג, ותוספת בסוגריים מרובעים היא ביאור שלנו. ההסברים בניסוח שלנו. תאריכים רבים משוערים."}],"start":"rambam1"};
+const TYPES = {
+  source:{name:"רקע", c:"--t-source"}, question:{name:"שאלה", c:"--t-question"}, kushya:{name:"קושי", c:"--t-kushya"},
+  opinion:{name:"צעד", c:"--t-opinion"}, proof:{name:"ראיה", c:"--t-proof"}, answer:{name:"תשובה", c:"--t-answer"},
+  rejection:{name:"דחייה", c:"--t-rejection"}, conclusion:{name:"מסקנה", c:"--t-conclusion"},
+  verse:{name:"פסוק", c:"--t-verse"}, place:{name:"מקום", c:"--sch"}, drasha:{name:"דרשה", c:"--t-drasha"}, scene:{name:"סצנה", c:"--t-scene"}
+};
+let DATA, S, N, DI = 0;
+const store = {
+  get(k,d){try{const v=localStorage.getItem("ramb:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem("ramb:"+k,JSON.stringify(v))}catch(e){}}
+};
+const dk = (k, id=DATA.id) => id+":"+k;
+const st = { i:-1, mode: store.get("mode","study"), explain: store.get("explain",true), step:0, active:null, locked:false };
+function loadDaf(k){
+  DI = Math.max(0, Math.min(LIB.library.length-1, k)); DATA = LIB.library[DI]; S = DATA.slides; N = S.length;
+  st.i = -1; st.step = 0;
+  st.times = store.get(dk("times"), null); if(!st.times || st.times.length!==N+2) st.times = new Array(N+2).fill(0);
+  st.quiz = store.get(dk("quiz"), {}); st.pre = store.get(dk("pre"), {}); st.rev = store.get(dk("rev"), {});
+  st.revItems = buildReview();
+  store.set("daf", DATA.id);
+  $("#dafName").textContent = DATA.daf;
+  const sel = $("#dafSel"); if(sel) sel.value = String(DI);
+}
+// Spaced retrieval: questions from yesterday's daf and from a week ago. Questions missed before come first.
+function pickFrom(src, n){
+  const res = store.get(dk("quiz", src.id), {});
+  const order = src.quiz.map((q,k)=>k).sort((a,b)=>{ const p=v=>v==="no"?0:v==null?1:2; return p(res[a])-p(res[b]) || a-b; });
+  return order.slice(0,n).map(k=>({daf:src, k, q:src.quiz[k], last:res[k]}));
+}
+function buildReview(){
+  const items=[];
+  (DATA.reviewFrom||[]).forEach(r=>{ const src=LIB.library.find(d=>d.id===r.id); if(src) items.push(...pickFrom(src, r.n).map(x=>({...x, when:r.when}))); });
+  return items;
+}
+const PAUSE = {answer:"עצרו רגע: איך הייתם עונים?", rejection:"עצרו רגע: מה הבעיה בהצעה הזו?", conclusion:"עצרו רגע: מה המסקנה?", drasha:"עצרו רגע: מה אפשר לדרוש מכאן?"};
+function buildSeq(s){ const q=[]; s.nodes.forEach(n=>{ if(PAUSE[n.type] && n.to) q.push({pause:n.id, type:n.type}); q.push({node:n.id}); }); return q; }
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const bold = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+const fmt = sec => { sec=Math.round(sec); const m=Math.floor(sec/60), s=sec%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); };
+const sefaria = ref => { const [d,l]=ref.split(":"); return `https://www.sefaria.org/${DATA.book}.${d}.${l}?lang=he&with=Bartenura`; };
+const sefariaVerse = ref => `https://www.sefaria.org/${ref}?lang=he`;
+function gem(n){ const u=["","א","ב","ג","ד","ה","ו","ז","ח","ט"], te=["","י","כ","ל","מ","נ","ס","ע","פ","צ"];
+  let s = n===15?"טו":n===16?"טז":te[Math.floor(n/10)]+u[n%10];
+  return s.length>1 ? s.slice(0,-1)+"״"+s.slice(-1) : s+"׳"; }
+function refLabel(r){ const [d,l]=r.split(":"), amud=/a$/.test(d)?"ע״א":"ע״ב";
+  return (DATA.multi ? gem(parseInt(d))+" " : "")+amud+" "+l; }
+
+function depthMap(nodes){
+  const byId=Object.fromEntries(nodes.map(n=>[n.id,n])), d={};
+  const f=(n,g=0)=>{ if(d[n.id]!=null) return d[n.id]; if(!n.to||g>6) return d[n.id]=0; return d[n.id]=Math.min(3,f(byId[n.to],g+1)+1); };
+  nodes.forEach(n=>f(n)); return d;
+}
+const CITE_RE = /\((בראשית|שמות|ויקרא|במדבר|דברים|יהושע|שופטים|ישעיהו|ישעיה|ירמיהו|ירמיה|יחזקאל|הושע|יואל|עמוס|עובדיה|יונה|מיכה|נחום|חבקוק|צפניה|חגי|זכריה|מלאכי|תהלים|תהילים|משלי|איוב|רות|איכה|קהלת|אסתר|דניאל|עזרא|נחמיה)\s[^()]{1,14}\)/g;
+function renderGemara(t, typeOf, revealed){
+  return esc(t).replace(CITE_RE, m=>`<span class="cite" title="הפסוק המלא מופיע מתחת לטקסט">${m}</span>`).replace(/\{(\w+)\|([^}]*)\}/g,(m,id,txt)=>{
+    const ty=typeOf[id]; const hid = revealed && !revealed.has(id) ? " hidden-step" : "";
+    return `<span data-n="${id}" class="${hid}" style="--c:var(${TYPES[ty].c})">${txt}</span>`;
+  });
+}
+
+
+// Schematic map of Eretz Israel. Coastline, lakes and the Jordan are hand-traced approximations (lat, lon); not to survey accuracy.
+const GEO_BASE = {
+  coast:[[30,32.5],[31.13,33.8],[31.31,34.23],[31.42,34.33],[31.52,34.43],[31.67,34.55],[31.8,34.63],[32.05,34.75],[32.17,34.8],[32.33,34.85],[32.45,34.87],[32.5,34.89],[32.61,34.91],[32.69,34.93],[32.79,34.95],[32.83,34.955],[32.81,35],[32.8,35.04],[32.86,35.08],[32.92,35.07],[33.01,35.09],[33.09,35.1],[33.27,35.19],[33.4,35.26],[33.56,35.37],[33.7,35.45],[33.9,35.47],[33.98,35.62],[34.12,35.64],[34.25,35.66],[34.33,35.73],[34.45,35.8],[34.5,35.9],[34.55,35.97],[34.63,36],[34.75,36.02],[35.3,35.9]],
+  lakes:[
+    [[33.11,35.6],[33.1,35.625],[33.07,35.63],[33.05,35.615],[33.06,35.59],[33.09,35.585]],
+    [[32.885,35.6],[32.87,35.64],[32.82,35.65],[32.76,35.645],[32.71,35.62],[32.71,35.575],[32.76,35.535],[32.8,35.525],[32.85,35.54],[32.875,35.57]],
+    [[31.77,35.51],[31.76,35.56],[31.62,35.58],[31.45,35.58],[31.3,35.54],[31.15,35.5],[31.05,35.45],[31.06,35.39],[31.25,35.39],[31.46,35.39],[31.62,35.45],[31.72,35.47]]],
+  jordan:[[33.248,35.694],[33.2,35.65],[33.15,35.62],[33.11,35.61],[33.05,35.615],[32.97,35.625],[32.885,35.62],[32.8,35.59],[32.71,35.57],[32.62,35.57],[32.45,35.56],[32.25,35.55],[32.05,35.53],[31.87,35.545],[31.77,35.535]]
+};
+function renderGeo(g){
+  const [s,n,w,e]=g.bbox, c=Math.cos((s+n)/2*Math.PI/180), MW=g.mapW||270, k=MW/((e-w)*c), MH=(n-s)*k;
+  const L=g.padX||95, T=8, VW=MW+2*L, VH=MH+T+8, cid="gc"+Math.random().toString(36).slice(2,7);
+  const P=([la,lo])=>[L+(lo-w)*c*k, T+(n-la)*k], f=v=>v.toFixed(1);
+  const pts=a=>a.map(p=>P(p).map(f).join(",")).join(" ");
+  const halo='paint-order="stroke" stroke="var(--surface)" stroke-width="3.5" stroke-linejoin="round"';
+  const txt=(x,y,t,o={})=>`<text x="${f(x)}" y="${f(y)}" font-size="${o.size||12}" font-weight="${o.wt||400}" fill="${o.fill||"var(--ink)"}" text-anchor="${o.anchor||"middle"}" direction="rtl" ${o.halo===false?"":halo}${o.it?' font-style="italic"':""}>${esc(t)}</text>`;
+  const land=[...GEO_BASE.coast,[35.3,40],[30,40]];
+  let o=`<svg viewBox="0 0 ${f(VW)} ${f(VH)}" role="img" aria-label="${esc(g.title||"מפה סכמטית")}"><defs><clipPath id="${cid}"><rect x="${L}" y="${T}" width="${f(MW)}" height="${f(MH)}" rx="6"/></clipPath></defs>`;
+  o+=`<g clip-path="url(#${cid})"><rect x="${L}" y="${T}" width="${f(MW)}" height="${f(MH)}" fill="color-mix(in srgb,var(--t-proof) 13%,var(--surface))"/>`;
+  o+=`<polygon points="${pts(land)}" fill="var(--surface)" stroke="var(--muted)" stroke-width="0.9" stroke-linejoin="round"/>`;
+  o+=`<polyline points="${pts(GEO_BASE.jordan)}" fill="none" stroke="var(--t-proof)" stroke-width="1.8" stroke-linejoin="round"/>`;
+  if(g.jordanHL){ const seg=GEO_BASE.jordan.filter(p=>p[0]<=g.jordanHL.lat); seg.unshift([g.jordanHL.lat, 35.545]);
+    o+=`<polyline points="${pts(seg)}" fill="none" stroke="var(--t-conclusion)" stroke-width="5" stroke-linecap="round" opacity=".85"/>`; }
+  GEO_BASE.lakes.forEach(l=>{ o+=`<polygon points="${pts(l)}" fill="color-mix(in srgb,var(--t-proof) 13%,var(--surface))" stroke="var(--t-proof)" stroke-width="1.2"/>`; });
+  (g.areas||[]).forEach(a=>{ const [x,y]=P([a.lat,a.lon]); o+=txt(x,y,a.t,{size:11,fill:"var(--muted)",it:true,halo:false}); });
+  o+=`</g><rect x="${L}" y="${T}" width="${f(MW)}" height="${f(MH)}" rx="6" fill="none" stroke="var(--line)"/>`;
+  if(g.jordanHL){ const [x,y]=P([g.jordanHL.lat-0.05,35.56]); o+=`<line x1="${f(x+4)}" y1="${f(y)}" x2="${f(L+MW+6)}" y2="${f(y)}" stroke="var(--muted)" stroke-width=".7"/>`+txt(L+MW+8,y,g.jordanHL.label,{size:12,wt:700,fill:"var(--t-conclusion)",anchor:"end"})+(g.jordanHL.sub?txt(L+MW+8,y+13,g.jordanHL.sub,{size:10,fill:"var(--t-conclusion)",anchor:"end"}):""); }
+  (g.refs||[]).forEach(r=>{ const [x,y]=P([r.lat,r.lon]); o+=`<rect x="${f(x-2.5)}" y="${f(y-2.5)}" width="5" height="5" fill="none" stroke="var(--muted)" stroke-width="1.2"/>`+txt(r.side==="r"?x+7:x-7,y+4,r.t,{size:10.5,fill:"var(--muted)",anchor:r.side==="r"?"end":"start"}); });
+  (g.places||[]).forEach(p=>{ const [x,y]=P([p.lat,p.lon]), r=p.side==="r", dx=p.dx||0, dy=p.dy||0;
+    const lx = r ? Math.max(x+10, L+MW+6)+dx : Math.min(x-10, L-6)+dx, ly=y+dy;
+    let mk = `<circle class="hl" cx="${f(x)}" cy="${f(y)}" r="13" fill="var(--sch)"/>`;
+    if(p.sure==="approx") mk+=`<circle cx="${f(x)}" cy="${f(y)}" r="8" fill="none" stroke="var(--sch)" stroke-width="1.6" stroke-dasharray="2.5 2"/><circle cx="${f(x)}" cy="${f(y)}" r="2" fill="var(--sch)"/>`;
+    else if(p.sure==="res") mk+=`<circle cx="${f(x)}" cy="${f(y)}" r="7" fill="none" stroke="var(--sch)" stroke-width="1.5"/><circle cx="${f(x)}" cy="${f(y)}" r="3.6" fill="var(--sch)"/>`;
+    else mk+=`<circle cx="${f(x)}" cy="${f(y)}" r="4.6" fill="var(--sch)" stroke="var(--surface)" stroke-width="1.2"/>`;
+    o+=`<g class="gp" data-n="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}">${mk}<line x1="${f(r?x+7:x-7)}" y1="${f(y)}" x2="${f(r?lx-2:lx+2)}" y2="${f(ly)}" stroke="var(--muted)" stroke-width=".7"/>`
+      + txt(lx, ly+(p.sub?0:4), p.name, {size:12.5, wt:700, anchor:r?"end":"start"})
+      + (p.sub? txt(lx, ly+13, p.sub, {size:10, fill:"var(--muted)", anchor:r?"end":"start"}) : "") + `</g>`; });
+  const km=g.scaleKm||20, sx=L+10, sy=T+MH-12, sl=km/111*k;
+  o+=`<line x1="${f(sx)}" y1="${f(sy)}" x2="${f(sx+sl)}" y2="${f(sy)}" stroke="var(--ink)" stroke-width="2"/>`+txt(sx+sl/2,sy-5,`${km} ק״מ`,{size:10});
+  o+=txt(L+20,T+16,"צפון ↑",{size:10,fill:"var(--muted)"});
+  o+=`</svg>`;
+  const leg=[["sure",'<circle cx="8" cy="8" r="4.6" fill="var(--sch)"/>',"זיהוי ודאי או לפי שטיינזלץ"],["res",'<circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--sch)" stroke-width="1.5"/><circle cx="8" cy="8" r="3.4" fill="var(--sch)"/>',"זיהוי לפי המחקר"],["approx",'<circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--sch)" stroke-width="1.5" stroke-dasharray="2.5 2"/>',"מיקום משוער"]]
+    .filter(([t])=>(g.places||[]).some(p=>(p.sure||"sure")===t));
+  if(g.refs&&g.refs.length) leg.push(["ref",'<rect x="5" y="5" width="6" height="6" fill="none" stroke="var(--muted)" stroke-width="1.2"/>',"להתמצאות (לא בדף)"]);
+  return `<div class="geo">${o}<div class="geo-leg">${leg.map(([,i,t])=>`<span><svg viewBox="0 0 16 16">${i}</svg>${esc(t)}</span>`).join("")}</div>`
+    + (g.unplaced&&g.unplaced.length?`<div class="geo-un">לא מסומנים במפה: ${g.unplaced.map(u=>`<b>${esc(u.name)}</b> <span>(${esc(u.note)})</span>`).join(" · ")}</div>`:"")
+    + (g.note?`<div class="wnote">${esc(g.note)}</div>`:"") + `</div>`;
+}
+
+function renderSlide(){
+  const s=S[st.i], typeOf=Object.fromEntries(s.nodes.map(n=>[n.id,n.type]));
+  if(s.wide) return renderWide(s);
+  const lesson = st.mode==="lesson";
+  const order = s.nodes.map(n=>n.id);
+  const seq = buildSeq(s), done = seq.slice(0,st.step);
+  const revealed = lesson ? new Set(done.filter(x=>x.node).map(x=>x.node)) : null;
+  const pauseOn = lesson && done.length && done[done.length-1].pause ? done[done.length-1] : null;
+  const d=depthMap(s.nodes), byId=Object.fromEntries(s.nodes.map(n=>[n.id,n]));
+  const usedTypes=[...new Set(s.nodes.map(n=>n.type))];
+  const refs=s.refs;
+  $("#stage").innerHTML = `
+    <div class="head">
+      <div>
+        <div class="eyebrow">${esc(DATA.daf)}${s.amud?" "+esc(s.amud):""} · ${esc(s.kind)} · שקף ${st.i+1} מתוך ${N}</div>
+        <h1>${esc(s.title)}</h1>
+        <div class="speakers">${s.speakers.map(([n,e])=>`<span class="spk">${esc(n)}<small>${esc(e)}</small></span>`).join("")}</div>
+      </div>
+      <div class="head-actions">
+        ${refs.length?`<a href="${sefaria(refs[0])}" target="_blank" rel="noopener">בספריא עם ברטנורא ↗</a>`:""}
+        ${DATA.deepen?`<a href="${DATA.deepen}" target="_blank" rel="noopener">להעמיק ↗</a>`:""}
+        
+      </div>
+    </div>
+    ${s.check?`<div class="check"><b>הערה:</b><span>${esc(s.check)}</span></div>`:""}
+    ${DATA.tree?renderTree(st.i,true):""}
+    <div class="cols" id="cols">
+      <section class="panel">
+        <h2 class="panel-title">${esc(s.pt||"המקור")}</h2>
+        ${s.geo?renderGeo(s.geo):""}
+        ${s.ml?renderLines(s.ml,typeOf,revealed):""}
+        ${s.intro?`<div class="paras">${s.paras.map(p=>`<p>${bold(p)}</p>`).join("")}</div>`:""}
+        <div class="gemara">${s.text.map(([r,t])=>`<div class="seg-row"><span class="ref">${esc(refLabel(r))}</span><p class="gtext">${renderGemara(t,typeOf,revealed)}</p></div>`).join("")}</div>
+        ${s.verses&&s.verses.length?`<div class="verses"><h2 class="panel-title">${s.verses.length>1?"הפסוקים במלואם":"הפסוק במלואו"}</h2>${s.verses.map(v=>renderVerse(v,typeOf,s.numbered,revealed)).join("")}</div>`:""}
+        <div class="explain" ${st.explain&&s.explain.length?"":"hidden"}>
+          <h2 class="panel-title">ביאור</h2>
+          ${s.explain.map(([n,t])=>`<p data-n="${n}" style="--c:var(${TYPES[typeOf[n]].c})" ${revealed&&!revealed.has(n)?"hidden":""}>${bold(t)}</p>`).join("")}
+        </div>
+      </section>
+      <section class="panel">
+        ${DATA.timeline && DATA.timeline.show.includes(st.i) ? renderUnitTimeline(st.i) : ""}
+        <h2 class="panel-title">${esc(s.nt||"הטיעון")}</h2>
+        <div class="legend">${usedTypes.map(t=>`<span style="--c:var(${TYPES[t].c})"><i></i>${TYPES[t].name}</span>`).join("")}</div>
+        <div class="flow">${s.nodes.map(n=>{
+          if(pauseOn && pauseOn.pause===n.id) return `<div class="node pause" style="--d:${d[n.id]};--c:var(${TYPES[n.type].c})" data-d="${d[n.id]}"><div class="top"><span class="pill">רגע לחשוב</span></div><div class="txt">${PAUSE[n.type]}</div></div>`;
+          const pend = revealed && !revealed.has(n.id);
+          const onto = n.to && byId[n.to] && n.to!==order[order.indexOf(n.id)-1] ? `<span class="onto">← על: ${esc(byId[n.to].label)}</span>` : "";
+          return `<div class="node${pend?" pending":""}" data-n="${n.id}" data-d="${d[n.id]}" style="--d:${d[n.id]};--c:var(${TYPES[n.type].c})" tabindex="${pend?-1:0}" role="button" aria-label="${esc(n.label)}">
+            <div class="top"><span class="pill">${esc(n.label)}</span>${n.who?`<span class="who">${esc(n.who)}</span>`:""}${onto}</div>
+            <div class="txt">${esc(n.text)}</div></div>`;}).join("")}</div>
+        ${(s.widgets||[]).map(renderWidget).join("")}
+      </section>
+    </div>
+    <div class="bottomline" ${lesson&&st.step<seq.length?"hidden":""}><span class="lbl">בשורה התחתונה</span><p>${esc(s.bottom)}</p></div>
+    ${s.discuss?`<div class="discuss" ${lesson&&st.step<seq.length?"hidden":""}><span class="lbl">שאלה לחברותא</span><p>${esc(s.discuss)}</p></div>`:""}${renderSelfQ(s.selfq, lesson&&st.step<seq.length)}`;
+  wireWidgets(); wireSelfQ();
+  wireSlide(s);
+  document.querySelectorAll(".ml-tg").forEach(b=>b.onclick=()=>{ const m=b.closest(".mlines"), on=!m.classList.contains("only"); m.classList.toggle("only",on); b.setAttribute("aria-pressed",on); });
+  const lastNode = lesson ? [...done].reverse().find(x=>x.node) : null;
+  if(lastNode && !pauseOn) setActive(lastNode.node, false);
+}
+
+function renderVerse(v, typeOf, numbered, revealed){
+  const c = TYPES[typeOf[v.node]||"verse"].c, hide = revealed && v.node && !revealed.has(v.node);
+  let html="", cur=0, k=0;
+  const spots=[]; v.keys.forEach((key,i)=>{ let p=v.text.indexOf(key,cur); if(p<0) p=v.text.indexOf(key); if(p>=0){ spots.push([p,p+key.length,i]); cur=p+key.length; } });
+  spots.sort((a,b)=>a[0]-b[0]); cur=0;
+  spots.forEach(([a,b,i])=>{ if(a<cur) return; html+=esc(v.text.slice(cur,a))+`<mark class="vk">${numbered?`<sup>${i+1}</sup>`:""}${esc(v.text.slice(a,b))}</mark>`; cur=b; });
+  html+=esc(v.text.slice(cur));
+  return `<div class="verse${hide?" vhide":""}" ${v.node?`data-n="${v.node}"`:""} style="--c:var(${c})">
+    <div class="vhead"><span>${esc(v.he)}</span><a href="${sefariaVerse(v.ref)}" target="_blank" rel="noopener">בספריא ↗</a></div>
+    <p class="vtext">${html}</p></div>`;
+}
+
+function renderTree(cur, compact){
+  const items = DATA.tree.map((t,k)=>`<li class="tr${t.side?" side":""}${t.slide===cur?" cur":""}${cur!=null&&t.slide<cur?" past":""}" style="--d:${t.d}"><button data-s="${t.slide}">${t.side?`<span class="tag">צד</span>`:""}${esc(t.label)}</button></li>`).join("");
+  return compact ? `<details class="where"><summary>איפה אנחנו בסוגיה</summary><ol class="tree">${items}</ol></details>`
+                 : `<ol class="tree">${items}</ol>`;
+}
+
+const WIDGET_INIT = [];
+function wireWidgets(){ while(WIDGET_INIT.length) WIDGET_INIT.shift()(); document.querySelectorAll(".tree button").forEach(b=>b.onclick=()=>go(+b.dataset.s)); }
+
+function renderTimeline(w, id){
+  const all = w.views.flatMap(v=>v.points.map(p=>p.at));
+  const lo = Math.min(0, ...all), hi = Math.max(w.axis.length-1, ...all), pct = x => 14 + (x-lo)/(hi-lo||1)*72;
+  const view = v => {
+    const pts = [...v.points].sort((a,b)=>a.at-b.at), rows=[];
+    pts.forEach(p=>{ const x=pct(p.at); let r=0; while(rows[r]!=null && Math.abs(rows[r]-x)<22) r++; rows[r]=x; p._r=r; p._x=x; });
+    const nr = Math.max(1, rows.length);
+    return `<div class="tl" style="--rows:${nr}">
+      <div class="tl-pts">${pts.map(p=>`<div class="tl-pt ${p.kind||""}${p.clash?" clash":""}" style="inset-inline-start:${p._x}%;--r:${p._r}"><b>${esc(p.who)}</b><span>${esc(p.label||"")}${p.clash?" · מתנגש!":""}</span></div>`).join("")}</div>
+      <div class="tl-axis">${w.axis.map((a,k)=>`<span class="tl-tick" style="inset-inline-start:${pct(k)}%"><i></i>${esc(a)}</span>`).join("")}</div>
+    </div>`;
+  };
+  WIDGET_INIT.push(()=>{ const root=document.getElementById(id); if(!root) return;
+    root.querySelectorAll(".wtabs button").forEach((b,k)=>b.onclick=()=>{ root.querySelectorAll(".wtabs button").forEach(x=>x.setAttribute("aria-pressed",x===b)); root.querySelector(".tl-wrap").innerHTML=view(w.views[k]); }); });
+  return `<div class="widget" id="${id}"><h3>${esc(w.title)}</h3>
+    ${w.views.length>1?`<div class="wtabs">${w.views.map((v,k)=>`<button class="chip-btn" aria-pressed="${k===0}">${esc(v.name)}</button>`).join("")}</div>`:""}
+    <div class="tl-wrap">${view(w.views[0])}</div>
+    <div class="wnote">המוקדם בימין, המאוחר בשמאל. ${esc(w.note||"")}</div></div>`;
+}
+
+// Real Romm Vilna scans (800px wide). Rects and crops are in page pixels; everything is drawn in percentages.
+const pc=(a,b)=>(100*a/b).toFixed(3)+"%";
+function amudName(a){ return gem(parseInt(a))+" "+(/a$/.test(a)?"ע״א":"ע״ב"); }
+function hlBoxes(rects, ox, oy, w, h){ return rects.map(r=>`<div class="vhl" style="right:auto;left:${pc(r[0]-ox,w)};top:${pc(r[1]-oy,h)};width:${pc(r[2],w)};height:${pc(r[3],h)}"></div>`).join(""); }
+function bandShade(rects, oy, h){
+  const y0 = Math.min(...rects.map(r=>r[1])) - oy, y1 = Math.max(...rects.map(r=>r[1]+r[3])) - oy;
+  return `<div class="vdim" style="top:0;height:${pc(Math.max(0,y0),h)}"></div><div class="vdim" style="top:${pc(y1,h)};bottom:0"></div><div class="vbar" style="top:${pc(y0,h)};height:${pc(y1-y0,h)}"></div>`;
+}
+function vImg(p, ox, oy, w, h){ return `<img src="${p.img}" alt="" loading="lazy" style="left:${pc(-ox,w)};top:${pc(-oy,h)};width:${pc(p.w,w)}">`; }
+function vThumb(p, rects){ return `<div class="vthumb" data-vfull="${p.img}" data-h="${p.h}" data-r='${JSON.stringify(rects)}' style="aspect-ratio:${p.w}/${p.h}" title="הדף המלא">${vImg(p,0,0,p.w,p.h)}${hlBoxes(rects,0,0,p.w,p.h)}</div>`; }
+function renderVilna(v){
+  const book = DATA.daf.split(" ")[0];
+  const rows = v.pages.map(p=>{ const [cx,cy,cw,ch]=p.crop;
+    return `<div class="vrow"><div class="vcrop" data-vfull="${p.img}" data-h="${p.h}" data-r='${JSON.stringify(p.rects)}' style="aspect-ratio:${cw}/${ch};max-width:${Math.round(cw*2)}px">${vImg(p,cx,cy,cw,ch)}${bandShade(p.rects,cy,ch)}</div>
+      <div>${vThumb(p,p.rects)}<div class="vcap">${esc(book)} ${esc(amudName(p.amud))}</div></div></div>${p.more?`<div class="vmore">הקטע ממשיך למטה. לחצו על הדף לראות את כולו.</div>`:""}`; }).join("");
+  return `<div class="vilna"><div class="vhead"><b>בגמרא שלכם · ${esc(book)} ${v.pages.map(p=>esc(amudName(p.amud))).join(" ← ")}</b><span>מתחיל: <q>${esc(v.open)}</q></span></div>${rows}</div>`;
+}
+function renderCoverage(){
+  const by = {}, order = [];
+  S.forEach(s=>(s.vilna?s.vilna.pages:[]).forEach(p=>{ if(!by[p.img]){ by[p.img]={p, rects:[]}; order.push(p.img); } by[p.img].rects.push(...p.rects); }));
+  if(!order.length) return "";
+  const book = DATA.daf.split(" ")[0];
+  return `<h2 class="panel-title" style="margin-top:18px">על הדף המודפס</h2><div class="vilna"><div class="vcover">${order.map(k=>`<div>${vThumb(by[k].p, by[k].rects)}<div class="vcap">${esc(book)} ${esc(amudName(by[k].p.amud))}</div></div>`).join("")}</div>
+    <div class="vmore">המסומן הוא מה שנלמד היום. לחצו על עמוד לראות אותו בגודל מלא. דפוס ראם וילנא, המיקום מדויק לשורה או שתיים.</div></div>`;
+}
+document.addEventListener("click", e=>{
+  const el = e.target.closest("[data-vfull]"); if(!el) return;
+  const r = JSON.parse(el.dataset.r), h = +el.dataset.h, m = document.createElement("div");
+  m.className = "vmodal"; m.innerHTML = `<button class="vx" aria-label="סגירה">×</button><div class="vfull" style="aspect-ratio:800/${h}"><img src="${el.dataset.vfull}" alt="" style="left:0;top:0;width:100%">${hlBoxes(r,0,0,800,h)}</div>`;
+  m.addEventListener("click", ev=>{ if(ev.target===m || ev.target.classList.contains("vx")) m.remove(); });
+  document.body.appendChild(m);
+  const f = m.querySelector(".vfull"); requestAnimationFrame(()=>{ const y = r.length? r[0][1]/h*f.offsetHeight : 0; m.scrollTop = Math.max(0, y-120); });
+});
+document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ const m=document.querySelector(".vmodal"); if(m){ m.remove(); e.stopPropagation(); } } }, true);
+
+function renderUnitTimeline(i){
+  const T = DATA.timeline;
+  const pts = T.points.filter(p=>p.from<=i && i<=p.until).map(p=>({...p, kind:[p.kind||"", p.on.includes(i)?"hi":"lo", p.fuzzy?"fuzzy":""].join(" ")}));
+  const id="w"+Math.random().toString(36).slice(2,7);
+  const w = {title:T.title, axis:T.axis, views:[{name:"", points:pts}], note:T.note};
+  return renderTimeline(w, id).replace('class="widget"','class="widget unit-tl"');
+}
+
+function renderBands(w, id){
+  const P = x => (x/w.max*100);
+  return `<div class="widget" id="${id}"><h3>${esc(w.title)}</h3>
+    <div class="bands">${w.rows.map(r=>`<div class="brow"><span class="blab">${esc(r.label)}</span><div class="btrack">${r.segs.map(([a,b,l])=>`<span class="bseg${l==="—"?" none":""}" style="inset-inline-start:${P(a)}%;width:${P(b-a)}%"><b>${esc(l)}</b></span>`).join("")}</div></div>`).join("")}
+      <div class="brow"><span class="blab"></span><div class="baxis">${w.ticks.map(([a,l])=>l?`<span style="inset-inline-start:${P(a)}%">${esc(l)}</span>`:"").join("")}</div></div>
+    </div><div class="wnote">${esc(w.note||"")}</div></div>`;
+}
+
+function renderSum(w, id){
+  return `<div class="widget" id="${id}"><h3>${esc(w.title)}</h3>
+    <div class="sum">${w.items.map(([l,v],k)=>`${k?`<span class="op">+</span>`:""}<span class="tile"><b>${esc(l)}</b><small>${v}</small></span>`).join("")}<span class="op">=</span><span class="tile total"><b>${w.total}</b><small>מצוות</small></span></div></div>`;
+}
+
+function renderLadder(w, id){
+  const L = DATA.ladder, at = new Set(w.at), first = Math.min(...w.at);
+  return `<div class="widget" id="${id}"><h3>הסולם של ר׳ שמלאי</h3>
+    <ol class="ladder">${L.map((s,k)=>`<li class="${at.has(k)?"cur":k<first?"past":"next"}${s.rejected?" rej":""}" style="--k:${k}">
+      <span class="ln">${s.n}</span><span class="lw">${esc(s.who)}<small>${esc(s.src)}</small></span>${s.rejected?`<span class="lr">נדחה</span>`:""}</li>`).join("")}</ol></div>`;
+}
+
+function renderSukkah(w, id){
+  const S0 = {...w.init}, C = new Set(w.controls);
+  const ctl = [
+    C.has("height") ? `<label class="sk-row"><span>גובה הסכך</span><input type="range" id="${id}_h" min="5" max="45" step="1" value="${S0.h}"><output id="${id}_ho"></output></label>` : "",
+    C.has("width") ? `<label class="sk-row"><span>רוחב (אמות)</span><input type="range" id="${id}_w" min="4" max="10" step="1" value="${S0.width}"><output id="${id}_wo"></output></label>` : "",
+    C.has("walls") ? `<label class="sk-chk"><input type="checkbox" id="${id}_walls" ${S0.walls?"checked":""}> הדפנות מגיעות עד הסכך</label>` : "",
+    C.has("mountains") ? `<label class="sk-chk"><input type="checkbox" id="${id}_m" ${S0.mountains?"checked":""}> הרים מסביב (עשתרות קרנים)</label>` : "",
+    C.has("iron") ? `<label class="sk-chk"><input type="checkbox" id="${id}_iron" ${S0.iron?"checked":""}> מחיצות של ברזל</label>` : "",
+  ].join("");
+  WIDGET_INIT.push(()=>{
+    const root=document.getElementById(id); if(!root) return;
+    const $$ = s => root.querySelector(s);
+    const read = () => { const g=(k,d)=>{const el=document.getElementById(id+"_"+k); return el?(el.type==="checkbox"?el.checked:+el.value):d;};
+      return {h:g("h",S0.h), width:g("w",S0.width), walls:g("walls",S0.walls), mountains:g("m",S0.mountains), iron:g("iron",S0.iron)}; };
+    const draw = () => {
+      const s = read(), k=5.4, G=282, Y=a=>G-a*k, cx=175, half=s.width*k/2, x0=cx-half, x1=cx+half;
+      const over = s.h>20;
+      const rab = !over ? [1,"עד 20 אמה העין רואה את הסכך"] : s.walls ? [1,"הדפנות מגיעות לסכך, והעין עולה איתן"] : [0,"״לא שלטא בה עינא״: העין לא מגיעה לסכך"];
+      const zei = !over ? [1, s.mountains?"״דל עשתרות קרנים״: בלי ההרים יש צל סכך":"יושבים בצל הסכך"] : s.width>4 ? [1,"סוכה רחבה: יש מקום בצל הסכך"] : [0,"יושבים בצל הדפנות, לא בצל הסכך"];
+      const rav = !over ? [1, s.iron?"גם בברזל: עד 20 אמה זה מבנה של עראי":"דירת עראי"] : [0,"מעל 20 אמה זו דירת קבע"];
+      const wallH = s.walls ? s.h : Math.min(s.h*0.55, 12);
+      const shadeOK = !over || s.width>4;
+      const eyeY = Y(2.6);
+      let svg = `<rect x="0" y="0" width="320" height="${G}" fill="var(--sky)"/>`;
+      if(s.mountains) svg += `<path d="M-10 ${G} L60 ${Y(38)} L130 ${G} Z M190 ${G} L270 ${Y(40)} L340 ${G} Z" fill="var(--line)" opacity=".9"/>`;
+      [10,20,30,40].forEach(a=>{ svg += `<line x1="30" x2="36" y1="${Y(a)}" y2="${Y(a)}" stroke="var(--muted)"/><text x="26" y="${Y(a)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${a}</text>`; });
+      svg += `<line x1="33" x2="33" y1="${Y(45)}" y2="${G}" stroke="var(--muted)" stroke-width=".8"/>`;
+      svg += `<line x1="36" x2="316" y1="${Y(20)}" y2="${Y(20)}" stroke="var(--t-kushya)" stroke-dasharray="5 4" stroke-width="1.2"/><text x="314" y="${Y(20)-5}" text-anchor="end" font-size="11" fill="var(--t-kushya)">20 אמה</text>`;
+      const wallFill = s.iron ? "var(--ink)" : "var(--t-verse)";
+      svg += `<rect x="${x0-3}" y="${Y(wallH)}" width="3" height="${wallH*k}" fill="${wallFill}"/><rect x="${x1}" y="${Y(wallH)}" width="3" height="${wallH*k}" fill="${wallFill}"/>`;
+      if(!s.walls && wallH < s.h) svg += `<line x1="${x0-1.5}" x2="${x0-1.5}" y1="${Y(s.h)}" y2="${Y(wallH)}" stroke="var(--muted)" stroke-width=".8" stroke-dasharray="2 2"/><line x1="${x1+1.5}" x2="${x1+1.5}" y1="${Y(s.h)}" y2="${Y(wallH)}" stroke="var(--muted)" stroke-width=".8" stroke-dasharray="2 2"/>`;
+      svg += `<rect x="${x0-7}" y="${Y(s.h)-5}" width="${x1-x0+14}" height="5" rx="1.5" fill="var(--sch)"/>`;
+      // floor shade (principle only)
+      if(shadeOK){ svg += `<rect x="${x0}" y="${G-4}" width="${x1-x0}" height="4" fill="var(--sch)" opacity=".55"/>`; if(over) svg += `<rect x="${x0}" y="${G-4}" width="${k*1.2}" height="4" fill="var(--muted)"/><rect x="${x1-k*1.2}" y="${G-4}" width="${k*1.2}" height="4" fill="var(--muted)"/>`; }
+      else svg += `<rect x="${x0}" y="${G-4}" width="${x1-x0}" height="4" fill="var(--muted)" opacity=".8"/>`;
+      // person
+      svg += `<circle cx="${cx}" cy="${Y(3.1)}" r="2.6" fill="var(--ink)"/><line x1="${cx}" x2="${cx}" y1="${Y(2.7)}" y2="${Y(1.2)}" stroke="var(--ink)" stroke-width="2"/><line x1="${cx}" x2="${cx-3}" y1="${Y(1.2)}" y2="${G}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${cx}" x2="${cx+3}" y1="${Y(1.2)}" y2="${G}" stroke="var(--ink)" stroke-width="1.6"/>`;
+      // eye line (Rabbah)
+      if(w.focus==="rabbah"||w.focus==="all"){ const ok=rab[0]; const ty = ok? Y(s.h) : Math.max(Y(s.h), Y(20));
+        svg += `<line x1="${cx}" y1="${Y(3.1)}" x2="${cx+ (ok?0:0)}" y2="${ty}" stroke="${ok?"var(--t-answer)":"var(--muted)"}" stroke-width="1.3" stroke-dasharray="${ok?"":"3 3"}"/>`; }
+      svg += `<line x1="0" x2="320" y1="${G}" y2="${G}" stroke="var(--ink)" stroke-width="1.2"/>`;
+      svg += `<text x="${x1+8}" y="${Y(s.h)+4}" font-size="11" fill="var(--sch)">סכך</text>`;
+      svg += `<text x="${cx}" y="${G+14}" text-anchor="middle" font-size="11" fill="${shadeOK?"var(--sch)":"var(--muted)"}">${shadeOK?"צל סכך":"צל דפנות"}</text>`;
+      $$("svg").innerHTML = svg;
+      const ho = document.getElementById(id+"_ho"); if(ho) ho.textContent = `${s.h} אמה, בערך ${(s.h*.48).toFixed(1)} עד ${(s.h*.58).toFixed(1)} מטר`;
+      const wo = document.getElementById(id+"_wo"); if(wo) wo.textContent = s.width===4 ? "4×4 בדיוק" : `${s.width}×${s.width}`;
+      const row = (who, r, f) => `<div class="sk-st${w.focus!=="all"&&w.focus!==f?" dim":""}"><span class="chip ${r[0]?"ok":"bad"}">${r[0]?"כשרה":"פסולה"}</span><b>${who}</b><span>${esc(r[1])}</span></div>`;
+      $$(".sk-status").innerHTML = row("רבה",rab,"rabbah")+row("ר׳ זירא",zei,"zeira")+row("רבא",rav,"rava")+`<div class="sk-st dim"><span class="chip ok">כשרה</span><b>ר׳ יהודה</b><span>מכשיר בכל מקרה</span></div>`;
+    };
+    root.querySelectorAll("input").forEach(i=>i.addEventListener("input",draw)); draw();
+  });
+  return `<div class="widget sk" id="${id}"><h3>סוכה בחתך: שחקו עם הגובה</h3>
+    <div class="sk-grid"><svg viewBox="0 0 320 300" style="direction:ltr" role="img" aria-label="תרשים סוכה בחתך"></svg>
+    <div class="sk-side">${ctl}<div class="sk-status"></div></div></div>
+    <div class="wnote">בקנה מידה: אדם לעומת 20 אמה. אמה = 48–58 ס״מ לפי השיעורים המקובלים. הצל מוצג באופן עקרוני, לפי הגמרא.</div></div>`;
+}
+
+
+// ---------- משנה בריצה ----------
+function mLabel(r){ const [c,m]=r.split(":"); return `${DATA.masechet} ${gem(+c)}, ${gem(+m)}`; }
+// The mishnah in lines: one sentence per line, each speaker in its own colour; lines outside this slide are dimmed.
+function renderLines(blocks, typeOf, revealed){
+  return blocks.map(b=>{ let prev=null; const some=b.rows.some(r=>!r[2]);
+    return `<div class="mlines"><div class="mlhead"><b>${esc(b.label)}</b>${b.url?`<a href="${esc(b.url)}" target="_blank" rel="noopener">למקור ↗</a>`:""}${some?`<button class="chip-btn ml-tg" aria-pressed="false">רק השורות של השקף</button>`:""}</div>
+      ${b.sub?`<p class="mlsub">${esc(b.sub)}</p>`:""}<ol class="mllist">${b.rows.map(([sp,t,on,note])=>{ const S0=DATA.spk[sp], first=sp!==prev; prev=sp;
+        return `<li class="ml ${on?"on":"off"}${first?" first":""}" style="--sc:var(${S0.c})"><span class="mls">${first?esc(S0.name):""}</span><div><p class="gtext">${renderGemara(t,typeOf,on?revealed:null)}</p>${note?`<p class="lnote">${bold(note)}</p>`:""}</div></li>`; }).join("")}</ol>${b.grc?`<details class="grc"><summary>המקור ביוונית</summary><p lang="grc">${esc(b.grc)}</p></details>`:""}</div>`; }).join("");
+}
+function renderSelfQ(q, hide){ return q?`<div class="selfq" ${hide?"hidden":""}><div class="sqrow"><span class="lbl">בדקו את עצמכם</span><p class="sq">${esc(q.q)}</p><button type="button" class="chip-btn sqbtn" id="sqBtn" aria-expanded="false" aria-controls="sqA">הצג תשובה</button></div><p class="sa" id="sqA" hidden>${bold(q.a)}</p></div>`:""; }
+function wireSelfQ(){ const b=$("#sqBtn"); if(b) b.onclick=e=>{ e.stopPropagation(); const a=$("#sqA"), open=a.hidden; a.hidden=!open; b.setAttribute("aria-expanded",open); b.textContent=open?"הסתר תשובה":"הצג תשובה"; }; }
+function renderWide(s){
+  $("#stage").innerHTML = `
+    <div class="head"><div>
+      <div class="eyebrow">${esc(DATA.daf)}${s.amud?" "+esc(s.amud):""} · ${esc(s.kind)} · שקף ${st.i+1} מתוך ${N}</div>
+      <h1>${esc(s.title)}</h1>
+      <div class="speakers">${s.speakers.map(([n,e])=>`<span class="spk">${esc(n)}<small>${esc(e)}</small></span>`).join("")}</div></div>
+      </div>
+    ${s.check?`<div class="check"><b>הערה:</b><span>${esc(s.check)}</span></div>`:""}
+    <section class="panel wide" id="cols">
+      ${s.paras&&s.paras.length?`<div class="paras">${s.paras.map(p=>`<p>${bold(p)}</p>`).join("")}</div>`:""}
+      ${s.wf?s.widgets.map(renderWidget).join("")+`<div style="height:18px"></div>`:""}${s.ml?renderLines(s.ml,{},null):""}
+      ${s.wf?"":(s.widgets||[]).map(renderWidget).join("")}
+    </section>
+    ${s.bottom?`<div class="bottomline"><span class="lbl">בשורה התחתונה</span><p>${esc(s.bottom)}</p></div>`:""}
+    ${s.discuss?`<div class="discuss"><span class="lbl">שאלה לחברותא</span><p>${esc(s.discuss)}</p></div>`:""}${renderSelfQ(s.selfq,false)}`;
+  wireWidgets(); wireSelfQ();
+}
+function renderGlossary(w){
+  return `<div class="widget gl"><h3>${esc(w.title||"מילון המשנה")}</h3><dl class="gloss">${w.items.map(([t,d,src])=>`<div><dt>${esc(t)}</dt><dd>${bold(d)}${src?` <small>(${esc(src)})</small>`:""}</dd></div>`).join("")}</dl></div>`;
+}
+function renderHalacha(w){
+  return `<div class="hal"><h3>הלכה למעשה</h3><p>${bold(w.text)}</p><div class="wnote">מקור: ${esc(w.src)}${w.check?` · <b class="lbd">הערה:</b> ${esc(w.check)}`:""}</div></div>`;
+}
+function renderKehati(w, id){
+  const k = dk("kehati:"+w.key), v = store.get(k, "");
+  WIDGET_INIT.push(()=>{ const t=document.getElementById(id+"_t"); if(t) t.oninput=()=>store.set(k,t.value); });
+  return `<div class="keh"><h3>להשוואה לקהתי · ${esc(w.label||"")}</h3><p>${esc(w.note||"פירוש קהתי מוגן בזכויות יוצרים ואינו זמין כאן. כאן אפשר להוסיף מה קהתי מוסיף או מפרש אחרת.")}</p>
+    <textarea class="copybox" id="${id}_t" aria-label="הערה מתוך קהתי" placeholder="הערה שלי מתוך קהתי (נשמרת רק בדפדפן הזה)">${esc(v)}</textarea></div>`;
+}
+function renderComm(w){
+  return `<div class="widget cm"><h3>${esc(w.title)}</h3><div class="cmg">${w.sides.map(([who,t])=>`<div class="cmc"><b>${esc(who)}</b><p>${bold(t)}</p></div>`).join("")}</div>${w.note?`<div class="wnote">${esc(w.note)}</div>`:""}</div>`;
+}
+function renderStructure(w){
+  return `<div class="widget stc"><h3>${esc(w.title)}</h3><ol class="stl">${w.items.map(it=>`<li class="${it.cur?"cur":""}"><span class="stn">${esc(it.n)}</span><span><b>${esc(it.label)}</b><small>${esc(it.sub||"")}</small></span>${it.part?`<span class="stp">${esc(it.part)}</span>`:""}</li>`).join("")}</ol>${w.note?`<div class="wnote">${bold(w.note)}</div>`:""}</div>`;
+}
+function renderWhoSaid(w){
+  return `<div class="widget ws"><h3>${esc(w.title||"מי אמר מה")}</h3><div class="tbl-wrap"><table><thead><tr>${w.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${
+    w.rows.map(r=>`<tr>${r.cells.map((c,ci)=>ci===0?`<td style="--sc:var(${DATA.spk[r.spk]?DATA.spk[r.spk].c:"--muted"})"><span class="dot"></span>${esc(c)}</td>`:`<td>${bold(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${w.note?`<div class="wnote">${esc(w.note)}</div>`:""}</div>`;
+}
+// Memorisation: the mishnah word by word; hide words by a pattern, tap a word to hide or reveal it.
+function renderRecite(w, id){
+  const M = DATA.mishnayot;
+  const modes = [["none","הצג הכל"],["n3","כל מילה שלישית"],["n2","כל מילה שנייה"],["half","חצי שני של כל שורה"],["first","רק המילה הראשונה"],["all","הסתר הכל"]];
+  const body = w.refs.map(r=>`<div class="rc-m"><h4>${esc(mLabel(r))}</h4>${M[r].rows.map(([sp,t])=>`<div class="rc-l" style="--sc:var(${DATA.spk[sp].c})">${
+      t.split(" ").map(x=>{ const m=x.match(/^(.*?)([,.:;]*)$/); return m[1]?`<span class="rc-nw"><button class="rc-w" type="button">${esc(m[1])}</button>${esc(m[2])}</span>`:esc(x); }).join(" ")}</div>`).join("")}</div>`).join("");
+  const kc = dk("recite:"+w.refs.join("+"));
+  WIDGET_INIT.push(()=>{
+    const root=document.getElementById(id); if(!root) return; let mode="none", shift=0;
+    const apply=()=>{ root.querySelectorAll(".rc-l").forEach(l=>{ const ws=[...l.querySelectorAll(".rc-w")], n=ws.length;
+        ws.forEach((b,i)=>{ const h = mode==="n3" ? (i+shift)%3===2 : mode==="n2" ? (i+shift)%2===1 : mode==="half" ? i>=Math.ceil(n/2) : mode==="first" ? i>0 : mode==="all";
+          b.classList.toggle("h",h); b.classList.remove("peek"); if(h) b.setAttribute("aria-label","מילה מוסתרת: הקישו לחשיפה"); else b.removeAttribute("aria-label"); }); });
+      root.querySelectorAll(".rc-mode").forEach(b=>b.setAttribute("aria-pressed", b.dataset.m===mode)); };
+    root.querySelectorAll(".rc-mode").forEach(b=>b.onclick=()=>{ mode=b.dataset.m; apply(); });
+    root.querySelector(".rc-shift").onclick=()=>{ shift++; if(mode!=="n3"&&mode!=="n2") mode="n3"; apply(); };
+    root.querySelectorAll(".rc-w").forEach(b=>b.onclick=()=>{ if(b.classList.contains("h")){ b.classList.remove("h"); b.classList.add("peek"); b.removeAttribute("aria-label"); } else { b.classList.add("h"); b.classList.remove("peek"); b.setAttribute("aria-label","מילה מוסתרת: הקישו לחשיפה"); } });
+    const cnt=root.querySelector(".rc-cnt"), show=()=>{ const c=store.get(kc,0); cnt.textContent = c ? `אמרתם בעל פה ${c} ${c===1?"פעם":"פעמים"}` : "עוד לא סומן"; };
+    root.querySelector(".rc-ok").onclick=()=>{ store.set(kc, store.get(kc,0)+1); show(); };
+    show(); apply(); });
+  return `<div class="widget rc" id="${id}"><h3>${esc(w.title||"שינון: אמרו בעל פה")}</h3>
+    <div class="wnote" style="margin:0 0 6px">בחרו כמה להסתיר, אמרו את המשנה בקול, ואז הקישו על מילה מוסתרת כדי לבדוק. הקשה על מילה גלויה מסתירה אותה.</div>
+    <div class="rc-tools" role="group" aria-label="הסתרה">${modes.map(([m,l])=>`<button class="chip-btn rc-mode" type="button" data-m="${m}" aria-pressed="${m==="none"}">${l}</button>`).join("")}<button class="chip-btn rc-shift" type="button" title="מסתיר מילים אחרות באותו דפוס">הזז ↻</button></div>
+    ${body}
+    ${w.tip?`<div class="rc-tip">${w.tip.map(p=>`<p>${bold(p)}</p>`).join("")}${w.keys?`<div class="rc-keys">${w.keys.map(k=>`<span>${esc(k)}</span>`).join("")}</div>`:""}</div>`:""}
+    <div class="rc-done"><button class="chip-btn rc-ok" type="button">✓ אמרתי בעל פה</button><span class="rc-cnt"></span></div></div>`;
+}
+function renderSelfcheck(w, id){
+  WIDGET_INIT.push(()=>{ const root=document.getElementById(id); if(!root) return;
+    root.querySelectorAll(".qi").forEach(el=>{ const k=+el.dataset.k, sh=el.querySelector(".show"), set=v=>el.querySelectorAll(".yes,.no").forEach(b=>b.setAttribute("aria-pressed", b.classList.contains(v)));
+      sh.onclick=()=>{ el.querySelector(".ans").hidden=false; sh.hidden=true; el.querySelectorAll(".yes,.no").forEach(b=>b.hidden=false); };
+      el.querySelectorAll(".yes,.no").forEach(b=>b.onclick=()=>{ const v=b.classList.contains("yes")?"yes":"no"; st.quiz[k]=v; store.set(dk("quiz"),st.quiz); set(v); }); }); });
+  return `<div class="sc quiz" id="${id}">${DATA.quiz.map((q,k)=>`<div class="qi" data-k="${k}"><div class="q">${k+1}. ${esc(q.q)}</div><div class="ans" hidden>${bold(q.a)}</div>
+    <div class="row"><button class="show" type="button">הצג תשובה</button><button class="yes" type="button" aria-pressed="false" hidden>ידעתי</button><button class="no" type="button" aria-pressed="false" hidden>לא ידעתי</button></div></div>`).join("")}
+    <div class="open"><b>שאלה פתוחה, בלי תשובה אחת</b><p>${esc(w.open)}</p></div></div>`;
+}
+function renderWidget(w){
+  const id="w"+Math.random().toString(36).slice(2,7);
+  if(w.type==="selfcheck") return renderSelfcheck(w,id);
+  if(w.type==="glossary") return renderGlossary(w);
+  if(w.type==="halacha") return renderHalacha(w);
+  if(w.type==="kehati") return renderKehati(w,id);
+  if(w.type==="commentators") return renderComm(w);
+  if(w.type==="structure") return renderStructure(w);
+  if(w.type==="whosaid") return renderWhoSaid(w);
+  if(w.type==="recite") return renderRecite(w,id);
+  if(w.type==="timeline") return renderTimeline(w,id);
+  if(w.type==="sum") return renderSum(w,id);
+  if(w.type==="bands") return renderBands(w,id);
+  if(w.type==="ladder") return renderLadder(w,id);
+  if(w.type==="sukkah") return renderSukkah(w,id);
+  if(w.type==="photo") return `<figure class="widget photo"><img src="${esc(w.src)}" alt="${esc(w.caption)}" loading="lazy"><figcaption>${esc(w.caption)} <a href="${esc(w.page)}" target="_blank" rel="noopener">${esc(w.credit)}</a></figcaption></figure>`;
+  if(w.type==="links") return `<div class="widget links"><h3>${esc(w.title)}</h3><div class="lnks">${w.links.map(l=>`<a class="chip-btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>${w.note?`<div class="wnote">${esc(w.note)}</div>`:""}</div>`;
+  if(w.type==="figure") return `<div class="widget fig"><h3>${esc(w.title)}</h3><div class="figsvg">${w.svg}</div>${w.note?`<div class="wnote">${esc(w.note)}</div>`:""}</div>`;
+  if(w.type==="diff"){
+    WIDGET_INIT.push(()=>{ const root=document.getElementById(id); if(!root) return;
+      const calc=()=>{ const v=[...root.querySelectorAll("input")].map(i=>parseFloat(i.value)||0); root.querySelector(".dres b").textContent=(v[0]-v[1]).toLocaleString("he-IL")+" "+w.unit; };
+      root.querySelectorAll("input").forEach(i=>i.oninput=calc); calc(); });
+    return `<div class="widget" id="${id}"><h3>${esc(w.title)}</h3>
+      <div class="dfields">${w.fields.map(([l,v],k)=>`<label><span>${esc(l)}</span><input id="${id}_${k}" type="number" min="0" value="${v}" inputmode="decimal"> <small>${esc(w.unit)}</small></label>`).join("")}</div>
+      <div class="dres">${esc(w.result)}: <b></b></div>
+      <div class="wnote">${esc(w.note)}</div></div>`;
+  }
+  const base=w.views[0].rows;
+  const table = v => `<table><thead><tr>${w.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${
+    v.rows.map((r,ri)=>`<tr>${r.map((c,ci)=>ci===0?`<td class="rowh">${esc(c)}</td>`:`<td class="${c!==base[ri][ci]?"diff":""}${c==="✓"?" yes":c==="✗"?" no":""}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  WIDGET_INIT.push(()=>{
+    const root=document.getElementById(id); if(!root) return;
+    root.querySelectorAll(".wtabs button").forEach((b,k)=>b.onclick=()=>{
+      root.querySelectorAll(".wtabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+      root.querySelector(".tbl-wrap").innerHTML=table(w.views[k]);
+    });
+  });
+  return `<div class="widget" id="${id}"><h3>${esc(w.title)}</h3>
+    ${w.views.length>1?`<div class="wtabs">${w.views.map((v,k)=>`<button class="chip-btn" aria-pressed="${k===0}">${esc(v.name)}</button>`).join("")}</div>`:""}
+    <div class="tbl-wrap">${table(w.views[0])}</div>
+    ${w.views.length>1?`<div class="wnote">תא מודגש: מה שמשתנה לעומת ״${esc(w.views[0].name)}״</div>`:""}</div>`;
+}
+
+function setActive(id, lock){
+  st.active=id; if(lock!==undefined) st.locked=lock;
+  const cols=$("#cols"); if(!cols) return;
+  cols.classList.toggle("has-active",!!id);
+  cols.querySelectorAll("[data-n]").forEach(el=>el.classList.toggle("on",el.dataset.n===id));
+}
+function wireSlide(s){
+  const cols=$("#cols");
+  cols.querySelectorAll(".node, .gtext [data-n], .verse[data-n], .geo .gp[data-n]").forEach(el=>{
+    el.addEventListener("mouseenter",()=>{ if(!st.locked) setActive(el.dataset.n); });
+    el.addEventListener("mouseleave",()=>{ if(!st.locked) setActive(null); });
+    el.addEventListener("click",()=>{ if(el.classList.contains("hidden-step")) return;
+      if(st.locked && st.active===el.dataset.n) setActive(null,false); else setActive(el.dataset.n,true); });
+    el.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); el.click(); }});
+  });
+}
+
+function renderMap(){
+  const mins = S.reduce((a,s)=>a+s.min,0);
+  $("#stage").innerHTML=`
+    <div class="head"><div>
+      <div class="eyebrow">${esc(DATA.daf)} · ${esc(DATA.kind)} · לפני שמתחילים</div>
+      <h1>מפת היחידה</h1>
+      <div class="speakers"><span class="spk">${N} שקפים<small>כ-${Math.round(mins)} דקות</small></span></div>
+    </div>
+    ${DATA.deepen?`<div class="head-actions"><a href="${DATA.deepen}" target="_blank" rel="noopener">להעמקה ↗</a></div>`:""}</div>
+    <div class="cols">
+      <section class="panel">
+        <h2 class="panel-title">על מה היחידה</h2>
+        <p class="bridge">${bold(DATA.bridge)}</p>
+        ${DATA.perekMap?renderStructure(DATA.perekMap):""}
+        <h2 class="panel-title" style="margin-top:18px">המסלול</h2>
+        ${DATA.tree?`<p style="margin:0 0 8px;font-size:.9rem;color:var(--muted)">מבנה הסוגיה: הקו הראשי וההסתעפויות.</p>${renderTree(null,false)}`:`<ol class="map">${S.map((s,k)=>`<li><button class="maprow" data-k="${k}"><span class="mk">${k+1}</span><span class="mt">${esc(s.title)}</span><span class="ma">${esc(s.amud)}</span><span class="mm">${s.min} ד׳</span></button></li>`).join("")}</ol>`}
+      </section>
+      <div style="display:grid;gap:20px;min-width:0">
+      ${st.revItems.length?`<section class="panel review">
+        <h2 class="panel-title">חזרה מרווחת · לפני היחידה החדשה</h2>
+        <p style="margin:0 0 12px;font-size:.92rem;color:var(--muted)">שאלות מיחידות קודמות. שאלה שלא ידעתם תחזור שוב בפעם הבאה.</p>
+        <div class="quiz">${st.revItems.map((x,j)=>{const v=st.rev[j];return `<div class="qi" data-j="${j}">
+          <div class="q"><span class="when">${esc(x.when)} · ${esc(x.daf.daf)}</span>${esc(x.q.q)}</div>
+          <div class="ans" ${v?"":"hidden"}>${esc(x.q.a)}</div>
+          <div class="row">${v?"":`<button class="show">הצג תשובה</button>`}
+            <button class="yes" aria-pressed="${v==="yes"}" ${v?"":"hidden"}>ידעתי</button>
+            <button class="no" aria-pressed="${v==="no"}" ${v?"":"hidden"}>לא ידעתי</button></div></div>`}).join("")}</div>
+      </section>`:""}
+      <section class="panel">
+        <h2 class="panel-title">נחשו לפני שלומדים</h2>
+        <p style="margin:0 0 12px;font-size:.92rem;color:var(--muted)">ניחוש לפני הלימוד עוזר לזכור, גם כשהוא שגוי. התשובות יופיעו בסוף היחידה.</p>
+        <div class="quiz">${DATA.pretest.map((p,k)=>`<div class="qi"><div class="q">${k+1}. ${esc(p.q)}</div>
+          <div class="row">${p.options.map(o=>`<button class="opt" data-k="${k}" aria-pressed="${st.pre[k]===o}">${esc(o)}</button>`).join("")}</div></div>`).join("")}</div>
+      </section>
+      </div>
+    </div>`;
+  document.querySelectorAll(".review .qi").forEach(el=>{
+    const j=+el.dataset.j, x=st.revItems[j];
+    const sh=el.querySelector(".show"); if(sh) sh.onclick=()=>{ el.querySelector(".ans").hidden=false; sh.remove(); el.querySelectorAll(".yes,.no").forEach(b=>b.hidden=false); };
+    el.querySelectorAll(".yes,.no").forEach(b=>b.onclick=()=>{
+      const v=b.classList.contains("yes")?"yes":"no"; st.rev[j]=v; store.set(dk("rev"),st.rev);
+      const src=store.get(dk("quiz",x.daf.id),{}); src[x.k]=v; store.set(dk("quiz",x.daf.id),src);
+      renderMap(); });
+  });
+  document.querySelectorAll(".maprow").forEach(b=>b.onclick=()=>go(+b.dataset.k));
+  document.querySelectorAll(".tree button").forEach(b=>b.onclick=()=>go(+b.dataset.s));
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ st.pre[b.dataset.k]=b.textContent; store.set(dk("pre"),st.pre); renderMap(); });
+}
+
+function renderSummary(){
+  const tot=st.times.reduce((a,b)=>a+b,0), T=k=>st.times[k+1], mx=Math.max(1,...S.map((_,k)=>T(k)));
+  const answered=Object.values(st.quiz).filter(v=>v!=null).length, knew=Object.values(st.quiz).filter(v=>v==="yes").length;
+  $("#stage").innerHTML=`
+    <div class="head"><div>
+      <div class="eyebrow">${esc(DATA.daf)} · סיום</div>
+      <h1>חזרה ומדידה</h1>
+      <div class="speakers"></div>
+    </div></div>
+    <section class="panel dinim">
+      <h2 class="panel-title">${esc(DATA.summaryTitle||"מה לוקחים מכאן")} · חצי דקה</h2>
+      <ol>${DATA.dinim.map(x=>`<li>${bold(x)}</li>`).join("")}</ol>
+    </section>
+    ${DATA.pretest.some((p,k)=>st.pre[k])?`<section class="panel pre-check">
+      <h2 class="panel-title">הניחושים שלכם מתחילת היחידה</h2>
+      ${DATA.pretest.map((p,k)=>`<div class="pq"><div class="q">${esc(p.q)}</div><div class="guess">ניחשתם: ${esc(st.pre[k]||"לא נענה")}</div><div class="ans">${esc(p.a)}</div></div>`).join("")}
+    </section>`:""}
+    <div class="sum-grid">
+      <section class="panel">
+        <h2 class="panel-title">זמן לימוד</h2>
+        <div class="total">${fmt(tot)}</div>
+        <p style="margin:2px 0 14px;color:var(--muted);font-size:.9rem">הזמן נמדד רק כשהעמוד פתוח ומוצג.</p>
+        <div class="times">${S.map((s,k)=>`<div class="trow"><span class="n" title="${esc(s.title)}">${k+1}. ${esc(s.title)}</span><div class="barbg"><div class="barf" style="width:${(T(k)/mx*100).toFixed(1)}%"></div></div><span class="v">${fmt(T(k))}</span></div>`).join("")}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+          <button class="chip-btn" id="copy">העתק תוצאות</button>
+          <button class="chip-btn" id="reset">איפוס זמנים ותשובות</button>
+          <span class="copied" id="copied" hidden>הועתק</span>
+        </div>
+        <textarea class="copybox" id="copybox" readonly hidden></textarea>
+      </section>
+      <section class="panel">
+        <h2 class="panel-title">מקורות לקריאה</h2>
+        <div class="src-links" style="margin:0"><ul>${DATA.sources.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul></div>
+      </section>
+    </div>
+    <p class="credits">${DATA.credits}</p>`;
+  document.querySelectorAll(".qi").forEach(el=>{
+    const k=+el.dataset.k;
+    const sh=el.querySelector(".show"); if(sh) sh.onclick=()=>{ el.querySelector(".ans").hidden=false; sh.remove(); el.querySelectorAll(".yes,.no").forEach(b=>b.hidden=false); };
+    el.querySelectorAll(".yes,.no").forEach(b=>b.onclick=()=>{ st.quiz[k]=b.classList.contains("yes")?"yes":"no"; store.set(dk("quiz"),st.quiz); renderSummary(); });
+  });
+  const text=()=>[`${DATA.daf} · הרמב״ם בריצה`,`זמן כולל: ${fmt(tot)}`,`מפת היחידה: ${fmt(st.times[0])}`,...S.map((s,k)=>`${k+1}. ${s.title}: ${fmt(T(k))}`),`חזרה: ${fmt(st.times[N+1])}`,`ניחושים בפתיחה: ${DATA.pretest.map((p,k)=>st.pre[k]?(k+1)+") "+st.pre[k]:"").filter(Boolean).join(" | ")}`].join("\n");
+  $("#copy").onclick=()=>{
+    const t=text(), ok=()=>{$("#copied").hidden=false};
+    try{ navigator.clipboard.writeText(t).then(ok,()=>fallback(t)); }catch(e){ fallback(t); }
+  };
+  const fallback=t=>{ const b=$("#copybox"); b.hidden=false; b.value=t; b.focus(); b.select(); };
+  $("#reset").onclick=()=>{ st.times=new Array(N+2).fill(0); st.quiz={}; st.pre={}; st.rev={}; ["times","quiz","pre","rev"].forEach(k=>store.set(dk(k), k==="times"?st.times:{})); renderSummary(); };
+}
+
+function renderProgress(){
+  $("#progress").innerHTML = [`<button class="${st.i===-1?"cur":"done"}" title="מפת היחידה" aria-label="מפת היחידה"></button>`, ...S.map((s,k)=>`<button class="${k<st.i?"done":""} ${k===st.i?"cur":""} " title="${k+1}. ${esc(s.title)}" aria-label="שקף ${k+1}"></button>`),
+    `<button class="${st.i===N?"cur":""}" title="חזרה ומדידה" aria-label="סיכום"></button>`].join("");
+  $("#progress").querySelectorAll("button").forEach((b,k)=>b.onclick=()=>go(k-1));
+}
+function render(){
+  st.active=null; st.locked=false;
+  if(st.i<0) renderMap(); else if(st.i<N) renderSlide(); else renderSummary();
+  renderProgress();
+  $("#prev").disabled = st.i===-1;
+  $("#next").disabled = st.i===N;
+  $("#next").textContent = st.i===-1 ? "מתחילים ←" : st.i===N-1 ? "לסיכום ←" : "הבא ←";
+  const lesson = st.mode==="lesson" && st.i<N && st.i>=0;
+  $("#step").hidden = !lesson;
+  if(lesson){ const tot=buildSeq(S[st.i]).length; $("#step").disabled = st.step>=tot; $("#step").textContent = st.step>=tot ? "הכל נחשף" : `הצעד הבא (${st.step}/${tot})`; }
+  $("#keys").textContent = lesson ? "רווח: הצעד הבא · חיצים: מעבר שקף" : "חיצים למעבר · לחיצה על שלב מדגישה את הטקסט";
+  $("#mStudy").setAttribute("aria-pressed",st.mode==="study"); $("#mLesson").setAttribute("aria-pressed",st.mode==="lesson");
+  $("#tExplain").setAttribute("aria-pressed",st.explain);
+}
+function go(k){ st.i=Math.max(-1,Math.min(N,k)); st.step=0; render(); window.scrollTo({top:0}); }
+function stepFwd(){ if(st.mode!=="lesson"||st.i>=N||st.i<0){ go(st.i+1); return; }
+  const tot=buildSeq(S[st.i]).length; if(st.step<tot){ st.step++; render(); } else go(st.i+1); }
+
+$("#prev").onclick=()=>go(st.i-1);
+$("#next").onclick=()=>go(st.i+1);
+$("#step").onclick=stepFwd;
+$("#mStudy").onclick=()=>{ st.mode="study"; store.set("mode","study"); render(); };
+$("#mLesson").onclick=()=>{ st.mode="lesson"; st.step=0; store.set("mode","lesson"); render(); };
+$("#tExplain").onclick=()=>{ st.explain=!st.explain; store.set("explain",st.explain); render(); };
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("textarea,input")) return;
+  if(e.key==="ArrowLeft"){ e.preventDefault(); go(st.i+1); }
+  else if(e.key==="ArrowRight"){ e.preventDefault(); go(st.i-1); }
+  else if(e.key===" " && !e.target.closest("button,[role=button]")){ e.preventDefault(); stepFwd(); }
+  else if(e.key==="Escape"){ setActive(null,false); }
+});
+
+let last=performance.now();
+setInterval(()=>{
+  const now=performance.now(), dt=(now-last)/1000; last=now;
+  if(document.visibilityState==="visible" && dt<5){ st.times[st.i+1]+=dt; }
+  $("#timer").textContent=fmt(st.times.reduce((a,b)=>a+b,0));
+  if(Math.random()<.2) store.set(dk("times"),st.times);
+},1000);
+addEventListener("pagehide",()=>store.set(dk("times"),st.times));
+
+$("#dafSel").innerHTML = [...new Set(LIB.library.map(d=>d.group))].map(g=>`<optgroup label="${esc(g)}">${LIB.library.map((d,k)=>d.group===g?`<option value="${k}">${esc(d.daf)} · ${esc(d.kind)}</option>`:"").join("")}</optgroup>`).join("");
+$("#dafSel").onchange = e => { store.set(dk("times"),st.times); loadDaf(+e.target.value); try{history.replaceState(null,"","#d"+DATA.id)}catch(_){} render(); window.scrollTo({top:0}); };
+const fromHash = (location.hash.match(/^#d(\w+)$/)||[])[1];
+const startId = fromHash || store.get("daf", LIB.start);
+loadDaf(Math.max(0, LIB.library.findIndex(d=>d.id===startId)));
+render();
+</script>
+
+</body></html>
